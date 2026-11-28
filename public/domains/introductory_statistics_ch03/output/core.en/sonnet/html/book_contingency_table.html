@@ -77,7 +77,36 @@ $$\chi^2 = \sum_{i=1}^{I}\sum_{j=1}^{J} \frac{(n_{ij} - \hat{e}_{ij})^2}{\hat{e}
 <p>The table is therefore not merely a display device; it is the point at which symbolic structure (categorical classification), numerical computation (frequency counts, chi-squared arithmetic), and inferential reasoning (hypothesis testing) are unified into a single coherent object.</p>
 <h3 id="worked-example">Worked Example</h3>
 <p>Consider a clinical trial enrolling $n = 200$ patients, classified by treatment ($T$: Drug, Placebo) and outcome ($O$: Recovered, Not recovered):</p>
-<p>|              | Recovered | Not recovered | Row total | |--------------|-----------|---------------|-----------| | Drug         | 90        | 10            | 100       | | Placebo      | 60        | 40            | 100       | | Column total | 150       | 50            | 200       |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Recovered</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Not recovered</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Row total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Drug</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Placebo</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">60</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Column total</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">150</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">200</td>
+    </tr>
+  </tbody>
+</table>
 <p>Expected frequencies under independence:</p>
 $$\hat{e}_{11} = \frac{100 \times 150}{200} = 75, \quad \hat{e}_{12} = \frac{100 \times 50}{200} = 25,$$
 $$\hat{e}_{21} = 75, \quad \hat{e}_{22} = 25.$$

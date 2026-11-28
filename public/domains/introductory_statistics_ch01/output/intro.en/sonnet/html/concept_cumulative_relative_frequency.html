@@ -39,7 +39,42 @@ section:first-of-type{border-top:none;padding-top:0}
 $$F(x_j) = \sum_{i=1}^{j} r_i = \frac{1}{n}\sum_{i=1}^{j} f_i, \qquad j = 1, 2, \ldots, k.$$
 <p>By construction, $F(x_1) = r_1 > 0$ and $F(x_k) = 1$. The function $F$ is a step function that increases at each observed value and provides an empirical approximation to the population cumulative distribution function (CDF).</p>
 <p><strong>Worked Example.</strong> A quiz graded out of 5 was administered to 20 students, yielding the following score distribution:</p>
-<p>| Score $x_i$ | Frequency $f_i$ | Relative freq. $r_i$ | Cumulative rel. freq. $F(x_i)$ | |:-----------:|:---------------:|:--------------------:|:-------------------------------:| | 2 | 2 | 0.10 | 0.10 | | 3 | 5 | 0.25 | 0.35 | | 4 | 8 | 0.40 | 0.75 | | 5 | 5 | 0.25 | 1.00 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">Score $x_i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">Frequency $f_i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">Relative freq. $r_i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">Cumulative rel. freq. $F(x_i)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">0.10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">0.10</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">0.25</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">0.35</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">0.40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">0.75</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">0.25</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">1.00</td>
+    </tr>
+  </tbody>
+</table>
 <p>Reading the table: $F(4) = 0.75$ tells us that $75\%$ of students scored at most 4 out of 5. This is an immediately interpretable statement about standing within the distribution.</p>
 <p><strong>Key Theorem (Glivenko–Cantelli).</strong> Let $F_n$ denote the empirical cumulative relative frequency function built from $n$ independent observations drawn from a population with true CDF $F$. Then</p>
 $$\sup_{x \in \mathbb{R}} |F_n(x) - F(x)| \xrightarrow{\text{a.s.}} 0 \quad \text{as } n \to \infty.$$

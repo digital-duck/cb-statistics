@@ -42,7 +42,36 @@ $$\text{RSS}(\beta_0, \beta_1) = \sum_{i=1}^{n}(y_i - \beta_0 - \beta_1 x_i)^2.$
 <p>Setting the partial derivatives of $\text{RSS}$ to zero yields the <em>normal equations</em>, whose closed-form solution is</p>
 $$\hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}.$$
 <p><strong>Worked Example.</strong> A fleet engineer records the distance driven (km) and fuel consumed (litres) for five trips:</p>
-<p>| $x_i$ (km) | $y_i$ (L) | |---|---| | 50 | 4.2 | | 80 | 6.5 | | 120 | 9.8 | | 200 | 16.1 | | 300 | 24.0 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i$ (km)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$y_i$ (L)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4.2</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6.5</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">120</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9.8</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">200</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">16.1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">300</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">24.0</td>
+    </tr>
+  </tbody>
+</table>
 <p>We compute $\bar{x} = 150$, $\bar{y} = 12.12$. Then</p>
 $$\hat{\beta}_1 = \frac{(50-150)(4.2-12.12) + \cdots + (300-150)(24.0-12.12)}{(50-150)^2 + \cdots + (300-150)^2} \approx 0.0796 \; \text{L/km}.$$
 <p>The intercept $\hat{\beta}_0 \approx 0.18 \; \text{L}$ captures fixed overhead (engine warm-up losses). The fitted model predicts fuel consumption as $\hat{y} = 0.18 + 0.0796\,x$.</p>

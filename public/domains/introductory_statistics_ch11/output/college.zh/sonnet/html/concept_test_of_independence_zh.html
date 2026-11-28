@@ -55,7 +55,36 @@ $$\chi^2=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}},$$
 $$\text{df}=(r-1)(c-1)$$
 <p>的卡方分布，其中 $r$、$c$ 分别为行数和列数。使用条件：数据来自随机样本，各观测相互独立，且每个 $E_{ij}\ge 5$（常用经验标准）。</p>
 <p><strong>例题。</strong> 随机调查 200 名学生，记录“学习方式”（独自学习 / 小组学习）与“成绩”（及格 / 不及格）：</p>
-<p>| | 及格 | 不及格 | 合计 | |---|---|---|---| | 独自学习 | 70 | 30 | 100 | | 小组学习 | 90 | 10 | 100 | | 合计 | 160 | 40 | 200 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">及格</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">不及格</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">合计</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">独自学习</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">小组学习</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">合计</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">160</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">200</td>
+    </tr>
+  </tbody>
+</table>
 <p>在 $\alpha=0.05$ 下检验两者是否独立。</p>
 <li>期望频数：$E_{11}=\dfrac{100\times160}{200}=80$，$E_{12}=20$，$E_{21}=80$，$E_{22}=20$，均不小于 5。</li>
 <li>统计量：</li>

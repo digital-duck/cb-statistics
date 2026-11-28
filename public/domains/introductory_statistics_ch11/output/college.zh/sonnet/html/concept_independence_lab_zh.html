@@ -53,7 +53,40 @@ $$\chi^2=\sum_{i,j}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}$$
 <p>在 $H_0$ 下,它近似服从自由度为 $df=(r-1)(c-1)$ 的卡方分布。使用前提:样本为随机或可视为随机的,且每个 $E_{ij}\ge 5$。</p>
 <p><strong>实验步骤。</strong> 1)全班匿名收集每人最爱的零食(薯片、巧克力、水果)和性别;2)填写列联表;3)计算期望频数;4)计算 $\chi^2$;5)查表或用软件求 $p$ 值;6)下结论。</p>
 <p><strong>例题。</strong> 某班 60 名同学的数据如下:</p>
-<p>| | 薯片 | 巧克力 | 水果 | 合计 | |---|---|---|---|---| | 男生 | 14 | 8 | 6 | 28 | | 女生 | 6 | 14 | 12 | 32 | | 合计 | 20 | 22 | 18 | 60 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">薯片</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">巧克力</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">水果</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">合计</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">男生</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">14</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">28</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">女生</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">14</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">12</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">32</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">合计</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">22</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">18</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">60</td>
+    </tr>
+  </tbody>
+</table>
 <p>期望频数:</p>
 <li>男生薯片:$E=\frac{28\times20}{60}\approx 9.33$</li>
 <li>男生巧克力:$E=\frac{28\times22}{60}\approx 10.27$</li>

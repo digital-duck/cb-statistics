@@ -44,7 +44,40 @@ section:first-of-type{border-top:none;padding-top:0}
   <main>
     <h2 id="方差分析表">方差分析表</h2>
 <p><strong>定义。</strong> 单因素方差分析(ANOVA)用来检验 $k$ 个总体均值是否全部相等。方差分析表把总变异分解为"组间"与"组内"两部分,并按固定格式排列:</p>
-<p>| 变异来源 | 平方和 SS | 自由度 df | 均方 MS | $F$ | |---|---|---|---|---| | 组间(处理) | $SSB=\sum_{i=1}^{k} n_i(\bar{x}_i-\bar{x})^2$ | $k-1$ | $MSB=\dfrac{SSB}{k-1}$ | $F=\dfrac{MSB}{MSW}$ | | 组内(误差) | $SSW=\sum_{i=1}^{k}\sum_{j=1}^{n_i}(x_{ij}-\bar{x}_i)^2$ | $N-k$ | $MSW=\dfrac{SSW}{N-k}$ | | | 总计 | $SST=SSB+SSW$ | $N-1$ | | |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">变异来源</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">平方和 SS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">自由度 df</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">均方 MS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$F$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">组间(处理)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$SSB=\sum_{i=1}^{k} n_i(\bar{x}_i-\bar{x})^2$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$k-1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$MSB=\dfrac{SSB}{k-1}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$F=\dfrac{MSB}{MSW}$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">组内(误差)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$SSW=\sum_{i=1}^{k}\sum_{j=1}^{n_i}(x_{ij}-\bar{x}_i)^2$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$N-k$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$MSW=\dfrac{SSW}{N-k}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">总计</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$SST=SSB+SSW$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$N-1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+    </tr>
+  </tbody>
+</table>
 <p>其中 $N=\sum n_i$ 为样本总量。均方等于平方和除以自由度,是方差的估计。零假设 $H_0:\mu_1=\mu_2=\cdots=\mu_k$ 成立时,$F\sim F(k-1,\,N-k)$。若组间变异远大于组内变异,$F$ 就会偏大,从而拒绝 $H_0$。</p>
 <p><strong>例题。</strong> 三种教学方法各抽取 4 名学生,考试成绩如下:</p>
 <li>A:70, 74, 72, 76(均值 73)</li>
@@ -54,7 +87,40 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>组间:$SSB=4(73-80)^2+4(80-80)^2+4(87-80)^2=196+0+196=392$。</p>
 <p>组内:A 组偏差平方和为 $9+1+1+9=20$,B 组为 $4+0+4+0=8$,C 组为 $9+1+1+9=20$,所以 $SSW=48$。</p>
 <p>检验:$SST=392+48=440$,与直接计算一致,可作核对。</p>
-<p>| 变异来源 | SS | df | MS | $F$ | |---|---|---|---|---| | 组间 | 392 | 2 | 196 | 36.75 | | 组内 | 48 | 9 | 5.33 | | | 总计 | 440 | 11 | | |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">变异来源</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">SS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">df</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">MS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$F$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">组间</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">392</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">196</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">36.75</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">组内</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">48</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5.33</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">总计</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">440</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">11</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>问题求解应用。</strong> 取 $\alpha=0.05$,查表得 $F_{0.05}(2,9)\approx4.26$。因为 $36.75>4.26$,所以拒绝 $H_0$,认为三种教学方法的平均成绩不全相同。</p>
 <p>使用方差分析表时,可以按下面的步骤做:</p>
 <li>先算 $SSB$ 与 $SSW$,再用 $SST=SSB+SSW$ 核对。</li>

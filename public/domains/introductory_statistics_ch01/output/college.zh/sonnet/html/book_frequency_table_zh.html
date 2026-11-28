@@ -69,7 +69,32 @@ f_k = \frac{\#\{i : x_i = v_k\}}{n}, \quad \sum_k f_k = 1.
 $$
 <p>这一构造之所以是本章的自然终点，在于它将杂乱无章的原始记录压缩为一个规范的概率分布估计：每一行 $(v_k,\, f_k)$ 既保留了信息量，又消除了冗余。从信息论的角度看，频率表是经验分布 $\hat{P}$ 的充分统计量——在类别变量的情形下，后续一切推断所需的信息均已包含其中，原始序列可以安全丢弃。</p>
 <p><strong>工作示例。</strong> 某班 30 名学生选择三种通勤方式：步行 12 人、骑车 9 人、乘车 9 人。频率表为</p>
-<p>| 通勤方式 | 计数 | 相对频率 | |----------|------|----------| | 步行     | 12   | $0.40$   | | 骑车     | 9    | $0.30$   | | 乘车     | 9    | $0.30$   |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">通勤方式</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">计数</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">相对频率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">步行</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">12</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.40$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">骑车</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.30$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">乘车</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.30$</td>
+    </tr>
+  </tbody>
+</table>
 <p>由此可直接估计总体概率，并计算经验熵 $H = -\sum_k f_k \ln f_k \approx 1.09$ 纳特，量化了通勤选择的不确定程度。</p>
 <p><strong>关键定理（大数定律的离散版本）。</strong> 设 $X_1, X_2, \ldots$ 为独立同分布随机变量，真实概率质量函数为 $p_k$。则对每个取值 $v_k$，当 $n \to \infty$ 时，</p>
 $$

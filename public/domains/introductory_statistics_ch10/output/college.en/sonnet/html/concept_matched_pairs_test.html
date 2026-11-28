@@ -41,7 +41,66 @@ $$H_0: \mu_D = 0$$
 $$t = \frac{\bar{D}}{s_D / \sqrt{n}},$$
 <p>where $\bar{D} = \frac{1}{n}\sum_{i=1}^n D_i$ is the sample mean of the differences and $s_D = \sqrt{\frac{1}{n-1}\sum_{i=1}^n (D_i - \bar{D})^2}$ is their sample standard deviation. Under $H_0$, and assuming the $D_i$ are i.i.d. normal, $t \sim t_{n-1}$.</p>
 <p><strong>Worked Example.</strong> A physiologist measures resting heart rate (bpm) in eight participants before and after a six-week aerobic programme:</p>
-<p>| Participant | Before ($X_i$) | After ($Y_i$) | $D_i = X_i - Y_i$ | |:-----------:|:--------------:|:-------------:|:-----------------:| | 1 | 72 | 68 | 4 | | 2 | 85 | 79 | 6 | | 3 | 78 | 75 | 3 | | 4 | 90 | 83 | 7 | | 5 | 66 | 65 | 1 | | 6 | 74 | 70 | 4 | | 7 | 82 | 76 | 6 | | 8 | 69 | 66 | 3 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">Participant</th>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">Before ($X_i$)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">After ($Y_i$)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px; text-align: center;">$D_i = X_i - Y_i$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">72</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">68</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">85</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">79</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">6</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">78</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">75</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">3</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">90</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">83</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">7</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">66</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">65</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">74</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">70</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">7</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">82</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">76</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">6</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">69</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">66</td>
+      <td style="border: 1px solid #333; padding: 6px 12px; text-align: center;">3</td>
+    </tr>
+  </tbody>
+</table>
 <p>We compute $\bar{D} = 34/8 = 4.25$ and $s_D \approx 1.91$. The test statistic is</p>
 $$t = \frac{4.25}{1.91/\sqrt{8}} \approx \frac{4.25}{0.675} \approx 6.30.$$
 <p>With $\nu = 7$ degrees of freedom, the two-tailed $p$-value satisfies $p \approx 0.0004 \ll 0.05$, so we reject $H_0$ and conclude that the programme significantly reduced resting heart rate.</p>

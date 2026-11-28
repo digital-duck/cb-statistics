@@ -40,7 +40,36 @@ $$
 e_{ij} = \frac{n_{i\cdot}\, n_{\cdot j}}{n}.
 $$
 <p><strong>典型例题。</strong> 调查 200 名学生，记录性别（男/女）与是否通过期末考试（通过/未通过），得到如下 $2\times 2$ 列联表：</p>
-<p>|          | 通过 | 未通过 | 行合计 | |----------|------|--------|--------| | 男       | 70   | 30     | 100    | | 女       | 80   | 20     | 100    | | 列合计   | 150  | 50     | 200    |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">通过</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">未通过</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">行合计</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">男</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">女</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">列合计</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">150</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">200</td>
+    </tr>
+  </tbody>
+</table>
 <p>期望频数矩阵由公式计算：$e_{11} = \frac{100 \times 150}{200} = 75$，$e_{12} = \frac{100 \times 50}{200} = 25$，$e_{21} = 75$，$e_{22} = 25$。由此可见观测值与期望值存在一定偏离，后续需通过假设检验量化该偏离的显著性。</p>
 <p><strong>关键定理（Pearson $\chi^2$ 检验）。</strong> 在零假设 $H_0\colon X \perp Y$ 下，统计量</p>
 $$

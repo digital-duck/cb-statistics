@@ -47,7 +47,42 @@ $$
 <p>直观上，$F_j$ 给出了观测值落在第 $j$ 类及其之前所有类中的比例。注意 $F_k = 1$，因为所有观测值必然落在某一类中。</p>
 <h3 id="例题">例题</h3>
 <p>某班 20 名学生的数学考试成绩（满分 100 分）如下：</p>
-<p>| 分数区间 | 频数 $f_i$ | 相对频率 $r_i$ | 累积相对频率 $F_j$ | |----------|-----------|--------------|-----------------| | $[60, 70)$ | 4 | $0.20$ | $0.20$ | | $[70, 80)$ | 8 | $0.40$ | $0.60$ | | $[80, 90)$ | 6 | $0.30$ | $0.90$ | | $[90, 100]$ | 2 | $0.10$ | $1.00$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">分数区间</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">频数 $f_i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">相对频率 $r_i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">累积相对频率 $F_j$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[60, 70)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.20$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.20$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[70, 80)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.40$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.60$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[80, 90)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.30$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.90$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[90, 100]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0.10$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$1.00$</td>
+    </tr>
+  </tbody>
+</table>
 <p>由此可读出：成绩低于 80 分的学生占总人数的 $F_2 = 0.60$，即 60%。</p>
 <h3 id="关键定理">关键定理</h3>
 <p><strong>命题</strong>：当样本量 $n \to \infty$ 时，经验累积相对频率函数逐点收敛于总体的累积分布函数（CDF）$F(x)$。更精确的表述由 Glivenko–Cantelli 定理给出：</p>

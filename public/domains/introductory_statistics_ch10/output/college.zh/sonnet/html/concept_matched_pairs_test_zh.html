@@ -52,7 +52,45 @@ $$t=\frac{\bar d-\mu_0}{s_d/\sqrt n},\qquad df=n-1,$$
 <p>其中 $\bar d$ 与 $s_d$ 分别是差值的样本均值与样本标准差。条件:各对之间相互独立,且差值近似服从正态分布(或 $n$ 较大)。</p>
 <p><strong>为什么要配对?</strong> 同一对象的两次测量往往高度相关,个体差异(如基础血压高低)在作差时被抵消,$s_d$ 通常远小于两个独立样本的合并波动,检验因此更灵敏。</p>
 <p><strong>例题。</strong> 8 名受试者服用降压药前后的收缩压(mmHg)如下:</p>
-<p>| 受试者 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | |---|---|---|---|---|---|---|---|---| | 服药前 | 150 | 142 | 160 | 138 | 155 | 148 | 165 | 152 | | 服药后 | 144 | 140 | 151 | 139 | 147 | 145 | 156 | 146 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">受试者</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">1</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">3</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">4</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">5</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">6</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">7</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">8</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">服药前</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">150</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">142</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">160</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">138</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">155</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">148</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">165</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">152</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">服药后</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">144</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">140</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">151</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">139</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">147</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">145</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">156</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">146</td>
+    </tr>
+  </tbody>
+</table>
 <p>取 $d_i=$ 服药前 $-$ 服药后:$6,\,2,\,9,\,-1,\,8,\,3,\,9,\,6$。</p>
 <li>$\bar d = 42/8 = 5.25$。</li>
 <li>$s_d^2=\dfrac{\sum (d_i-\bar d)^2}{7}=\dfrac{80.5}{7}=11.5$,故 $s_d\approx 3.39$。</li>

@@ -78,7 +78,40 @@ $$F = \frac{MS_B}{MS_W} \sim F(k-1,\, N-k) \quad \text{under } H_0.$$
 <p>Every cell of the table is a check: the degrees of freedom must sum to $N-1$; the mean squares must be positive; the $F$-value must equal the ratio of the preceding column's entries. A table that passes these checks is self-certifying.</p>
 <h3 id="worked-example">Worked Example</h3>
 <p>Suppose a nutritionist measures seedling heights (cm) under three fertiliser treatments ($k = 3$), with five replicates each ($N = 15$). After computing group means $\bar{y}_{1\cdot}, \bar{y}_{2\cdot}, \bar{y}_{3\cdot}$ and the grand mean $\bar{y}_{\cdot\cdot}$, she obtains $SS_B = 48.4$ and $SS_W = 30.6$.</p>
-<p>| Source | $SS$ | $df$ | $MS$ | $F$ | |---|---|---|---|---| | Between | 48.4 | 2 | 24.20 | 9.48 | | Within | 30.6 | 12 | 2.55 | — | | Total | 79.0 | 14 | — | — |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Source</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$SS$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$df$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$MS$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$F$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Between</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">48.4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">24.20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9.48</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Within</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30.6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">12</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2.55</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Total</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">79.0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">14</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+  </tbody>
+</table>
 <p>The critical value $F_{0.05}(2, 12) \approx 3.89$. Because $9.48 > 3.89$, she rejects $H_0$ and concludes that at least one fertiliser mean differs from the others.</p>
 <h3 id="key-theorem">Key Theorem</h3>
 <p><strong>Cochran's Theorem.</strong> If $y_{ij} \overset{\text{iid}}{\sim} \mathcal{N}(\mu_i, \sigma^2)$, then $SS_B / \sigma^2$ and $SS_W / \sigma^2$ are independent chi-squared random variables with $k-1$ and $N-k$ degrees of freedom, respectively. Their ratio therefore follows an exact $F$-distribution under $H_0$, guaranteeing that the $p$-value reported in the ANOVA table has its nominal Type I error rate.</p>

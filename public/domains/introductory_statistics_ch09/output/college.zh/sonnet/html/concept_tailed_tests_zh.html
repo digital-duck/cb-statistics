@@ -44,7 +44,32 @@ section:first-of-type{border-top:none;padding-top:0}
   <main>
     <h2 id="单侧与双侧检验">单侧与双侧检验</h2>
 <p><strong>定义。</strong> 在假设检验中,备择假设 $H_1$ 的符号决定了拒绝域(即 $p$ 值所对应的区域)落在抽样分布的哪一侧,这一分类称为<strong>尾部检验</strong>(tailed test)。设检验参数为 $\theta$,原假设为 $H_0:\theta=\theta_0$,则有三种情形:</p>
-<p>| 备择假设 | 类型 | $p$ 值区域 | |---|---|---| | $H_1:\theta>\theta_0$ | 右尾检验 | 分布右端 | | $H_1:\theta<\theta_0$ | 左尾检验 | 分布左端 | | $H_1:\theta\neq\theta_0$ | 双尾检验 | 两端各取一半 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">备择假设</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$p$ 值区域</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$H_1:\theta>\theta_0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">右尾检验</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">分布右端</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$H_1:\theta<\theta_0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">左尾检验</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">分布左端</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$H_1:\theta\neq\theta_0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">双尾检验</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">两端各取一半</td>
+    </tr>
+  </tbody>
+</table>
 <p>设检验统计量为 $Z$,观测值为 $z_{\text{obs}}$。则</p>
 $$
 p=\begin{cases}P(Z\ge z_{\text{obs}}\mid H_0), & \text{右尾}\\ P(Z\le z_{\text{obs}}\mid H_0), & \text{左尾}\\ 2\,P(Z\ge |z_{\text{obs}}|\mid H_0), & \text{双尾(对称分布)}\end{cases}

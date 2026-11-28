@@ -37,7 +37,42 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="scatter-plot">Scatter Plot</h2>
 <p><strong>Definition.</strong> A <em>scatter plot</em> (also called a <em>scattergram</em> or <em>XY plot</em>) is a two-dimensional graphical display in which each observation $(x_i, y_i)$ from a bivariate data set $\{(x_i, y_i)\}_{i=1}^{n}$ is represented by a single point in the Cartesian plane. The horizontal axis encodes the values of the explanatory (or independent) variable $X$, and the vertical axis encodes the values of the response (or dependent) variable $Y$. The resulting cloud of points reveals the <em>direction</em>, <em>form</em>, and <em>strength</em> of the relationship between $X$ and $Y$ without imposing any parametric assumption on that relationship.</p>
 <p><strong>Worked Example.</strong> Suppose a researcher records the study hours $x_i$ and examination scores $y_i$ for $n = 5$ students:</p>
-<p>| $i$ | $x_i$ (hours) | $y_i$ (score) | |-----|--------------|--------------| | 1   | 2            | 55           | | 2   | 4            | 63           | | 3   | 6            | 72           | | 4   | 8            | 80           | | 5   | 10           | 91           |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i$ (hours)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$y_i$ (score)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">55</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">63</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">72</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">91</td>
+    </tr>
+  </tbody>
+</table>
 <p>Plotting the five points $(2,55),(4,63),(6,72),(8,80),(10,91)$ yields a roughly linear cloud with positive slope, suggesting that additional study time is associated with higher scores. The visual upward trend motivates fitting the simple linear regression model $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$.</p>
 <p><strong>Key Theorem (Pearson Correlation and Visual Linearity).</strong> Let $\bar{x} = n^{-1}\sum x_i$ and $\bar{y} = n^{-1}\sum y_i$. The <em>Pearson correlation coefficient</em></p>
 $$r = \frac{\displaystyle\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})^2 \; \sum_{i=1}^{n}(y_i-\bar{y})^2}}$$

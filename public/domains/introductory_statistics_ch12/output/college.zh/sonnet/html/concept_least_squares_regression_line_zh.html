@@ -60,7 +60,28 @@ a=\bar y-b\,\bar x .
 $$
 <p>只要 $x_i$ 不全相同,分母大于 0,解唯一;SSE 的二阶导数矩阵正定,因此这是最小值而非鞍点。由 $a=\bar y-b\bar x$ 可知,<strong>回归直线必过点 $(\bar x,\bar y)$</strong>。</p>
 <p><strong>例题。</strong> 某学生每周学习时间 $x$(小时)与测验成绩 $y$:</p>
-<p>| $x$ | 1 | 2 | 3 | 4 | 5 | |---|---|---|---|---|---| | $y$ | 55 | 65 | 70 | 80 | 85 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$x$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">1</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">3</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">4</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$y$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">55</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">65</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">85</td>
+    </tr>
+  </tbody>
+</table>
 <p>计算得 $\bar x=3$,$\bar y=71$。 $\sum (x_i-\bar x)(y_i-\bar y)=(-2)(-16)+(-1)(-6)+0+(1)(9)+(2)(14)=32+6+0+9+28=75$, $\sum (x_i-\bar x)^2=4+1+0+1+4=10$。</p>
 <p>于是 $b=75/10=7.5$,$a=71-7.5\times 3=48.5$,即</p>
 $$

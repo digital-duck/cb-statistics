@@ -40,7 +40,40 @@ $$P(X = x_i,\; Y = y_j) = P(X = x_i)\,P(Y = y_j) \quad \text{for all } i, j.$$
 <p>The <em>test of independence</em> is a hypothesis test that uses observed frequency data to evaluate whether this factorization holds in a population. The null hypothesis is $H_0$: $X$ and $Y$ are independent; the alternative is $H_1$: they are not.</p>
 <hr>
 <p><strong>Worked Example.</strong> A survey of 200 students records preferred study environment (Library, Café, Home) and academic year (First, Second). The observed counts are arranged in a $2 \times 3$ contingency table:</p>
-<p>|            | Library | Café | Home | Row total | |------------|---------|------|------|-----------| | First year |   40    |  30  |  20  |    90     | | Second year|   50    |  40  |  20  |   110     | | Col total  |   90    |  70  |  40  |   200     |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Library</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Café</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Home</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Row total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">First year</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Second year</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">110</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Col total</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">200</td>
+    </tr>
+  </tbody>
+</table>
 <p>Under $H_0$, the <em>expected</em> count for cell $(i,j)$ is:</p>
 $$E_{ij} = \frac{(\text{row}_i\text{ total})\times(\text{col}_j\text{ total})}{n}.$$
 <p>For example, $E_{11} = (90 \times 90)/200 = 40.5$. The test statistic aggregates deviations across all cells:</p>

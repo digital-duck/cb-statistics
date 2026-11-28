@@ -37,7 +37,36 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="contingency-table">Contingency Table</h2>
 <p><strong>Definition.</strong> A <em>contingency table</em> (also called a <em>cross-tabulation</em> or <em>two-way frequency table</em>) is a rectangular array that displays the joint frequency distribution of two categorical variables. Given a sample of $n$ observations, each classified according to a row variable $X$ taking values $\{x_1, \ldots, x_r\}$ and a column variable $Y$ taking values $\{y_1, \ldots, y_c\}$, the contingency table records counts $n_{ij}$, where $n_{ij}$ denotes the number of observations in category $x_i$ of $X$ and category $y_j$ of $Y$. The marginal totals are $n_{i\cdot} = \sum_j n_{ij}$ and $n_{\cdot j} = \sum_i n_{ij}$, with grand total $n = \sum_i n_{i\cdot} = \sum_j n_{\cdot j}$.</p>
 <p><strong>Worked Example.</strong> A researcher surveys 200 university students, recording gender ($X$: Female, Male) and preferred study mode ($Y$: Solo, Group). The observed counts are:</p>
-<p>|         | Solo | Group | Total | |---------|------|-------|-------| | Female  | 60   | 40    | 100   | | Male    | 50   | 50    | 100   | | Total   | 110  | 90    | 200   |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Solo</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Group</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Female</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">60</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Male</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Total</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">110</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">200</td>
+    </tr>
+  </tbody>
+</table>
 <p>The <em>expected count</em> under independence of $X$ and $Y$ is $e_{ij} = \dfrac{n_{i\cdot}\, n_{\cdot j}}{n}$. For the Female–Solo cell: $e_{11} = \dfrac{100 \times 110}{200} = 55$.</p>
 <p><strong>Key Theorem (Pearson $\chi^2$ Test).</strong> Under the null hypothesis $H_0$ that $X$ and $Y$ are independent, the statistic</p>
 $$\chi^2 = \sum_{i=1}^{r}\sum_{j=1}^{c} \frac{(n_{ij} - e_{ij})^2}{e_{ij}}$$

@@ -51,12 +51,73 @@ $$E_{ij} = \frac{(\text{第 } i \text{ 行合计})(\text{第 } j \text{ 列合�
 $$\chi^2 = \sum_i \frac{(O_i - E_i)^2}{E_i}.$$
 <p>除以 $E_i$ 的作用是按尺度标准化:期望频数为 5 时偏差 10 很大,期望频数为 1000 时偏差 10 则微不足道。通常要求每个 $E_i \ge 5$,卡方近似才可靠。</p>
 <p><strong>例题(拟合优度)。</strong> 掷一枚骰子 $n=60$ 次,检验其是否均匀。$H_0$:每个点数概率为 $1/6$,故每个 $E_i = 60 \times \tfrac16 = 10$。观测结果如下:</p>
-<p>| 点数 | 1 | 2 | 3 | 4 | 5 | 6 | |---|---|---|---|---|---|---| | $O_i$ | 8 | 12 | 9 | 11 | 6 | 14 | | $E_i$ | 10 | 10 | 10 | 10 | 10 | 10 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">点数</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">1</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">3</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">4</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">5</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O_i$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">12</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">11</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">14</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$E_i$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+    </tr>
+  </tbody>
+</table>
 <p>各项 $(O_i-E_i)^2/E_i$ 为 $0.4,\ 0.4,\ 0.1,\ 0.1,\ 1.6,\ 1.6$,因此</p>
 $$\chi^2 = 4.2 .$$
 <p>自由度为 $6-1=5$,显著性水平 $\alpha=0.05$ 的临界值为 $11.07$。由于 $4.2<11.07$,不能拒绝 $H_0$,没有充分证据表明骰子不均匀。</p>
 <p><strong>问题求解应用(独立性检验)。</strong> 调查 100 名学生,考察"是否使用学习软件"与"成绩是否达标"是否相关:</p>
-<p>| | 达标 | 未达标 | 行合计 | |---|---|---|---| | 使用 | 40 | 10 | 50 | | 不使用 | 30 | 20 | 50 | | 列合计 | 70 | 30 | 100 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">达标</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">未达标</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">行合计</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">使用</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">不使用</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">列合计</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+  </tbody>
+</table>
 <p>在独立假设下,$E_{11} = \frac{50\times 70}{100} = 35$,$E_{12} = 15$,$E_{21} = 35$,$E_{22} = 15$。于是</p>
 $$\chi^2 = \frac{(40-35)^2}{35}+\frac{(10-15)^2}{15}+\frac{(30-35)^2}{35}+\frac{(20-15)^2}{15} \approx 0.714+1.667+0.714+1.667 = 4.76 .$$
 <p>自由度为 $(2-1)(2-1)=1$,临界值为 $3.84$。因为 $4.76>3.84$,在 5% 水平下拒绝独立性假设,说明使用软件与成绩达标之间存在统计关联。</p>

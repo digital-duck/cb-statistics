@@ -52,7 +52,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>关键在于:<strong>条件概率的分母是所选行(或列)的合计,而不是总数。</strong></p>
 <h3 id="例题">例题</h3>
 <p>某校调查 200 名学生是否每天锻炼与是否近视:</p>
-<p>| | 近视 | 不近视 | 合计 | |---|---|---|---| | 锻炼 | 30 | 70 | 100 | | 不锻炼 | 50 | 50 | 100 | | 合计 | 80 | 120 | 200 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;"></th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">近视</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">不近视</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">合计</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">锻炼</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">不锻炼</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">100</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">合计</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">120</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">200</td>
+    </tr>
+  </tbody>
+</table>
 <p>求:(1)$P(\text{近视})$;(2)$P(\text{近视}\mid\text{锻炼})$;(3)$P(\text{锻炼}\mid\text{近视})$。</p>
 <p><strong>解:</strong></p>
 <li>$P(\text{近视})=\dfrac{80}{200}=0.40$。</li>

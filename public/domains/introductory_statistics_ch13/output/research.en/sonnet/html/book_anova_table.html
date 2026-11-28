@@ -77,7 +77,40 @@ $$F = \frac{MS_{\text{between}}}{MS_{\text{within}}},$$
 <p>which follows an $F(k-1,\, N-k)$ distribution under the null hypothesis $H_0: \mu_1 = \mu_2 = \cdots = \mu_k$. The table is not merely a computational convenience; it is a proof-of-work receipt showing every quantity a skeptical reader needs to verify the analysis independently.</p>
 <p><strong>Worked Example</strong></p>
 <p>Suppose a nutritionist measures the daily protein intake (g) of students in three dining plans: Plan A ($n_1 = 10$), Plan B ($n_2 = 10$), Plan C ($n_3 = 10$). She computes $SS_{\text{between}} = 420$, $SS_{\text{within}} = 540$. The ANOVA table reads:</p>
-<p>| Source | SS | df | MS | $F$ | |---|---|---|---|---| | Between | 420 | 2 | 210 | 11.67 | | Within | 540 | 27 | 20 | | | Total | 960 | 29 | | |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Source</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">SS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">df</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">MS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$F$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Between</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">420</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">210</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">11.67</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Within</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">540</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">27</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Total</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">960</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">29</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"></td>
+    </tr>
+  </tbody>
+</table>
 <p>With $F_{0.05}(2, 27) \approx 3.35$, the observed $F = 11.67$ falls in the rejection region, providing strong evidence that at least one plan mean differs.</p>
 <p><strong>Key Theorem</strong></p>
 <p>Under the Gauss–Markov assumptions (independence, normality, equal variance), the ratio $MS_{\text{between}}/MS_{\text{within}}$ is an unbiased estimator of 1 when $H_0$ is true, and exceeds 1 in expectation proportional to the non-centrality parameter $\lambda = \sum_{i=1}^k n_i(\mu_i - \mu)^2/\sigma^2$ when $H_0$ is false.</p>

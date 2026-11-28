@@ -39,7 +39,42 @@ section:first-of-type{border-top:none;padding-top:0}
 $$r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i - \bar{x})^2}\,\sqrt{\sum_{i=1}^{n}(y_i - \bar{y})^2}},$$
 <p>where $\bar{x}$ and $\bar{y}$ denote the sample means. Equivalently, $r = \frac{S_{xy}}{S_x S_y}$, the ratio of the sample covariance to the product of the sample standard deviations. The coefficient $r$ is dimensionless and satisfies $-1 \le r \le 1$.</p>
 <p><strong>Worked Example.</strong> Consider the five paired observations:</p>
-<p>| $i$ | $x_i$ | $y_i$ | |-----|--------|--------| | 1 | 1 | 2 | | 2 | 2 | 4 | | 3 | 3 | 5 | | 4 | 4 | 4 | | 5 | 5 | 5 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$y_i$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+    </tr>
+  </tbody>
+</table>
 <p>We have $\bar{x} = 3$ and $\bar{y} = 4$. Computing each term:</p>
 $$\sum(x_i - \bar{x})(y_i - \bar{y}) = (-2)(-2)+(-1)(0)+(0)(1)+(1)(0)+(2)(1) = 6,$$
 $$\sum(x_i - \bar{x})^2 = 10, \qquad \sum(y_i - \bar{y})^2 = 6.$$

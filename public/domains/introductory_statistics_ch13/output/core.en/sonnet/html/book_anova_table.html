@@ -84,7 +84,40 @@ $$F = \frac{MS_B}{MS_W}$$
 <p>Suppose three teaching methods are applied to groups of sizes $n_1 = n_2 = n_3 = 10$, yielding group means $\bar{Y}_{1\cdot} = 72$, $\bar{Y}_{2\cdot} = 78$, $\bar{Y}_{3\cdot} = 75$, and grand mean $\bar{Y}_{\cdot\cdot} = 75$. If $SS_W = 540$, then</p>
 $$SS_B = 10\bigl[(72-75)^2 + (78-75)^2 + (75-75)^2\bigr] = 10[9+9+0] = 180.$$
 <p>The completed table reads:</p>
-<p>| Source | SS | df | MS | $F$ | |---|---|---|---|---| | Between | 180 | 2 | 90 | $90/20 = 4.50$ | | Within | 540 | 27 | 20 | — | | Total | 720 | 29 | — | — |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Source</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">SS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">df</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">MS</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$F$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Between</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">180</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$90/20 = 4.50$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Within</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">540</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">27</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Total</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">720</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">29</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+  </tbody>
+</table>
 <p>At significance level $\alpha = 0.05$ the critical value is $F_{0.05}(2, 27) \approx 3.35$; because $4.50 > 3.35$ we reject $H_0$ and conclude that teaching method affects student scores.</p>
 <h3 id="key-theorem">Key Theorem</h3>
 <p><strong>Fisher's F-ratio theorem.</strong> Under $H_0$ and the assumptions of normality, independence, and equal variances, the ratio $MS_B / MS_W$ is distributed exactly as $F(k-1, n-k)$. Consequently the $p$-value computed from the observed $F$ controls the Type I error rate at the nominal level $\alpha$.</p>

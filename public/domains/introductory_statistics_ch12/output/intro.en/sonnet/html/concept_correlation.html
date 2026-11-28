@@ -41,7 +41,42 @@ $$\rho(X, Y) = \frac{\operatorname{Cov}(X, Y)}{\sigma_X \, \sigma_Y} = \frac{E[(
 $$r = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^n (x_i - \bar{x})^2}\,\sqrt{\sum_{i=1}^n (y_i - \bar{y})^2}}.$$
 <p>The coefficient $r$ (or $\rho$) measures the strength and direction of the <em>linear</em> relationship between two variables; it carries no units and always satisfies $-1 \le r \le 1$.</p>
 <p><strong>Worked Example.</strong> Suppose a student records hours studied $x$ and exam score $y$ for five peers:</p>
-<p>| $i$ | $x_i$ | $y_i$ | |-----|--------|--------| | 1 | 2 | 55 | | 2 | 4 | 65 | | 3 | 6 | 70 | | 4 | 8 | 80 | | 5 | 10 | 90 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$y_i$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">55</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">65</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
+    </tr>
+  </tbody>
+</table>
 <p>We compute $\bar{x} = 6$, $\bar{y} = 72$. The numerator is $\sum(x_i - 6)(y_i - 72) = (-4)(-17)+(-2)(-7)+(0)(-2)+(2)(8)+(4)(18) = 68+14+0+16+72 = 170$. The denominator is $\sqrt{(16+4+0+4+16)}\cdot\sqrt{(289+49+4+64+324)} = \sqrt{40}\cdot\sqrt{730} \approx 6.32 \times 27.02 \approx 170.8$. Thus $r \approx 170/170.8 \approx 0.995$, indicating a very strong positive linear relationship.</p>
 <p><strong>Key Theorem (Cauchy–Schwarz Bound).</strong> For any two random variables $X$ and $Y$ with finite second moments, $|\rho(X,Y)| \le 1$. Equality holds if and only if $Y = aX + b$ almost surely for some constants $a \neq 0$ and $b$. This result follows directly from the Cauchy–Schwarz inequality applied to the inner product $\langle f, g \rangle = E[fg]$.</p>
 <p><strong>Lab Cell.</strong></p>
