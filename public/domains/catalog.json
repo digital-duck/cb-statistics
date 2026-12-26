@@ -170,13 +170,6 @@
         "language": "en"
       },
       {
-        "name": "blinding",
-        "label": "Blinding",
-        "file": "output/college.en/sonnet/html/concept_blinding.html",
-        "model": "sonnet",
-        "language": "en"
-      },
-      {
         "name": "cluster_sampling",
         "label": "Cluster Sampling",
         "file": "output/intro.en/sonnet/html/concept_cluster_sampling.html",
