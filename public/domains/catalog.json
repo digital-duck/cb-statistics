@@ -4113,6 +4113,12 @@
         "file": "output/college.zh/sonnet/html/book_test_single_mean_unknown_sd_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "confidence_interval",
+        "file": "output/college.zh/sonnet/html/book_confidence_interval_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -4253,6 +4259,13 @@
         "name": "conclusion_writing_zh",
         "label": "Conclusion Writing Zh",
         "file": "output/college.zh/sonnet/html/concept_conclusion_writing_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "confidence_interval_zh",
+        "label": "Confidence Interval Zh",
+        "file": "output/college.zh/sonnet/html/concept_confidence_interval_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
