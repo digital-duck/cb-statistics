@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mutually Exclusive Events | Introductory Statistics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mutually-exclusive-events">Mutually Exclusive Events</h2>
+<p><strong>定义。</strong> 若事件 $A$ 与 $B$ 不能同时发生，即它们没有公共结果（$A\cap B=\varnothing$），则称两者<strong>互斥</strong>。由此可得 $P(A\cap B)=P(\varnothing)=0$。注意反过来不一定成立：在 $[0,1]$ 上均匀随机取一个数，$A=[0,0.5]$ 与 $B=[0.5,1]$ 的交集概率为 $0$，但两者共享结果 $0.5$，因此并不互斥。</p>
+<p><strong>定理（互斥事件的加法法则）。</strong> 若 $A\cap B=\varnothing$，则</p>
+$$P(A\cup B)=P(A)+P(B)$$
+<p><strong>依据：</strong> 这是概率的可加性公理。对一般事件，可将 $A\cup B$ 拆成互斥的部分，得到</p>
+$$P(A\cup B)=P(A)+P(B)-P(A\cap B)$$
+<p>互斥时最后一项为零。推广到两两互斥的 $A_1,\dots,A_n$：</p>
+$$P\Big(\bigcup_{i=1}^{n}A_i\Big)=\sum_{i=1}^{n}P(A_i)$$
+<p><strong>例题。</strong> 掷两枚均匀骰子，求点数和为 $7$ 或 $11$ 的概率。</p>
+<p>一次投掷的点数和不可能既是 $7$ 又是 $11$，故两事件互斥。在 $36$ 个等可能结果中，和为 $7$ 的有 $6$ 个，和为 $11$ 的有 $2$ 个，所以</p>
+$$P(7\text{ 或 }11)=\frac{6}{36}+\frac{2}{36}=\frac{2}{9}$$
+<p><strong>解题应用：分类讨论。</strong> 袋中有 $5$ 个红球和 $4$ 个蓝球，不放回地取 $2$ 个，求两球同色的概率。</p>
+<p><strong>思路：</strong> 把复杂事件分解为若干互斥情形，分别计算后相加。“同色”可分为“两红”$R$ 与“两蓝”$B$，两者不能同时发生：</p>
+$$P(R\cup B)=\frac{\binom52}{\binom92}+\frac{\binom42}{\binom92}=\frac{10}{36}+\frac{6}{36}=\frac49$$
+<p><strong>检验：</strong> “异色”的概率为 $\dfrac{5\times4}{36}=\dfrac59$。“同色”与“异色”互斥，且涵盖所有可能（称为<strong>对立事件</strong>），概率之和应为 $1$，结果吻合。</p>
+<p><strong>常见误区：互斥不等于独立。</strong> 独立要求 $P(A\cap B)=P(A)P(B)$。若互斥的两事件概率都大于 $0$，则 $P(A\cap B)=0$，而 $P(A)P(B)>0$，所以它们<strong>一定不独立</strong>：得知 $A$ 发生，就能确定 $B$ 没有发生。</p>
+<p><strong>练习。</strong> 从一副 $52$ 张的扑克牌中抽一张。“抽到红桃或黑桃”与“抽到红桃或K”，哪一个可以直接把两个概率相加？分别算出结果。（答案：前者可以，为 $\frac12$；后者须减去红桃K，为 $\frac{4}{13}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

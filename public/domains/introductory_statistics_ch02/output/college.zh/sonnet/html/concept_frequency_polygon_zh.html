@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequency Polygon | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="frequency-polygon">Frequency Polygon</h2>
+<p><strong>定义</strong>　频数多边形（frequency polygon，也称频数折线图）是以各组<strong>组中值</strong>为横坐标、该组<strong>频数</strong>为纵坐标描点，再用线段依次连接而成的图形。若某组区间为 $[a,b)$，则组中值 $m=\dfrac{a+b}{2}$。当各组等宽时，通常在首组之前和末组之后各补一个频数为 $0$ 的组中值点，使折线落回横轴，形成封闭的多边形。</p>
+<p><strong>面积性质</strong>　设组宽为 $h$，各组频数为 $f_1,\dots,f_k$，并令 $f_0=f_{k+1}=0$。将折线下方区域分割为梯形，总面积为</p>
+$$S=\sum_{i=0}^{k}\frac{h\,(f_i+f_{i+1})}{2}=h\sum_{i=1}^{k}f_i$$
+<p>这恰好等于对应直方图的总面积。注意，该结论依赖于等组宽和两端补零。</p>
+<p><strong>例题</strong>　A 班 40 名学生的测验成绩如下，请画出频数多边形。</p>
+<p>| 分数区间 | [50,60) | [60,70) | [70,80) | [80,90) | [90,100] | |---|---|---|---|---|---| | 组中值 | 55 | 65 | 75 | 85 | 95 | | 频数 | 4 | 8 | 14 | 10 | 4 |</p>
+<p><strong>解</strong>　依次连接 $(45,0)$、$(55,4)$、$(65,8)$、$(75,14)$、$(85,10)$、$(95,4)$、$(105,0)$。图形在 $75$ 处达到峰值，两侧大致对称。总面积为 $S=10\times40=400$。</p>
+<p><strong>解题应用：比较两个分布</strong>　B 班有 25 人，各组频数依次为 $1,3,6,9,6$。哪个班的成绩整体更好？</p>
+<p>两班人数不同，直接比较频数会产生误导，应改用<strong>相对频率</strong> $f_i/n$ 作纵坐标：</p>
+<p>| 组中值 | 55 | 65 | 75 | 85 | 95 | |---|---|---|---|---|---| | A 班 | 0.10 | 0.20 | 0.35 | 0.25 | 0.10 | | B 班 | 0.04 | 0.12 | 0.24 | 0.36 | 0.24 |</p>
+<p>将两条折线画在同一坐标系中，可见 B 班的峰值在 $85$，A 班在 $75$，B 班的分布整体偏右。80 分及以上的比例分别为：A 班 $35\%$，B 班 $60\%$。</p>
+<p>再用组中值估计均值 $\bar{x}\approx\sum m_i\,(f_i/n)$，得 $\bar{x}_A\approx75.5$，$\bar{x}_B\approx81.4$。因此 B 班整体表现更好。</p>
+<p><strong>要点提醒</strong>　折线上两个组中值之间的点只起连接作用，不能当作实际观测频数来读取。由分组数据算出的均值也只是估计值。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

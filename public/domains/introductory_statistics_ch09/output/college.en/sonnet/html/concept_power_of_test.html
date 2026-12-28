@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Of Test | Introductory Statistics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="power-of-test">Power Of Test</h2>
+<p><strong>Definition.</strong> The <strong>power</strong> of a hypothesis test is the probability that it rejects the null hypothesis $H_0$ when a particular alternative is true:</p>
+$$\text{Power} = P(\text{reject } H_0 \mid H_a \text{ true}) = 1 - \beta$$
+<p>Here $\beta$ is the probability of a <strong>Type II error</strong>, which is failing to reject a false $H_0$. Power depends on the true parameter value, so it is always computed for a specific alternative.</p>
+<p>Consider a one-sided $z$-test of $H_0:\mu=\mu_0$ against $H_a:\mu>\mu_0$, with known $\sigma$, normally distributed data, and significance level $\alpha$. We reject $H_0$ when</p>
+$$\bar{X} > \mu_0 + z_\alpha\frac{\sigma}{\sqrt{n}}$$
+<p>If the true mean is $\mu_0+\delta$, standardizing $\bar{X}$ about this <em>true</em> mean gives</p>
+$$\text{Power} = \Phi\!\left(\frac{\delta\sqrt{n}}{\sigma} - z_\alpha\right)$$
+<p>where $\Phi$ is the standard normal CDF. Power therefore increases with a larger effect $\delta$, a larger sample size $n$, a larger $\alpha$, or a smaller $\sigma$.</p>
+<p><strong>Worked example.</strong> A tutoring program claims to raise mean test scores above 100. Suppose $\sigma=15$, $n=36$, and $\alpha=0.05$. What is the power if the true mean is 106?</p>
+<li><strong>Find the rejection cutoff (assume $H_0$).</strong> The standard error is $15/\sqrt{36}=2.5$, so we reject if $\bar{X} > 100 + 1.645(2.5) = 104.11$.</li>
+<li><strong>Find the probability of rejection (assume $\mu=106$).</strong></li>
+$$P(\bar{X}>104.11) = P\!\left(Z > \frac{104.11-106}{2.5}\right) = P(Z>-0.755) \approx 0.775$$
+<p>The test has about a 77.5% chance of detecting this improvement, so $\beta \approx 0.225$.</p>
+<p><strong>Problem-solving application: planning a study.</strong> The researchers want 90% power to detect the same 6-point gain. How many students do they need?</p>
+<p>Set the power formula equal to $1-\beta$. This requires $\dfrac{\delta\sqrt{n}}{\sigma} - z_\alpha = z_\beta$, so</p>
+$$n = \left(\frac{(z_\alpha+z_\beta)\,\sigma}{\delta}\right)^2$$
+<p>With $z_{0.05}=1.645$ and $z_{0.10}=1.282$:</p>
+$$n = \left(\frac{(1.645+1.282)(15)}{6}\right)^2 \approx 53.5$$
+<p>Always round <strong>up</strong>: they need $n=54$ students.</p>
+<p>Notice that halving the detectable effect to 3 points would roughly quadruple the required sample, because $n \propto 1/\delta^2$. This is why you should decide what effect size matters <em>before</em> collecting data. An underpowered study can easily miss a real effect, so "fail to reject $H_0$" is not evidence that $H_0$ is true.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch9: Hypothesis Testing with One Sample (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

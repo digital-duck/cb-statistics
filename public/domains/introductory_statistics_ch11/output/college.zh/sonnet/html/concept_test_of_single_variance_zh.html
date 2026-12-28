@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Of Single Variance | Introductory Statistics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="test-of-single-variance">Test Of Single Variance</h2>
+<p><strong>单一方差检验</strong>用于判断一个总体的方差 $\sigma^2$（或标准差 $\sigma$）是否与某个声称值 $\sigma_0^2$ 相符。它关心的是<strong>波动大小</strong>而非平均水平，常用于质量控制和风险评估。</p>
+<p><strong>定理</strong>：若 $X_1,\dots,X_n$ 是来自正态总体 $N(\mu,\sigma^2)$ 的独立样本，$S^2$ 为样本方差，则在 $H_0:\sigma^2=\sigma_0^2$ 成立时，</p>
+$$\chi^2=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}$$
+<p><strong>理由</strong>：$\frac{(n-1)S^2}{\sigma^2}=\sum_{i=1}^n\left(\frac{X_i-\bar X}{\sigma}\right)^2$。用样本均值 $\bar X$ 代替 $\mu$ 带来一个线性约束 $\sum(X_i-\bar X)=0$，因此自由度为 $n-1$。</p>
+<p>记 $\chi^2_{\alpha}$ 为<strong>右侧</strong>面积等于 $\alpha$ 的临界值，拒绝域为：</p>
+<p>| 备择假设 $H_1$ | 拒绝 $H_0$ 的条件 | |---|---| | $\sigma^2>\sigma_0^2$ | $\chi^2>\chi^2_{\alpha}$ | | $\sigma^2<\sigma_0^2$ | $\chi^2<\chi^2_{1-\alpha}$ | | $\sigma^2\ne\sigma_0^2$ | $\chi^2>\chi^2_{\alpha/2}$ 或 $\chi^2<\chi^2_{1-\alpha/2}$ |</p>
+<p>注意：此检验对正态性假设很敏感。若数据明显偏斜或有厚尾，即使样本量大，结论也可能不可靠。</p>
+<h3 id="例题">例题</h3>
+<p>某灌装机声称装量标准差为 $2$ 克。抽取 $25$ 袋，得 $s=2.5$ 克。在 $\alpha=0.05$ 下，波动是否偏大？</p>
+<li><strong>假设</strong>：$H_0:\sigma^2=4$，$H_1:\sigma^2>4$</li>
+<li><strong>统计量</strong>：$\chi^2=\dfrac{24\times 2.5^2}{4}=37.5$</li>
+<li><strong>临界值</strong>：$\chi^2_{0.05}(24)=36.415$</li>
+<li><strong>结论</strong>：$37.5>36.415$（$p\approx 0.039$），拒绝 $H_0$。有证据表明装量波动超过声称值。</li>
+<p>若改为双侧检验，上临界值为 $\chi^2_{0.025}(24)=39.364$，则不能拒绝 $H_0$。因此必须在看数据<strong>之前</strong>根据研究问题确定 $H_1$。</p>
+<h3 id="解题应用-反推达标界限">解题应用：反推达标界限</h3>
+<p>某工厂改进工艺，希望证明零件直径的标准差低于原来的 $0.5$ mm。计划抽取 $20$ 件，$\alpha=0.05$。样本标准差 $s$ 要多小才算有效？</p>
+<p>这是左侧检验，$\chi^2_{0.95}(19)=10.117$。拒绝条件为</p>
+$$\frac{19s^2}{0.25}<10.117\quad\Longrightarrow\quad s<\sqrt{\frac{10.117\times0.25}{19}}\approx 0.365$$
+<p>所以需要 $s<0.365$ mm。即使测得 $s=0.40$ mm（看似小于 $0.5$），证据仍不足以断定工艺已改进。</p>
+<p><strong>练习</strong>：若样本量增至 $30$，已知 $\chi^2_{0.95}(29)=17.708$，求新的界限，并解释它为何比 $0.365$ 更接近 $0.5$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch11: The Chi-Square Distribution (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

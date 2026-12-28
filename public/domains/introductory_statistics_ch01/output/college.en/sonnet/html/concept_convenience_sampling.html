@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convenience Sampling | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="convenience-sampling">Convenience Sampling</h2>
+<p><strong>Definition.</strong> A <em>convenience sample</em> consists of the individuals who are easiest to reach, such as classmates, passersby, or volunteers who answer an online poll. No chance mechanism decides who is included, so each population member's probability of selection is unknown and may be zero.</p>
+<p>The danger is bias, which, recall, is a systematic tendency to miss the true value in a particular direction. To see where it comes from, split a population into a reachable fraction $W$ with mean $\mu_R$ and an unreachable fraction $1-W$ with mean $\mu_U$. The population mean is</p>
+$$\mu = W\mu_R + (1-W)\mu_U.$$
+<p>Suppose the people surveyed are representative of the reachable group only. Then the sample mean $\bar{x}$ averages $\mu_R$ over repeated samples, so</p>
+$$\text{Bias} = \mu_R - \mu = (1-W)(\mu_R - \mu_U).$$
+<p>This bias vanishes only if everyone is reachable or the two groups have equal means. Sample size $n$ does not appear in the formula: collecting more convenient data reduces random variability but leaves the bias intact.</p>
+<p><strong>Worked example.</strong> A student wants the mean weekly study time at a school and surveys people in the library. Suppose library users make up 30% of students and average 14 hours, while everyone else averages 8 hours. Then</p>
+$$\mu = 0.30(14) + 0.70(8) = 9.8 \text{ hours}.$$
+<p>The library survey centers on 14 hours, so its bias is $0.70(14 - 8) = 4.2$ hours, an overestimate of about 43%. Surveying 500 library users instead of 50 would only give a more precise estimate of the wrong quantity.</p>
+<p><strong>Problem-solving application.</strong> To critique a study, ask:</p>
+<li>What is the target population?</li>
+<li>Who could actually be selected?</li>
+<li>How might the excluded people differ on the variable measured?</li>
+<li>In which direction would that difference push the estimate?</li>
+<p>Try it: a gym polls members at 6 a.m. to estimate how often all members exercise. Early arrivals are plausibly more committed than others, so the poll likely <em>overestimates</em> exercise frequency.</p>
+<p>To fix the design, number every member on the roster and let a random number generator choose whom to poll. Then follow up with chosen members who do not answer, because replacing them with whoever is handy brings back the original problem.</p>
+<p>Convenience samples remain useful for trying out a questionnaire or finding ideas to investigate later. Their results should not be generalized to a wider population without strong justification, and the usual calculations of random sampling error do not account for their bias.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

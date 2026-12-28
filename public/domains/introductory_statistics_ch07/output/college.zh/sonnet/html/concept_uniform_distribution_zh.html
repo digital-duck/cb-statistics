@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniform Distribution | Introductory Statistics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="uniform-distribution-均匀分布">Uniform Distribution（均匀分布）</h2>
+<h3 id="定义">定义</h3>
+<p>若连续随机变量 $X$ 在区间 $(a,b)$（$a<b$）内取值，且落在任意两个<strong>等长</strong>子区间内的概率相同，则称 $X$ 服从均匀分布，记作 $X\sim U(a,b)$。其概率密度函数为</p>
+$$f(x)=\begin{cases}\dfrac{1}{b-a}, & a<x<b\\[4pt] 0, & \text{其他}\end{cases}$$
+<p>密度的高度取 $\frac{1}{b-a}$，是为了使矩形总面积为 $1$。注意，对连续变量有 $P(X=x)=0$，所以“等可能”指的是等长区间等概率。</p>
+<p>累积分布函数为</p>
+$$F(x)=P(X\le x)=\begin{cases}0, & x\le a\\ \dfrac{x-a}{b-a}, & a<x<b\\ 1, & x\ge b\end{cases}$$
+<p>因此当 $a\le c\le d\le b$ 时，$P(c<X<d)=\dfrac{d-c}{b-a}$，即“子区间长度除以总长度”。</p>
+<p><strong>期望与方差</strong>：</p>
+$$E[X]=\int_a^b \frac{x}{b-a}\,dx=\frac{a+b}{2}$$
+$$\operatorname{Var}(X)=E[X^2]-(E[X])^2=\frac{a^2+ab+b^2}{3}-\frac{(a+b)^2}{4}=\frac{(b-a)^2}{12}$$
+<h3 id="例题">例题</h3>
+<p>公交车每 $12$ 分钟一班，你随机到达车站，等车时间 $X\sim U(0,12)$。</p>
+<li>等待超过 $8$ 分钟的概率：$P(X>8)=\dfrac{12-8}{12}=\dfrac13$。</li>
+<li>平均等待时间：$E[X]=6$ 分钟。</li>
+<li>标准差：$\sigma=\sqrt{12^2/12}=\sqrt{12}\approx 3.46$ 分钟。</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（条件概率）</strong>：在上述情境中，你已等了 $5$ 分钟，车还没来。还需再等超过 $4$ 分钟的概率是多少？</p>
+$$P(X>9\mid X>5)=\frac{P(X>9)}{P(X>5)}=\frac{3/12}{7/12}=\frac37$$
+<p>它不等于 $P(X>4)=\frac23$，可见均匀分布<strong>不具有无记忆性</strong>。事实上，在 $X>5$ 的条件下，$X\sim U(5,12)$。</p>
+<p><strong>问题二（反求参数）</strong>：已知 $X\sim U(a,b)$，$E[X]=10$，$\operatorname{Var}(X)=3$，求 $a,b$。</p>
+<p>由 $a+b=20$ 和 $(b-a)^2=36$，且 $b>a$，得 $b-a=6$，故 $a=7,\ b=13$。</p>
+<p><strong>解题步骤</strong>：先确定区间和密度高度，再把事件画成矩形上的一段，并只计算它与 $(a,b)$ 重叠部分的长度；遇到“已知……”时，先缩小区间再求比例。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

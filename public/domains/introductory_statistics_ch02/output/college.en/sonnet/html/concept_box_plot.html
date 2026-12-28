@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Plot | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="box-plot">Box Plot</h2>
+<p>A <strong>box plot</strong> (box-and-whisker plot) graphs a data set's <strong>five-number summary</strong>: minimum, first quartile $Q_1$, median, third quartile $Q_3$, and maximum. A box runs from $Q_1$ to $Q_3$ with a line at the median, and whiskers extend to the minimum and maximum.</p>
+<p>The box holds roughly the middle 50% of the data, so its length, $Q_3 - Q_1$, shows how spread out that middle half is. Each of the four segments (two whiskers, two parts of the box) represents about 25% of the observations. A <em>shorter</em> segment therefore means the data are more concentrated there, not that there are fewer values.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Construct a box plot for these 11 quiz completion times (minutes):</p>
+$$3,\ 5,\ 7,\ 8,\ 9,\ 11,\ 13,\ 14,\ 16,\ 18,\ 30$$
+<li><strong>Extremes:</strong> the minimum is $3$ and the maximum is $30$.</li>
+<li><strong>Median:</strong> the 6th value, $11$.</li>
+<li><strong>Quartiles:</strong> excluding the median, $Q_1$ is the median of the lower five values $(7)$, and $Q_3$ is the median of the upper five $(16)$. Software may use other quartile conventions and give slightly different results.</li>
+<li><strong>Plot:</strong> draw the box from 7 to 16, mark 11 inside it, and extend the whiskers to 3 and 30.</li>
+<p>The right whisker (14 minutes long) is much longer than the left (4 minutes), showing that the slowest quarter of times is far more spread out than the fastest quarter.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>You must reach class within 32 minutes. Which bus route is more reliable?</p>
+<p>| Route | Min | $Q_1$ | Median | $Q_3$ | Max | |---|---|---|---|---|---| | A | 20 | 24 | 27 | 30 | 36 | | B | 15 | 19 | 25 | 33 | 48 |</p>
+<p>Route B has the lower median, so it is faster on a typical day. However, the question is about meeting a deadline.</p>
+<li>For A, $Q_3 = 30 < 32$, so at least about 75% of trips arrive in time.</li>
+<li>For B, 32 lies between the median and $Q_3$, so the summary guarantees only about 50%, and the true figure is no more than about 75%.</li>
+<p><strong>Choose Route A.</strong> Its box is $30 - 24 = 6$ minutes long compared with B's $33 - 19 = 14$, showing much more consistent travel times for the middle half of trips.</p>
+<p>The general strategy is to match the question to the feature: use the median for a typical value, the box length for consistency, and quartiles or the maximum for deadlines and risk. Remember that a box plot hides sample size and can conceal multiple peaks, so check a histogram when the distribution's shape matters.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

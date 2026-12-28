@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,38 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="probability-density-function">Probability Density Function</h2>
-<p><strong>Definition.</strong> Let $X$ be a continuous random variable. A function $f : \mathbb{R} \to \mathbb{R}$ is called a <em>probability density function</em> (PDF) of $X$ if it satisfies two conditions:</p>
-<li>$f(x) \geq 0$ for all $x \in \mathbb{R}$, and</li>
-<li>$\displaystyle\int_{-\infty}^{\infty} f(x)\,dx = 1$.</li>
-<p>The probability that $X$ takes a value in the interval $[a, b]$ is then given by</p>
-$$P(a \leq X \leq b) = \int_a^b f(x)\,dx.$$
-<p>Unlike a discrete probability mass function, $f(x)$ does not represent a probability directly — in particular, $f(x)$ may exceed 1. Rather, $f(x)\,dx$ represents the <em>infinitesimal probability</em> of $X$ falling in the interval $[x, x + dx]$.</p>
-<hr>
-<p><strong>Worked Example.</strong> Consider the function</p>
-$$f(x) = \begin{cases} \lambda e^{-\lambda x} & x \geq 0, \\ 0 & x < 0, \end{cases}$$
-<p>where $\lambda > 0$. This is the PDF of the <em>exponential distribution</em>. Verify the normalization condition:</p>
-$$\int_0^{\infty} \lambda e^{-\lambda x}\,dx = \lambda \cdot \left[-\frac{1}{\lambda}e^{-\lambda x}\right]_0^{\infty} = \lambda \cdot \frac{1}{\lambda} = 1. \checkmark$$
-<p>The probability that $X \leq 2$ with $\lambda = 1$ is $\int_0^2 e^{-x}\,dx = 1 - e^{-2} \approx 0.865$.</p>
-<hr>
-<p><strong>Theorem (Existence of the CDF).</strong> If $f$ is the PDF of $X$, the <em>cumulative distribution function</em> $F(x) = P(X \leq x)$ is given by</p>
-$$F(x) = \int_{-\infty}^{x} f(t)\,dt.$$
-<p>By the Fundamental Theorem of Calculus, $F$ is differentiable wherever $f$ is continuous, and $F'(x) = f(x)$. This relationship is the bridge between integration and probability: the PDF is the derivative of the CDF.</p>
-<hr>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, exp, integrate, oo, plot
-
-x, lam = symbols('x lambda', positive=True)
-f = lam * exp(-lam * x)
-
-# Verify normalization
-print(integrate(f, (x, 0, oo)))          # → 1
-
-# Compute P(X &lt;= 2) for lambda = 1
-print(integrate(f.subs(lam, 1), (x, 0, 2)))  # → 1 - exp(-2)
-
-plot(f.subs(lam, 1), (x, 0, 6), ylabel='f(x)', title='Exponential PDF (λ=1)')</code></pre>
+<p>A continuous random variable $X$, such as a waiting time or a length, can take any value in an interval. A <strong>probability density function (PDF)</strong> is a function $f$ that assigns probabilities to intervals through area:</p>
+$$P(a \le X \le b) = \int_a^b f(x)\,dx$$
+<p>A valid PDF satisfies two conditions:</p>
+<li>$f(x) \ge 0$ for all $x$</li>
+<li>$\displaystyle\int_{-\infty}^{\infty} f(x)\,dx = 1$</li>
+<p>Note that $f(x)$ is <strong>not</strong> a probability. It is probability <em>per unit of $x$</em>, so it can exceed 1. Any single point has zero width, so $P(X=a)=\int_a^a f(x)\,dx=0$. Therefore $<$ and $\le$ give the same answer.</p>
+<p>The <strong>cumulative distribution function</strong> $F(x)=P(X\le x)=\int_{-\infty}^{x} f(t)\,dt$ accumulates this area. Wherever $f$ is continuous, $F'(x)=f(x)$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $f(x)=kx(2-x)$ on $[0,2]$ and $0$ elsewhere. Find $k$ and $P(X\le 0.5)$.</p>
+<p><strong>Normalize</strong> so the total area is 1:</p>
+$$\int_0^2 kx(2-x)\,dx = k\left[x^2-\frac{x^3}{3}\right]_0^2=\frac{4k}{3}=1 \quad\Rightarrow\quad k=\frac34$$
+<p><strong>Integrate</strong> over the requested interval:</p>
+$$P(X\le 0.5)=\frac34\left[x^2-\frac{x^3}{3}\right]_0^{0.5}=\frac{5}{32}\approx 0.156$$
+<p>The interval covers 25% of the range but holds only about 16% of the probability, because the density is low near the endpoints.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>The time $T$ (in minutes) until the next customer arrives is modeled by the exponential density $f(t)=\lambda e^{-\lambda t}$ for $t\ge0$, with a mean of $1/\lambda = 5$ minutes. So $\lambda=0.2$.</p>
+<p><strong>What is the chance of waiting more than 10 minutes?</strong></p>
+$$P(T>10)=\int_{10}^{\infty}0.2e^{-0.2t}\,dt=e^{-2}\approx 0.135$$
+<p><strong>What waiting time is exceeded only 5% of the time?</strong> Here the probability is known and the boundary is unknown:</p>
+$$P(T>c)=e^{-0.2c}=0.05 \quad\Rightarrow\quad c=5\ln 20\approx 14.98 \text{ minutes}$$
+<p><strong>Strategy:</strong> (1) identify the support, where $f>0$; (2) use total area $=1$ to find unknown constants; (3) translate the question into an interval; (4) integrate, or solve for the boundary.</p>
+<p><strong>Try it:</strong> For the arrival model, find the median waiting time $m$, where $F(m)=0.5$. You should get $5\ln 2\approx 3.47$ minutes. It is less than the mean because the long right tail pulls the mean upward.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

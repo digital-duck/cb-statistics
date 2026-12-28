@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequency Polygon | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="frequency-polygon">Frequency Polygon</h2>
+<p><strong>Definition.</strong> A <em>frequency polygon</em> is a graph of a distribution formed by plotting the point $(m_i, f_i)$ for each class interval and joining consecutive points with line segments. Here $f_i$ is the class frequency and $m_i$ is the class midpoint:</p>
+$$m_i = \frac{L_i + U_i}{2}$$
+<p>where $L_i$ and $U_i$ are the lower and upper class boundaries. To close the polygon, add one empty class at each end, so the graph starts and finishes on the horizontal axis.</p>
+<p>With equal class width $w$, the area under the closed polygon equals the area of the corresponding histogram, $w\sum f_i$. To see why, apply the trapezoid rule with $f_0 = f_{k+1} = 0$:</p>
+$$A = \sum_{i=0}^{k} \frac{w(f_i + f_{i+1})}{2} = w\sum_{i=1}^{k} f_i$$
+<p>Each interior frequency appears in two trapezoids, each time with weight one half.</p>
+<p><strong>Worked example.</strong> Test scores for 40 students in Class A are grouped below.</p>
+<p>| Score interval | Midpoint | Frequency | Relative frequency | |---|---|---|---| | 50 to <60 | 55 | 4 | 0.10 | | 60 to <70 | 65 | 10 | 0.25 | | 70 to <80 | 75 | 14 | 0.35 | | 80 to <90 | 85 | 8 | 0.20 | | 90 to <100 | 95 | 4 | 0.10 |</p>
+<p>Plot, in order, $(45,0), (55,4), (65,10), (75,14), (85,8), (95,4), (105,0)$ and connect them. The peak at 75 identifies the modal class, 70 to <80. The area is $10 \times 40 = 400$. The points at 45 and 105 are anchors, not observed scores.</p>
+<p><strong>Problem-solving application.</strong> Class B has 80 students, with frequencies $4, 12, 24, 28, 12$ in the same intervals. Which class performed better?</p>
+<p>Raw counts mislead because the class sizes differ. Convert to relative frequencies, $f_i / n$, giving Class B: $0.05, 0.15, 0.30, 0.35, 0.15$. Overlaying both <em>relative frequency polygons</em> shows that B has the same shape of single peak, but it occurs at 85 instead of 75, shifted toward higher scores.</p>
+<p>To quantify the shift, estimate each mean from the midpoints:</p>
+$$\bar{x} \approx \sum m_i \frac{f_i}{n}$$
+<p>This gives $\bar{x}_A \approx 74.5$ and $\bar{x}_B \approx 79.0$, so Class B averaged about 4.5 points higher.</p>
+<p>Note that a segment between midpoints is a visual guide. Its height at a score such as 70 is not an observed frequency.</p>
+<p><strong>Try it.</strong> What percentage of each class scored at least 80? (Add the last two relative frequencies: A has 30%, B has 50%.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Interval | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="class-interval-组距区间">Class Interval（组距区间）</h2>
+<p><strong>定义</strong></p>
+<p>组区间（class interval）是把数据取值范围划分成的一段段子区间，用来构造直方图（histogram）。选定起点 $a$ 和组宽 $w>0$ 后，第 $k$ 个组区间为</p>
+$$I_k=[\,a+(k-1)w,\; a+kw\,),\quad k=1,2,\dots,m$$
+<p>采用左闭右开的约定，可保证每个数据恰好落入一组。组中值为 $a+(k-\tfrac12)w$。要覆盖全部数据，需满足 $a\le x_{\min}$ 且 $a+mw>x_{\max}$。</p>
+<p>若第 $k$ 组的频数为 $f_k$，数据总数为 $n$，则频率密度直方图的高度为 $h_k=\dfrac{f_k}{nw}$。此时各矩形面积之和为 $\sum_k h_k w=\sum_k f_k/n=1$。</p>
+<p><strong>例题</strong></p>
+<p>12 名学生的测验分数为： 52, 57, 61, 64, 68, 70, 73, 75, 78, 80, 86, 94。</p>
+<p>取 $a=50$，$w=10$。由于 $x_{\max}=94$，需要 $m=5$ 组。</p>
+<p>| 组区间 | 数据 | 频数 $f_k$ | 密度 $h_k$ | |---|---|---|---| | $[50,60)$ | 52, 57 | 2 | $2/120$ | | $[60,70)$ | 61, 64, 68 | 3 | $3/120$ | | $[70,80)$ | 70, 73, 75, 78 | 4 | $4/120$ | | $[80,90)$ | 80, 86 | 2 | $2/120$ | | $[90,100)$ | 94 | 1 | $1/120$ |</p>
+<p>注意：70 归入 $[70,80)$，而不是 $[60,70)$；80 同理归入 $[80,90)$。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题 1：</strong> 希望把上述数据分成约 4 组，组宽应取多少？</p>
+<p>极差为 $94-52=42$，$42/4=10.5$。为便于阅读，可向上取为 $w=12$，并令 $a=50$。四组为 $[50,62)$、$[62,74)$、$[74,86)$、$[86,98)$，频数依次为 $3,4,3,2$。检验：$3+4+3+2=12$。</p>
+<p>可见，改变 $a$ 或 $w$ 会改变直方图的形状。组宽过大会掩盖细节，过小则使图形零碎、噪声明显。常用的初始参考是 Sturges 公式 $m\approx\lceil\log_2 n\rceil+1$，本例给出 $m=5$。它只是经验法则，不是定理。</p>
+<p><strong>问题 2：</strong> 仅凭第一张表，估计分数低于 75 的比例。</p>
+<p>前两组共有 5 人。75 位于 $[70,80)$ 的中点，假设组内数据均匀分布，则该组约有 $4\times 0.5=2$ 人低于 75。估计比例为 $(5+2)/12\approx 0.583$。</p>
+<p>原始数据中的实际比例为 $7/12$，两者恰好一致。一般情况下，分组会丢失组内信息，所以这类结果只是近似值。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

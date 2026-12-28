@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,26 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="z-score-confidence">Z Score Confidence</h2>
-<p><strong>Definition.</strong> Recall that when $X_1, X_2, \ldots, X_n$ are independent observations from a population with mean $\mu$ and known standard deviation $\sigma$, the standardized sample mean $Z = (\bar{X} - \mu)/(\sigma/\sqrt{n})$ follows a standard normal distribution, exactly for normal populations and approximately for large $n$ by the Central Limit Theorem. Building on this, a <em>z-score confidence interval</em> for $\mu$ at confidence level $1 - \alpha$ is the interval</p>
-$$\bar{X} \;\pm\; z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}},$$
-<p>where $z_{\alpha/2}$ is the upper $\alpha/2$ critical value of the standard normal, satisfying $P(Z \leq z_{\alpha/2}) = 1 - \alpha/2$. This is the single new object introduced here: an interval, constructed from observed data, designed so that the true mean is captured with a prescribed probability.</p>
-<p><strong>Worked Example.</strong> A quality-control engineer measures the fill volume (in mL) of $n = 64$ bottles. The sample mean is $\bar{X} = 502.3$ mL and the known population standard deviation is $\sigma = 4.0$ mL. Construct a 95% confidence interval for the true mean fill $\mu$.</p>
-<p>For $1 - \alpha = 0.95$, we have $\alpha/2 = 0.025$, giving $z_{0.025} = 1.96$. The margin of error is</p>
-$$E = 1.96 \cdot \frac{4.0}{\sqrt{64}} = 1.96 \cdot 0.5 = 0.98 \text{ mL}.$$
-<p>The 95% confidence interval is therefore $[501.32,\; 503.28]$ mL. We interpret this as: if this procedure were repeated on many independent samples of size 64, approximately 95% of the resulting intervals would contain the true mean $\mu$.</p>
-<p><strong>Key Theorem (Coverage Guarantee).</strong> Under the assumptions above, the random interval $\bigl[\bar{X} - z_{\alpha/2}\,\sigma/\!\sqrt{n},\; \bar{X} + z_{\alpha/2}\,\sigma/\!\sqrt{n}\bigr]$ satisfies</p>
-$$P\!\left(\mu \in \left[\bar{X} - z_{\alpha/2}\tfrac{\sigma}{\sqrt{n}},\;\bar{X} + z_{\alpha/2}\tfrac{\sigma}{\sqrt{n}}\right]\right) = 1 - \alpha.$$
-<p>The probability is over the randomness in $\bar{X}$; once data are observed, $\mu$ is fixed and the interval either contains it or does not. Confidence is a property of the <em>procedure</em>, not of a single realized interval.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>import sympy as sp
-
-x_bar, sigma, n, z = 502.3, 4.0, 64, 1.96
-se = sigma / sp.sqrt(n)
-lower = sp.Rational(x_bar) - z * se
-upper = sp.Rational(x_bar) + z * se
-print(f"95% CI: [{float(lower):.4f}, {float(upper):.4f}] mL")</code></pre>
+<p><strong>Definition.</strong> For a confidence level $C$ (as a decimal), the critical value $z^*$ is the number that traps area $C$ in the center of the standard normal distribution $Z \sim N(0,1)$:</p>
+$$P(-z^* \le Z \le z^*) = C$$
+<p>By symmetry, the two tails share the remaining area $1-C$ equally. The total area to the left of $z^<em>$ is therefore $(1+C)/2$, and you can find $z^</em>$ by looking up that area in a standard normal table or using a calculator's inverse normal function.</p>
+<p>| Confidence level | Area to the left of $z^<em>$ | $z^</em>$ | |---|---|---| | 90% | 0.950 | 1.645 | | 95% | 0.975 | 1.960 | | 99% | 0.995 | 2.576 |</p>
+<p><strong>Why it gives an error bound.</strong> Suppose we take a random sample of size $n$ from a population with mean $\mu$ and <em>known</em> standard deviation $\sigma$. If the population is normal (or $n$ is large enough for the Central Limit Theorem to apply), then $Z = \dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}$ is standard normal, at least approximately. Substituting into the probability statement above and rearranging gives</p>
+$$P\!\left(\bar{X} - z^*\frac{\sigma}{\sqrt{n}} \le \mu \le \bar{X} + z^*\frac{\sigma}{\sqrt{n}}\right) = C$$
+<p>The error bound is therefore $E = z^*\dfrac{\sigma}{\sqrt{n}}$. The confidence level describes the method: in repeated sampling, a proportion $C$ of the intervals built this way contain $\mu$.</p>
+<p><strong>Worked example.</strong> A filling machine has known $\sigma = 6$ mL. A sample of $n = 36$ bottles has $\bar{x} = 502$ mL. Find a 95% confidence interval.</p>
+<li>Area to the left of $z^<em>$: $(1+0.95)/2 = 0.975$, so $z^</em> = 1.960$.</li>
+<li>Error bound: $E = 1.960 \cdot \dfrac{6}{\sqrt{36}} = 1.96$ mL.</li>
+<li>Interval: $502 \pm 1.96$, or $(500.04,\ 503.96)$ mL.</li>
+<p>We are 95% confident the true mean fill lies in this interval.</p>
+<p><strong>Problem-solving application.</strong> The engineer now wants 99% confidence with an error bound of at most 1.5 mL. How many bottles are needed? Require $z^*\sigma/\sqrt{n} \le E$ and solve for $n$:</p>
+$$n \ge \left(\frac{z^*\sigma}{E}\right)^2 = \left(\frac{2.576 \times 6}{1.5}\right)^2 \approx 106.17$$
+<p>Round <strong>up</strong> to $n = 107$, since 106 bottles would miss the target.</p>
+<p>Notice the trade-offs: raising confidence increases $z^<em>$ and widens the interval, while halving $E$ requires about four times the sample size. Also check that $\sigma$ is truly known: if you only have an estimate from the sample, this $z^</em>$ method is generally not the right one.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

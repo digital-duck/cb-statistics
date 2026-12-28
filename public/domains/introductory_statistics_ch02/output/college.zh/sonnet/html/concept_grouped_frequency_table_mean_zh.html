@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grouped Frequency Table Mean | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="grouped-frequency-table-mean">Grouped Frequency Table Mean</h2>
+<p><strong>定义。</strong> 当原始数据被归入若干区间（组）后，每个观测值的具体大小已经丢失，因此只能<strong>估计</strong>均值。设第 $i$ 组的区间为 $[a_i, b_i)$，频数为 $f_i$，组中值为 $m_i = \dfrac{a_i+b_i}{2}$，共 $k$ 组，则</p>
+$$\bar{x} \approx \frac{\sum_{i=1}^{k} f_i m_i}{\sum_{i=1}^{k} f_i}$$
+<p>它本质上是以频数为权重的组中值加权平均：我们用 $m_i$ 代表该组内的每一个数据。</p>
+<p><strong>误差界。</strong> 设组距均为 $h$，估计值为 $\hat{x}$，真实均值为 $\bar{x}$，则 $|\bar{x}-\hat{x}| \le \dfrac{h}{2}$。</p>
+<p><em>证明：</em> 记 $n=\sum f_i$。每个数据 $x_j$ 与其所在组的组中值 $m_{(j)}$ 满足 $|x_j - m_{(j)}| \le h/2$，故</p>
+$$|\bar{x}-\hat{x}| = \frac{1}{n}\Big|\sum_{j=1}^{n}(x_j-m_{(j)})\Big| \le \frac{1}{n}\cdot n\cdot\frac{h}{2} = \frac{h}{2} \qquad \blacksquare$$
+<p>若各组内数据大致对称地分布在组中值两侧，偏差会相互抵消，实际误差通常远小于此上界。</p>
+<p><strong>例题。</strong> 40 名学生完成一项任务的用时（分钟）如下：</p>
+<p>| 用时 $t$ | 频数 $f_i$ | 组中值 $m_i$ | $f_i m_i$ | |---|---|---|---| | $0 \le t < 10$ | 6 | 5 | 30 | | $10 \le t < 20$ | 14 | 15 | 210 | | $20 \le t < 30$ | 12 | 25 | 300 | | $30 \le t < 40$ | 8 | 35 | 280 | | <strong>合计</strong> | <strong>40</strong> | | <strong>820</strong> |</p>
+<p>因此 $\hat{x} = 820/40 = 20.5$ 分钟。由误差界可知，真实均值必在 $15.5$ 到 $25.5$ 分钟之间。</p>
+<p><strong>解题应用：反求缺失频数。</strong> 某表的组中值为 $5, 15, 25$，频数依次为 $4, p, 6$，估计均值为 $16$。求 $p$。</p>
+<li>列出方程：$\dfrac{4(5)+15p+6(25)}{4+p+6}=16$</li>
+<li>化简：$170+15p = 160+16p$</li>
+<li>解得：$p=10$</li>
+<p>检验：$\dfrac{20+150+150}{20}=16$ ✓</p>
+<p><strong>常见错误：</strong></p>
+<li>用组数 $k$ 作分母，正确的分母是总频数 $\sum f_i$。</li>
+<li>用区间端点代替组中值。若统一改用左端点，估计值会恰好偏低 $h/2$。</li>
+<li>对取整数据忽略真实组界。例如分组“10–19”与“20–29”中，第一组的真实区间是 $9.5$ 到 $19.5$，组中值为 $14.5$。</li>
+<li>开口组（如“40 及以上”）没有自然的组中值，必须先说明所假定的上界，此时上述误差界也不一定成立。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

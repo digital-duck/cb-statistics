@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Way Anova Lab | Introductory Statistics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="one-way-anova-lab">One Way Anova Lab</h2>
+<p><strong>单因素方差分析</strong>（one-way ANOVA）用于检验三个或更多独立总体的均值是否相等：</p>
+$$H_0:\mu_1=\mu_2=\cdots=\mu_k,\qquad H_a:\text{至少有一个均值不同}$$
+<p>它把总变异分解为组间与组内两部分，即 $SST=SSB+SSW$，其中</p>
+$$SSB=\sum_{i=1}^{k} n_i(\bar x_i-\bar x)^2,\quad SSW=\sum_{i=1}^{k}\sum_{j=1}^{n_i}(x_{ij}-\bar x_i)^2$$
+<p>检验统计量为</p>
+$$F=\frac{MSB}{MSW}=\frac{SSB/(k-1)}{SSW/(N-k)}$$
+<p>当各组独立随机抽样、总体近似正态且方差相等时，若 $H_0$ 成立，则 $F\sim F_{k-1,\,N-k}$。$F$ 越大，说明组间差异相对于组内波动越明显。</p>
+<h3 id="实验示例">实验示例</h3>
+<p>在同一市场随机记录三类食品各 5 种的价格（元/斤，以下为示范数据）：</p>
+<p>| 类别 | 价格 | 均值 | 组内平方和 | |---|---|---|---| | 水果 | 8, 10, 12, 9, 11 | 10 | 10 | | 蔬菜 | 5, 7, 6, 4, 8 | 6 | 10 | | 面包 | 14, 11, 13, 10, 12 | 12 | 10 |</p>
+<p>总均值 $\bar x=28/3$，因此 $SSB\approx 93.33$，$SSW=30$。</p>
+$$F=\frac{93.33/2}{30/12}\approx 18.67$$
+<p>取 $\alpha=0.05$，临界值 $F_{0.05}(2,12)\approx 3.89$。由于 $18.67>3.89$（$p\approx 0.0002$），拒绝 $H_0$：三类食品的平均价格不全相同。效应量 $\eta^2=SSB/SST\approx 0.76$，即样本中约 76% 的价格变异与类别有关。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：究竟哪些类别不同？</strong> ANOVA 显著并不代表两两都不同。用 Tukey 事后检验（$q\approx 3.77$）：</p>
+$$HSD=q\sqrt{MSW/n}=3.77\sqrt{2.5/5}\approx 2.67$$
+<p>水果与蔬菜（相差 4）、面包与蔬菜（相差 6）差异显著；面包与水果（相差 2）证据不足。</p>
+<p><strong>问题二：若均值不变，但每个价格到本组均值的距离变为 3 倍，结论如何？</strong> $SSW$ 变为原来的 9 倍，即 270，故 $F=46.67/22.5\approx 2.07<3.89$，不能拒绝 $H_0$。可见同样的均值差异，在数据波动大时可能无法检出。</p>
+<p><strong>动手任务：</strong> 自行收集每类至少 10 个价格，并完成：</p>
+<li>统一计价单位，说明抽样方法。</li>
+<li>画箱线图，检查离群值、偏态及方差是否相近（若方差明显不等，改用 Welch ANOVA）。</li>
+<li>计算 $F$、$p$ 和 $\eta^2$。</li>
+<li>用一句话写出结论，并注明结论只适用于所抽样的市场和时间。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch13: F Distribution and One-Way ANOVA (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

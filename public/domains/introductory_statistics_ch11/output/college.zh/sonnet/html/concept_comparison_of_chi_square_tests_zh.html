@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparison Of Chi Square Tests | Introductory Statistics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="comparison-of-chi-square-tests">Comparison Of Chi Square Tests</h2>
+<p><strong>定义。</strong> 三种卡方检验使用同一个统计量，衡量观测频数 $O$ 与原假设下期望频数 $E$ 的偏离：</p>
+$$\chi^2=\sum\frac{(O-E)^2}{E}$$
+<p>它们的区别在于抽取了几个总体、记录了几个分类变量：</p>
+<p>| 检验 | 数据来源 | 原假设 $H_0$ | 期望频数 | 自由度 | |---|---|---|---|---| | 拟合优度 | 1个样本，1个变量 | 总体分布符合指定比例 $p_i$ | $np_i$ | $k-1$ | | 独立性 | 1个样本，2个变量 | 两变量相互独立 | $\dfrac{\text{行和}\times\text{列和}}{n}$ | $(r-1)(c-1)$ | | 同质性 | 多个独立样本，1个变量 | 各总体的分布相同 | $\dfrac{\text{行和}\times\text{列和}}{n}$ | $(r-1)(c-1)$ |</p>
+<p>其中 $k$ 为类别数，$r$、$c$ 为行数和列数。若拟合优度检验中有 $m$ 个参数由数据估计，自由度应为 $k-1-m$。三者都要求随机抽样（或随机分组）、观测相互独立，且期望频数通常不小于 5。</p>
+<p><strong>例题。</strong> 从某校高一、高二<strong>分别</strong>随机抽取 100 人，调查最喜欢的运动：</p>
+<p>| | 篮球 | 足球 | 游泳 | |---|---|---|---| | 高一 | 50 | 30 | 20 | | 高二 | 30 | 40 | 30 |</p>
+<p>两个样本、一个变量，因此用<strong>同质性检验</strong>。$H_0$：两个年级的运动偏好分布相同；$H_a$：分布不同。</p>
+<p>每行的期望频数均为 $40, 35, 25$，故</p>
+$$\chi^2=2\left(\frac{10^2}{40}+\frac{5^2}{35}+\frac{5^2}{25}\right)\approx 8.43,\qquad df=2$$
+<p>由于 $8.43>5.991$（$\alpha=0.05$ 的临界值），$p\approx 0.015$，拒绝 $H_0$：有证据表明两个年级的偏好分布不同。</p>
+<p><strong>解题应用。</strong> 依次问两个问题：</p>
+<li>抽了几个样本（或实验组）？</li>
+<li>每个个体记录了几个分类变量？</li>
+<p>试判断下列情形：</p>
+<li><strong>甲：</strong> 掷一颗骰子 600 次，检验它是否均匀。</li>
+<li><strong>乙：</strong> 随机调查 500 名成年人，记录每人的吸烟状况和运动习惯。</li>
+<li><strong>丙：</strong> 将患者随机分到三种疗法组，比较“痊愈、好转、无效”的比例。</li>
+<p><strong>答案：</strong> 甲为拟合优度检验（$df=5$）。乙为独立性检验，因为只有总人数事先固定。丙为同质性检验，因为各组是分别设定的处理组。</p>
+<p>注意，同一张列联表既可能来自独立性设计，也可能来自同质性设计。两者计算完全相同，但假设和结论的表述不同，因此必须根据<strong>数据收集方式</strong>判断，不能只看表格外形。此外，拒绝 $H_0$ 本身并不说明因果关系；只有随机化实验（如丙）才能支持因果结论。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch11: The Chi-Square Distribution (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

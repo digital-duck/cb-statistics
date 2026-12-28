@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levels Of Measurement | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="levels-of-measurement">Levels Of Measurement</h2>
+<p><strong>测量层次</strong>（levels of measurement）按照“数字携带了多少真实信息”，将数据分为四类。判断依据是<strong>容许变换</strong> $f$：用 $f$ 对数据重新编码后，原有信息保持不变。</p>
+<p>| 层次 | 有意义的关系 | 容许变换 | 例子 | 典型统计量 | |---|---|---|---|---| | 定类（nominal） | $=,\ \neq$ | 任意一一映射 | 血型 | 众数 | | 定序（ordinal） | 另加 $<,\ >$ | 严格递增函数 | 满意度等级 | 中位数 | | 定距（interval） | 另加差值比较 | $f(x)=ax+b,\ a>0$ | 摄氏温度 | 均值、标准差 | | 定比（ratio） | 另加比值 | $f(x)=ax,\ a>0$ | 质量、开尔文温度 | 几何平均、变异系数 |</p>
+<p><strong>有意义性原则</strong>：一个统计结论当且仅当在所有容许变换下真假不变时，才是有意义的。</p>
+<p><strong>定理</strong>：定距数据的差值之比有意义，数值之比则不一定。</p>
+<p><strong>证明</strong>：设 $y=ax+b$ 且 $a>0$，当 $x_3\neq x_4$ 时，</p>
+$$\frac{y_1-y_2}{y_3-y_4}=\frac{a(x_1-x_2)}{a(x_3-x_4)}=\frac{x_1-x_2}{x_3-x_4}$$
+<p>而 $\dfrac{y_1}{y_2}=\dfrac{ax_1+b}{ax_2+b}$，当 $b\neq 0$ 且 $x_1\neq x_2$ 时，它不等于 $\dfrac{x_1}{x_2}$。$\qquad\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p><strong>问</strong>：气温从 $10^\circ\text{C}$ 升到 $20^\circ\text{C}$，能说“热了一倍”吗？</p>
+<p><strong>解</strong>：换算公式为 $F=1.8C+32$，两个温度分别是 $50^\circ\text{F}$ 和 $68^\circ\text{F}$。比值由 $2$ 变成 $1.36$，结论依赖于单位，因此没有意义。若换成开尔文温度（有绝对零点），比值为 $293.15/283.15\approx 1.035$，即热力学温度只升高约 $3.5\%$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问</strong>：两组顾客按 1 至 5 级评分，A 组为 $\{1,5\}$，B 组为 $\{4,4\}$。能否根据均值断定 B 组更满意？</p>
+<p><strong>分析</strong>：评分是定序数据。原编码下，$\bar{A}=3<\bar{B}=4$。现在把最高级的编码 $5$ 改为 $10$，等级顺序完全不变，但 $\bar{A}=5.5>\bar{B}=4$。结论发生反转，所以仅凭定序信息，<strong>不能</strong>比较均值。</p>
+<p>更稳妥的做法是报告各等级的频数分布或中位数，或使用基于秩的方法（如 Mann–Whitney U 检验）。若坚持使用均值，必须明确声明并论证“相邻等级间距相等”这一额外假设。</p>
+<p><strong>解题步骤</strong>：遇到数据时依次自问：类别有顺序吗？间距相等吗？零点是否表示“完全没有”？再据此选择在容许变换下结论不变的统计方法。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,37 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="置信水平">置信水平</h2>
-<h3 id="定义">定义</h3>
-<p>设总体参数 $\theta$ 未知，统计学家基于样本构造一个随机区间 $[L(\mathbf{X}),\, U(\mathbf{X})]$，使得</p>
-$$P\!\bigl(L(\mathbf{X}) \le \theta \le U(\mathbf{X})\bigr) = 1 - \alpha,$$
-<p>则称 $1-\alpha$ 为该区间估计的<strong>置信水平</strong>（confidence level），对应的区间称为<strong>置信区间</strong>（confidence interval）。其中 $\alpha \in (0,1)$ 为显著性水平，常取 $0.05$ 或 $0.01$，即置信水平分别为 $95\%$ 或 $99\%$。需特别强调：置信水平描述的是<strong>区间构造方法</strong>在重复抽样中覆盖真值的频率，而非某个具体区间包含 $\theta$ 的概率——一旦样本固定，区间本身是确定的数值，不再涉及概率。</p>
-<h3 id="典型例题">典型例题</h3>
-<p>设总体 $X \sim N(\mu, \sigma^2)$，$\sigma^2$ 已知，从中抽取容量为 $n$ 的简单随机样本，样本均值为 $\bar{X}$。由于</p>
-$$Z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0,1),$$
-<p>对给定置信水平 $1-\alpha$，查标准正态表得临界值 $z_{\alpha/2}$，使得 $P(-z_{\alpha/2} \le Z \le z_{\alpha/2}) = 1-\alpha$。整理后得 $\mu$ 的置信区间为</p>
-$$\left[\bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}},\; \bar{X} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\right].$$
-<p><strong>具体数值</strong>：设 $\sigma=10$，$n=25$，$\bar{x}=80$，置信水平取 $95\%$，则 $z_{0.025}=1.96$，区间为 $[80-1.96\times 2,\; 80+1.96\times 2] = [76.08,\; 83.92]$。</p>
-<h3 id="核心定理">核心定理</h3>
-<p><strong>区间长度与置信水平的权衡</strong>：在样本量 $n$ 与总体方差 $\sigma^2$ 固定的条件下，置信区间的半宽为 $z_{\alpha/2}\,\sigma/\sqrt{n}$。置信水平 $1-\alpha$ 越高，$z_{\alpha/2}$ 越大，区间越宽，估计精度越低。若要在提高置信水平的同时保持区间宽度不变，唯一途径是增大样本量 $n$。</p>
-<h3 id="实验单元-sympy">实验单元（SymPy）</h3>
-<pre><code>from sympy import symbols, stats, N, Rational
-from sympy.stats import Normal, P
-
-# 定义标准正态随机变量
-Z = Normal('Z', 0, 1)
-
-# 计算 95% 置信水平对应的临界值
-alpha = Rational(5, 100)
-z_crit = stats.quantile(Z, 1 - alpha/2)
-print("z_{alpha/2} =", N(z_crit, 5))
-
-# 构造置信区间（sigma=10, n=25, x_bar=80）
-import sympy as sp
-sigma, n, x_bar = 10, 25, 80
-half_width = N(z_crit, 5) * sigma / sp.sqrt(n)
-print(f"置信区间: [{x_bar - half_width:.4f}, {x_bar + half_width:.4f}]")</code></pre>
+<p><strong>定义：</strong> 置信水平是指用同一方法反复抽样、构造区间时，所有可能的区间中预期包含总体参数真值的百分比，记作 $1-\alpha$。若区间端点为由样本 $X$ 算出的 $L(X)$ 和 $U(X)$，参数为 $\theta$，则精确的 $1-\alpha$ 置信区间满足</p>
+$$P_\theta\big(L(X)\le\theta\le U(X)\big)=1-\alpha$$
+<p>这里随机的是区间端点，$\theta$ 是固定的未知常数。因此，置信水平描述的是<strong>方法</strong>的长期成功率。</p>
+<p><strong>定理：</strong> 若 $X_1,\dots,X_n$ 独立同分布于 $N(\mu,\sigma^2)$，且 $\sigma$ 已知，则 $\bar X\pm z^<em>\dfrac{\sigma}{\sqrt n}$ 的置信水平为 $1-\alpha$，其中 $P(-z^</em>\le Z\le z^*)=1-\alpha$，$Z\sim N(0,1)$。</p>
+<p><strong>证明：</strong> 由于 $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$，对不等式 $-z^<em>\le Z\le z^</em>$ 移项，得到等价形式</p>
+$$\bar X-z^*\frac{\sigma}{\sqrt n}\le\mu\le\bar X+z^*\frac{\sigma}{\sqrt n}$$
+<p>两个事件等价，故概率同为 $1-\alpha$。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>某测验分数服从正态分布，$\sigma=15$。随机抽取 $36$ 人，得 $\bar x=102$。求总体均值 $\mu$ 的 $95\%$ 置信区间。</p>
+<p>取 $z^*=1.96$，误差界限为</p>
+$$E=1.96\times\frac{15}{\sqrt{36}}=4.9$$
+<p>区间为 $(97.1,\ 106.9)$。</p>
+<p><strong>正确解读：</strong> 我们有 $95\%$ 的置信度认为 $\mu$ 在此区间内，因为产生它的方法在长期中有 $95\%$ 的机会成功。<strong>错误解读：</strong> “$\mu$ 落在 $(97.1,106.9)$ 内的概率是 $95\%$。”区间一旦算出，它要么包含 $\mu$，要么不包含。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（设计样本量）：</strong> 沿用上例，要求置信水平为 $99\%$，且误差界限不超过 $3$，至少需要多少人？</p>
+<p>由 $z^*\sigma/\sqrt n\le E$ 得</p>
+$$n\ge\left(\frac{z^*\sigma}{E}\right)^2=\left(\frac{2.576\times15}{3}\right)^2\approx165.9$$
+<p>样本量必须向上取整，故 $n=166$。注意：样本量不变时，提高置信水平会使区间变宽；要同时保持精度，就需要更多数据。</p>
+<p><strong>问题二（多个区间）：</strong> 独立构造 $20$ 个 $95\%$ 置信区间，它们全部包含各自参数真值的概率是多少？</p>
+$$0.95^{20}\approx0.358$$
+<p>预期有 $20\times0.05=1$ 个区间失败，而至少一个失败的概率约为 $64.2\%$。可见单个区间的置信水平不能当作一组结论同时正确的保证。</p>
+<p><strong>解题检查：</strong> 套用公式前，应确认抽样是随机的、观测近似独立，且 $\bar X$ 的分布为正态或近似正态。条件不满足时，实际覆盖率可能明显偏离标称的置信水平。</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative Continuous Data | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantitative-continuous-data">Quantitative Continuous Data</h2>
+<p><strong>定量连续数据</strong>（quantitative continuous data）是通过<strong>测量</strong>得到的数值数据。从理论上说，它可以取某个区间内的任意实数，包括整数、分数、小数和无理数。身高、质量、时间和温度都属于此类。相对地，<strong>离散数据</strong>通常来自<strong>计数</strong>，例如班级人数。</p>
+<p>连续性的关键在于：任意两个不同的值 $a<b$ 之间总存在另一个值，例如 $\frac{a+b}{2}$。而仪器的精度有限，所以记录值只是真实值的近似。若测量值 $m$ 四舍五入到最小单位 $d$，则真实值 $x$ 满足</p>
+$$m-\frac{d}{2}\le x<m+\frac{d}{2}$$
+<p>例如，边长为 $1$ m 的正方形，其对角线的理论长度是无理数 $\sqrt{2}$ m，但用毫米刻度尺测量时只能记为 $1.414$ m。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 判断下列数据是离散的还是连续的：(a) 书包里的书本数；(b) 书包的质量。若质量记为 $3.6$ kg（精确到 $0.1$ kg），真实质量的范围是什么？</p>
+<p><strong>解答：</strong> (a) 书本数由计数得到，是离散数据。 (b) 质量由测量得到，是连续数据。此处 $d=0.1$，因此</p>
+$$3.55\le x<3.65 \quad (\text{单位：kg})$$
+<p>注意，判断依据是变量本身的性质，而不是记录形式。质量即使记为整数 $4$ kg，仍然是连续数据。</p>
+<h3 id="解题应用-误差如何传递">解题应用：误差如何传递</h3>
+<p><strong>问题：</strong> 一个矩形的长和宽分别测得 $5.3$ cm 和 $2.4$ cm（均精确到 $0.1$ cm）。面积 $A$ 可能在什么范围内？</p>
+<p><strong>第一步：写出各测量值的区间。</strong></p>
+$$5.25\le L<5.35,\qquad 2.35\le W<2.45$$
+<p><strong>第二步：确定最值。</strong> 因为 $L,W>0$，乘积 $A=LW$ 随两者增大而增大，所以</p>
+$$5.25\times2.35\le A<5.35\times2.45$$
+<p>即</p>
+$$12.3375\le A<13.1075 \quad (\text{单位：cm}^2)$$
+<p><strong>第三步：解释结果。</strong> 直接计算得 $5.3\times2.4=12.72$，但写出四位有效数字会造成“结果非常精确”的错觉。实际上，面积的不确定范围宽达 $0.77\ \text{cm}^2$，报告为“约 $13\ \text{cm}^2$”更合理。</p>
+<p><strong>解题要诀：</strong> 遇到连续数据，先问“记录精度是多少”，再把每个数值看作一个区间。整理频数分布时，也应使用 $150\le h<160$、$160\le h<170$ 这样不重叠、无空隙的分组，使每个可能的值恰好属于一组。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

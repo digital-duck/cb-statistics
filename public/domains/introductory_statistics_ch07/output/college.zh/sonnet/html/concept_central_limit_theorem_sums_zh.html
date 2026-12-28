@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central Limit Theorem Sums | Introductory Statistics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="central-limit-theorem-sums">Central Limit Theorem Sums</h2>
+<p><strong>定义</strong></p>
+<p>设 $X_1,\dots,X_n$ 独立同分布，均值为 $\mu$，方差 $\sigma^2$ 有限且大于零，记 $\Sigma X=X_1+\cdots+X_n$。<strong>和的中心极限定理</strong>指出，当 $n\to\infty$ 时：</p>
+$$Z_n=\frac{\Sigma X-n\mu}{\sqrt{n}\,\sigma}\xrightarrow{d}N(0,1)$$
+<p>因此当 $n$ 足够大时，近似有 $\Sigma X\sim N(n\mu,\ \sqrt{n}\,\sigma)$，其中第二个参数是<strong>标准差</strong>。总体本身不必服从正态分布。常用经验法则是 $n\ge 30$，但总体严重偏斜时需要更大的样本；若总体本来就是正态的，则任意 $n$ 下结论都精确成立。</p>
+<p><strong>证明思路</strong>（假设矩母函数存在）：令 $Y_i=(X_i-\mu)/\sigma$，则 $E[Y_i]=0$，$E[Y_i^2]=1$，且 $Z_n=\sum Y_i/\sqrt{n}$。由独立性和泰勒展开，</p>
+$$M_{Z_n}(t)=\left[M_Y\!\left(\tfrac{t}{\sqrt n}\right)\right]^n=\left[1+\frac{t^2}{2n}+o\!\left(\tfrac1n\right)\right]^n\to e^{t^2/2}$$
+<p>极限正是标准正态分布的矩母函数。一般情形可改用特征函数证明。</p>
+<p><strong>例题</strong></p>
+<p>某总体 $\mu=50$，$\sigma=12$，随机抽取 $n=36$ 个观测值。求样本和超过 $1900$ 的概率。</p>
+<li>和的均值：$n\mu=1800$</li>
+<li>和的标准差：$\sqrt{36}\times 12=72$</li>
+<li>标准化：$z=\dfrac{1900-1800}{72}\approx 1.39$</li>
+<li>查表：$P(\Sigma X>1900)\approx P(Z>1.39)\approx 0.0823$</li>
+<p>注意：和的标准差是 $\sqrt{n}\,\sigma$，而不是 $n\sigma$。</p>
+<p><strong>解题应用：反求样本量</strong></p>
+<p>电梯限重 $1200$ kg，乘客体重 $\mu=70$ kg，$\sigma=15$ kg，各人独立。若要求超载概率不超过 $1\%$，最多允许几人乘坐？（假设正态近似可用。）</p>
+<p>标准正态的第 99 百分位数约为 $2.326$，因此需要</p>
+$$70n+2.326\times 15\sqrt{n}\le 1200$$
+<p>令 $u=\sqrt{n}$，解二次不等式 $70u^2+34.89u-1200\le 0$，得 $u\lesssim 3.90$，即 $n\lesssim 15.2$。所以<strong>最多 15 人</strong>。</p>
+<p>检验：若 $n=16$，则 $z=(1200-1120)/60\approx 1.33$，超载概率约 $9\%$，远超要求。仅增加一人，风险就急剧上升，因为总重量的均值增加了 $70$ kg，超过一个标准差。</p>
+<p>本题 $n<30$，结果的可靠性依赖于体重分布接近对称、近似正态。实际解题时应明确说明这一假设。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypergeometric Distribution | Introductory Statistics Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hypergeometric-distribution-超几何分布">Hypergeometric Distribution（超几何分布）</h2>
+<p><strong>定义。</strong> 总体由两组组成：$r$ 个“感兴趣”的个体和 $b$ 个其他个体，总数 $N=r+b$。从中<strong>不放回</strong>地随机抽取 $n$ 个，令 $X$ 为样本中感兴趣个体的个数，则称 $X$ 服从超几何分布，记作 $X\sim H(r,b,n)$，且</p>
+$$P(X=k)=\frac{\dbinom{r}{k}\dbinom{b}{n-k}}{\dbinom{r+b}{n}},\qquad \max(0,\,n-b)\le k\le \min(n,\,r)$$
+<p><strong>推导：</strong> 所有 $\binom{N}{n}$ 种样本等可能。要使 $X=k$，需从第一组选 $k$ 个，再从第二组选 $n-k$ 个，由乘法原理即得分子。</p>
+<p><strong>期望与方差。</strong> 令指示变量 $I_i$ 在第 $i$ 次抽到感兴趣个体时取 1，否则取 0。由对称性，$P(I_i=1)=r/N$。由于 $X=\sum_{i=1}^n I_i$，期望的线性性质给出</p>
+$$E[X]=\frac{nr}{N}$$
+<p>该性质不要求各次抽取独立。但不放回抽样使各次抽取负相关，因此方差比二项分布（$p=r/N$）多一个小于等于 1 的<strong>有限总体修正因子</strong>：</p>
+$$\mathrm{Var}(X)=n\cdot\frac{r}{N}\cdot\frac{b}{N}\cdot\frac{N-n}{N-1}$$
+<p>当 $N$ 远大于 $n$ 时（常用标准：$n\le 0.05N$），可用二项分布近似。</p>
+<h3 id="例题">例题</h3>
+<p>一批 20 个零件中有 4 个次品，随机抽检 5 个。此时 $X\sim H(4,16,5)$。</p>
+$$P(X=0)=\frac{\binom{16}{5}}{\binom{20}{5}}\approx 0.282,\qquad P(X=1)=\frac{\binom{4}{1}\binom{16}{4}}{\binom{20}{5}}\approx 0.470$$
+<p>因此至少抽到 2 个次品的概率为</p>
+$$P(X\ge 2)=1-P(X=0)-P(X=1)\approx 0.249$$
+<p>另有 $E[X]=1$，$\mathrm{Var}(X)\approx 0.632$。</p>
+<h3 id="解题应用-确定样本量">解题应用：确定样本量</h3>
+<p><strong>问题：</strong> 对上述批次，至少要抽检几个零件，才能以不低于 90% 的概率发现至少一个次品？</p>
+<p><strong>思路：</strong> “至少一个”宜用补事件，即要求</p>
+$$P(X=0)=\frac{\binom{16}{n}}{\binom{20}{n}}\le 0.10$$
+<p>$P(X=0)$ 随 $n$ 增大而减小，所以只需找到第一个满足条件的 $n$：</p>
+<p>| $n$ | $P(X=0)$ | 发现次品的概率 | |---|---|---| | 7 | 0.148 | 0.852 | | 8 | 0.102 | 0.898 | | 9 | 0.068 | 0.932 |</p>
+<p><strong>结论：</strong> 至少抽检 <strong>9 个</strong>。注意 $n=8$ 时仅为 89.8%，不能四舍五入为达标。</p>
+<p><strong>练习：</strong> 从 7 名男生和 5 名女生中随机选 4 人，求恰好选中 2 名女生的概率及女生人数的期望。（提示：把女生作为“感兴趣”组，即 $X\sim H(5,7,4)$。答案：$\dfrac{14}{33}$，$\dfrac{5}{3}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch4: Discrete Random Variables (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

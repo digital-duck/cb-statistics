@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,40 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="standard-normal-variable">Standard Normal Variable</h2>
-<p><strong>Definition.</strong> A <em>standard normal variable</em> is a continuous random variable $Z$ whose probability density function is</p>
-$$f(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}, \qquad z \in \mathbb{R}.$$
-<p>We write $Z \sim \mathcal{N}(0,1)$, indicating mean $\mu = 0$ and variance $\sigma^2 = 1$. The corresponding cumulative distribution function is</p>
-$$\Phi(z) = \int_{-\infty}^{z} \frac{1}{\sqrt{2\pi}}\,e^{-t^2/2}\,dt,$$
-<p>which has no closed form in elementary functions but is tabulated and available in every numerical library. The density $f$ is symmetric about zero, bell-shaped, and decays super-exponentially in the tails.</p>
-<p><strong>Worked Example.</strong> Suppose $Z \sim \mathcal{N}(0,1)$. Find $P(-1 \le Z \le 2)$.</p>
-<p>Using the CDF,</p>
-$$P(-1 \le Z \le 2) = \Phi(2) - \Phi(-1).$$
-<p>By symmetry, $\Phi(-1) = 1 - \Phi(1)$. From standard tables, $\Phi(2) \approx 0.9772$ and $\Phi(1) \approx 0.8413$, so $\Phi(-1) \approx 0.1587$. Therefore</p>
-$$P(-1 \le Z \le 2) \approx 0.9772 - 0.1587 = 0.8185.$$
-<p>Roughly $82\%$ of the probability mass lies in the interval $[-1, 2]$.</p>
-<p><strong>Key Theorem (Standardisation).</strong> If $X \sim \mathcal{N}(\mu, \sigma^2)$ with $\sigma > 0$, then</p>
-$$Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0,1).$$
-<p><em>Proof sketch.</em> Let $F_X$ be the CDF of $X$. For any $z$,</p>
-$$P(Z \le z) = P\!\left(X \le \mu + \sigma z\right) = F_X(\mu + \sigma z).$$
-<p>Differentiating with respect to $z$ via the chain rule yields the density $f(z) = \frac{1}{\sqrt{2\pi}}e^{-z^2/2}$. $\square$</p>
-<p>This theorem reduces every normal probability calculation to a single universal table or function call.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, exp, pi, sqrt, integrate, oo, erf, simplify
-
-z = symbols('z', real=True)
-f = exp(-z**2 / 2) / sqrt(2 * pi)
-
-# Verify the density integrates to 1
-total_mass = integrate(f, (z, -oo, oo))
-print("Total mass:", simplify(total_mass))   # 1
-
-# CDF expressed via the error function
-from sympy import erfc
-Phi = integrate(f, (z, -oo, z))
-print("Phi(z) =", Phi)                       # (1 + erf(z/sqrt(2))) / 2</code></pre>
-<p>Running this cell confirms that $f$ is a valid density and expresses $\Phi$ in terms of the error function $\operatorname{erf}$, which satisfies $\Phi(z) = \tfrac{1}{2}\!\left[1 + \operatorname{erf}\!\left(\tfrac{z}{\sqrt{2}}\right)\right]$.</p>
+<p><strong>Definition.</strong> A random variable $Z$ is <strong>standard normal</strong>, written $Z \sim N(0,1)$, if it is continuous with probability density function</p>
+$$\varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}, \qquad -\infty < z < \infty.$$
+<p>It has $E[Z] = 0$ and $\operatorname{Var}(Z) = 1$. Its cumulative distribution function, $\Phi(z) = P(Z \le z)$, has no elementary closed form, so we use tables or software. Symmetry of $\varphi$ gives $\Phi(-z) = 1 - \Phi(z)$.</p>
+<p><strong>Standardization theorem.</strong> If $X \sim N(\mu, \sigma^2)$ with $\sigma > 0$, then $Z = (X-\mu)/\sigma \sim N(0,1)$.</p>
+<p><em>Proof.</em> $P(Z \le z) = P(X \le \mu + \sigma z)$. Differentiating with respect to $z$ gives $\sigma f_X(\mu + \sigma z) = \varphi(z)$. $\qquad\blacksquare$</p>
+<p><strong>Worked example.</strong> Exam scores satisfy $X \sim N(70, 8^2)$. Find $P(62 < X < 86)$.</p>
+<p>Standardize both endpoints: $(62-70)/8 = -1$ and $(86-70)/8 = 2$. Then</p>
+$$P(-1 < Z < 2) = \Phi(2) - \Phi(-1) = 0.9772 - 0.1587 = 0.8185.$$
+<p>About 82% of scores fall in this range.</p>
+<p><strong>Problem-solving application: building chi-square.</strong> If $Z_1, \dots, Z_k$ are <em>independent</em> standard normal variables, then</p>
+$$Q = Z_1^2 + Z_2^2 + \cdots + Z_k^2 \sim \chi^2_k,$$
+<p>a chi-square variable with $k$ degrees of freedom. Since $E[Z_i^2] = \operatorname{Var}(Z_i) + (E[Z_i])^2 = 1$, linearity gives $E[Q] = k$.</p>
+<p><em>Problem.</em> A machine's horizontal and vertical aiming errors, $X$ and $Y$, are independent $N(0, 3^2)$ variables, in millimetres. What is the probability that a shot lands more than 6 mm from the target?</p>
+<p><em>Solution.</em> Standardize: $Z_1 = X/3$ and $Z_2 = Y/3$. The event $\sqrt{X^2+Y^2} > 6$ is equivalent to</p>
+$$Z_1^2 + Z_2^2 > \frac{36}{9} = 4.$$
+<p>The left side is $\chi^2_2$, whose density is $\tfrac12 e^{-q/2}$ for $q \ge 0$. Therefore</p>
+$$P(Q > 4) = \int_4^\infty \tfrac12 e^{-q/2}\,dq = e^{-2} \approx 0.135.$$
+<p>About 13.5% of shots miss by more than 6 mm.</p>
+<p><strong>Strategy.</strong> For normal-distribution problems, first standardize. Then decide whether the event involves $Z$ itself (use $\Phi$) or a sum of independent squares (use chi-square). Note that $Z^2$ cannot be negative, so $P(Z^2 \le c) = P(-\sqrt{c} \le Z \le \sqrt{c})$ for $c \ge 0$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch11: The Chi-Square Distribution (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

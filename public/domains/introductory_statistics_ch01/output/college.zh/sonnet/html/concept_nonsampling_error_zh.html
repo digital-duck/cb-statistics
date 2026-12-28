@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nonsampling Error | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nonsampling-error">Nonsampling Error</h2>
+<p><strong>定义</strong>：<strong>非抽样误差</strong>（nonsampling error）是指由抽样的自然波动以外的因素造成的误差，例如抽样框遗漏了部分人群、无回应、问题措辞有诱导性、受访者虚报、测量仪器不准或数据录入错误。即使做全面普查，它依然可能存在。</p>
+<p>设 $\hat\theta$ 是参数 $\theta$ 的估计量，偏差为 $B=E[\hat\theta]-\theta$，则均方误差可分解为</p>
+$$\text{MSE}(\hat\theta)=E[(\hat\theta-\theta)^2]=\text{Var}(\hat\theta)+B^2$$
+<p><strong>证明</strong>：把 $\hat\theta-\theta$ 写成 $(\hat\theta-E[\hat\theta])+B$，平方后取期望。因为 $E[\hat\theta-E[\hat\theta]]=0$，交叉项消失，即得上式。</p>
+<p>增大样本量通常能减小方差，但<strong>不能消除</strong>由同一有缺陷的流程造成的系统性偏差。</p>
+<p><strong>例题</strong>：调查学生每周学习时间。观测值相互独立，标准差 $\sigma=6$ 小时，但每人平均多报 $b=2$ 小时。用样本均值估计真实均值时：</p>
+$$\text{MSE}=\frac{\sigma^2}{n}+b^2$$
+<li>$n=36$：$\text{MSE}=1+4=5$</li>
+<li>$n=3600$：$\text{MSE}=0.01+4=4.01$</li>
+<p>样本量扩大到 100 倍，MSE 只从 5 降到 4.01，永远不会低于 4。改进测量方式（如改用学习日志）可能比多发问卷更有效。</p>
+<p><strong>解题应用：无回应偏差</strong></p>
+<p>设回应率为 $r$，总体中会回应者与不回应者的均值分别为 $\mu_R$ 和 $\mu_N$。总体均值为 $\mu=r\mu_R+(1-r)\mu_N$。若只用回应者的样本均值估计 $\mu$，且其期望为 $\mu_R$，则</p>
+$$B=\mu_R-\mu=(1-r)(\mu_R-\mu_N)$$
+<p>可见偏差取决于两点：<strong>有多少人没回应</strong>，以及<strong>他们与回应者有多大差异</strong>。</p>
+<p><strong>问题</strong>：某问卷回应率为 40%，回应者平均每周运动 12 小时。追踪调查推测，未回应者平均只有 7 小时。偏差是多少？</p>
+<p><strong>解</strong>：$B=(1-0.4)(12-7)=3$ 小时。总体均值估计应为 $12-3=9$ 小时，原结果高估了三分之一。</p>
+<p><strong>练习</strong>：50 个数据中，某个值 8 被误录为 80。样本均值会偏移多少？（答案：$72/50=1.44$。）这类错误可通过范围检查、双人录入和绘图查找异常值来发现。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

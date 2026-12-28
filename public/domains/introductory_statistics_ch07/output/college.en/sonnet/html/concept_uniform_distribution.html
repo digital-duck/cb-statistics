@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniform Distribution | Introductory Statistics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="uniform-distribution">Uniform Distribution</h2>
+<p>A continuous random variable $X$ is <strong>uniformly distributed</strong> on $(a,b)$, written $X \sim U(a,b)$, if its probability density function (pdf) is constant there:</p>
+$$f(x)=\begin{cases}\dfrac{1}{b-a}, & a<x<b\\[4pt] 0, & \text{otherwise}\end{cases}$$
+<p>This constant density is the one new idea in this section. The height $1/(b-a)$ makes the total area equal 1, so subintervals of equal length have equal probability, while any single exact value has probability 0. For $a\le c\le d\le b$,</p>
+$$P(c<X<d)=\int_c^d \frac{dx}{b-a}=\frac{d-c}{b-a}.$$
+<p>In words, probability is favorable length divided by total length.</p>
+<p><strong>Mean and variance.</strong> Applying the familiar definitions to this pdf gives</p>
+$$E[X]=\int_a^b \frac{x}{b-a}\,dx=\frac{a+b}{2},\qquad E[X^2]=\int_a^b \frac{x^2}{b-a}\,dx=\frac{a^2+ab+b^2}{3},$$
+$$\operatorname{Var}(X)=E[X^2]-(E[X])^2=\frac{(b-a)^2}{12}.$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Your wait for a bus, in minutes, is $X\sim U(0,12)$.</p>
+<li><strong>Wait more than 8 minutes:</strong> $P(X>8)=\dfrac{12-8}{12}=\dfrac13$.</li>
+<li><strong>Average wait:</strong> $E[X]=6$ minutes.</li>
+<li><strong>Standard deviation:</strong> $\sqrt{12^2/12}\approx 3.46$ minutes.</li>
+<li><strong>Already waited 5 minutes; wait more than 8 in total:</strong> By the usual conditional probability rule,</li>
+$$P(X>8\mid X>5)=\frac{P(X>8)}{P(X>5)}=\frac{4/12}{7/12}=\frac47.$$
+<p>This is again a ratio of lengths: given $X>5$, the wait is uniform on $(5,12)$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Recovering the endpoints.</strong> A delivery time is uniform with mean 20 minutes and variance 12. Find the time by which 90% of deliveries arrive.</p>
+<li>From the mean, $a+b=40$.</li>
+<li>From the variance, $(b-a)^2/12=12$, so $b-a=12$.</li>
+<li>Solving gives $a=14$ and $b=26$.</li>
+<li>The required time $k$ must cover 90% of the interval's length: $(k-14)/12=0.90$, so $k=24.8$ minutes.</li>
+<p><strong>Translating a condition into intervals.</strong> A 1-meter stick is cut at $X\sim U(0,1)$. What is the probability that the longer piece is at least three times the shorter?</p>
+<p>The pieces total 1, so the shorter piece must be at most $1/4$. This happens when $X\le 1/4$ <strong>or</strong> $X\ge 3/4$. These intervals do not overlap, so the probability is $\frac14+\frac14=\frac12$.</p>
+<p><strong>Strategy:</strong> identify $a$ and $b$, rewrite the event as one or more intervals inside $(a,b)$, then divide their total length by $b-a$. For conditional probabilities, shrink the sample interval first.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

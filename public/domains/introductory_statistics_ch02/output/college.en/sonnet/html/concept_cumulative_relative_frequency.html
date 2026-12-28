@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumulative Relative Frequency | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cumulative-relative-frequency">Cumulative Relative Frequency</h2>
+<p><strong>Definition.</strong> Let a data set of $n$ observations have distinct values ordered $x_1 < x_2 < \dots < x_k$, with frequencies (counts) $f_1, f_2, \dots, f_k$. The <strong>cumulative relative frequency</strong> at $x_j$, written $F(x_j)$, is the proportion of observations less than or equal to $x_j$:</p>
+$$F(x_j) = \frac{f_1 + f_2 + \dots + f_j}{n}.$$
+<p>It can be built as a running total, $F(x_j) = F(x_{j-1}) + f_j/n$, starting from zero before $x_1$. Therefore $F$ never decreases, and $F(x_k) = 1$. The values must have a meaningful order, so the idea does not apply to categories such as eye color.</p>
+<p><strong>Worked example.</strong> Twenty students report how many books they read last month. Divide each count by 20, then keep a running total.</p>
+<p>| Books $x$ | Frequency $f$ | Proportion $f/n$ | Cumulative $F(x)$ | |---|---|---|---| | 0 | 3 | 0.15 | 0.15 | | 1 | 6 | 0.30 | 0.45 | | 2 | 5 | 0.25 | 0.70 | | 3 | 4 | 0.20 | 0.90 | | 4 | 2 | 0.10 | 1.00 |</p>
+<p>The entry $F(2) = 0.70$ means that 70% of students read <strong>at most</strong> 2 books.</p>
+<p><strong>Problem-solving application.</strong> Many questions reduce to reading, subtracting, or searching values of $F$. Using the table:</p>
+<li><strong>More than 2 books:</strong> remove those with at most 2 from the whole, $1 - F(2) = 1 - 0.70 = 0.30$.</li>
+<li><strong>At least 2 books:</strong> subtract everything <em>below</em> 2, giving $1 - F(1) = 1 - 0.45 = 0.55$.</li>
+<li><strong>From 1 to 3 books, inclusive:</strong> $F(3) - F(0) = 0.90 - 0.15 = 0.75$.</li>
+<li><strong>Working backward:</strong> what is the smallest number of books such that at least 80% of students read that many or fewer? Scan down the last column for the first value of at least $0.80$. Since $F(2) = 0.70$ and $F(3) = 0.90$, the answer is 3 books.</li>
+<p>The common error is mishandling endpoints. For whole-number data, "fewer than 3" means $F(2)$, while "at most 3" means $F(3)$.</p>
+<p><strong>Try it.</strong> A table for 50 observations gives $F(5) = 0.32$ and $F(8) = 0.86$. How many observations are greater than 5 but at most 8?</p>
+<p><em>Solution:</em> The proportion is $F(8) - F(5) = 0.86 - 0.32 = 0.54$, so the count is $0.54 \times 50 = 27$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

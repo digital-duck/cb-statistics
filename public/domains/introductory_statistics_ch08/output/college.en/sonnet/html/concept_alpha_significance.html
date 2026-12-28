@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Significance | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="alpha-significance">Alpha Significance</h2>
+<p><strong>Definition.</strong> For a confidence interval procedure with confidence level $C$, the <strong>alpha significance</strong> $\alpha$ is the probability that the procedure produces an interval that misses the true population parameter $\theta$:</p>
+$$\alpha = 1 - C, \qquad P\big(\theta \notin [L, U]\big) = \alpha$$
+<p>The endpoints $L$ and $U$ are random because they depend on the sample. The parameter $\theta$ is fixed. So $\alpha$ describes the long-run failure rate of the <em>method</em>. Once a particular interval has been computed, it either contains $\theta$ or it does not.</p>
+<p><strong>Where it enters the formula.</strong> Suppose the population is normal with known standard deviation $\sigma$, and $n$ observations are sampled independently. Then $Z = (\bar{X} - \mu)/(\sigma/\sqrt{n})$ is standard normal. Splitting $\alpha$ equally between the two tails defines the critical value $z_{\alpha/2}$ by $P(Z > z_{\alpha/2}) = \alpha/2$. Therefore</p>
+$$P\left(\bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} \le \mu \le \bar{X} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\right) = 1 - \alpha.$$
+<p><strong>Worked example.</strong> A machine fills bottles with $\sigma = 6$ mL. A sample of $n = 36$ bottles has $\bar{x} = 498$ mL. Construct a 95% interval.</p>
+<li>$\alpha = 1 - 0.95 = 0.05$, so each tail holds $0.025$.</li>
+<li>The critical value is $z_{0.025} = 1.96$.</li>
+<li>The margin of error is $1.96 \cdot 6/\sqrt{36} = 1.96$ mL.</li>
+<li>The interval is $(496.04,\ 499.96)$ mL.</li>
+<p>The interval excludes the 500 mL target, which is evidence of underfilling. Equivalently, a two-sided test of $\mu = 500$ at significance level $0.05$ would reject that value.</p>
+<p><strong>Problem-solving application.</strong> An inspector wants to reduce $\alpha$ to $0.01$ without widening the interval beyond $\pm 1.96$ mL. How many bottles are needed?</p>
+<p>Now $z_{0.005} = 2.576$. Require</p>
+$$2.576 \cdot \frac{6}{\sqrt{n}} \le 1.96 \quad\Longrightarrow\quad n \ge \left(\frac{2.576 \cdot 6}{1.96}\right)^2 \approx 62.2.$$
+<p>Round <strong>up</strong> to $n = 63$.</p>
+<p>This shows the central trade-off. At fixed $n$, lowering $\alpha$ widens the interval. Keeping the same precision requires more data.</p>
+<p><strong>Check yourself.</strong> If 200 independent 90% intervals are built, how many should you expect to miss the parameter? Since $\alpha = 0.10$, the expected number is $200(0.10) = 20$. The actual count will vary from one set of samples to another.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,27 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="degrees-of-freedom-two-sample">Degrees Of Freedom Two Sample</h2>
-<p><strong>Definition.</strong> When comparing the means of two independent populations, the <em>degrees of freedom</em> (df) quantify the amount of independent information available to estimate variability. For two samples of sizes $n_1$ and $n_2$ drawn from populations with unknown and potentially unequal variances $\sigma_1^2$ and $\sigma_2^2$, the exact df is given by the <strong>Welch–Satterthwaite approximation</strong>:</p>
-$$\nu = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{\left(s_1^2/n_1\right)^2}{n_1 - 1} + \dfrac{\left(s_2^2/n_2\right)^2}{n_2 - 1}}$$
-<p>where $s_1^2$ and $s_2^2$ are the sample variances. The result $\nu$ is generally non-integer and is rounded down to the nearest integer in practice. When equal variances are assumed, the pooled formula $\nu = n_1 + n_2 - 2$ applies instead.</p>
-<p><strong>Worked Example.</strong> A pharmacologist measures reaction times (in ms) for two drug conditions. Group A ($n_1 = 10$) yields $s_1^2 = 120$; Group B ($n_2 = 15$) yields $s_2^2 = 45$. Compute:</p>
-$$\frac{s_1^2}{n_1} = \frac{120}{10} = 12, \qquad \frac{s_2^2}{n_2} = \frac{45}{15} = 3$$
-$$\nu = \frac{(12 + 3)^2}{\dfrac{12^2}{9} + \dfrac{3^2}{14}} = \frac{225}{16 + 0.643} \approx \frac{225}{16.643} \approx 13.52 \;\longrightarrow\; 13$$
-<p>The test statistic therefore follows a $t$-distribution with 13 degrees of freedom, not the naive $n_1 + n_2 - 2 = 23$.</p>
-<p><strong>Key Theorem (Welch, 1947).</strong> Under $H_0: \mu_1 = \mu_2$, the statistic</p>
-$$T = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$$
-<p>is approximately $t_\nu$-distributed with $\nu$ given by the Welch–Satterthwaite formula. This approximation controls the Type I error rate more accurately than the pooled $t$-test whenever $\sigma_1^2 \neq \sigma_2^2$.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, Rational, floor
-
-s1_sq, s2_sq, n1, n2 = 120, 45, 10, 15
-a = s1_sq / n1
-b = s2_sq / n2
-nu = (a + b)**2 / (a**2 / (n1 - 1) + b**2 / (n2 - 1))
-print(f"Welch df = {nu:.4f}, rounded = {int(nu)}")</code></pre>
-<p>Running this cell confirms $\nu \approx 13.52$, so critical values are read from $t_{13}$, yielding a more conservative—and more honest—inference than the equal-variance alternative.</p>
+<p><strong>Definition.</strong> When comparing two independent means without assuming equal population variances (Welch's t-test), the test statistic is</p>
+$$t = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1-\mu_2)_0}{\sqrt{v_1 + v_2}}, \qquad v_i = \frac{s_i^2}{n_i}.$$
+<p>This statistic does not follow an exact t-distribution. Its distribution is well approximated by one with the <strong>Welch–Satterthwaite degrees of freedom</strong>:</p>
+$$\nu \approx \frac{(v_1+v_2)^2}{\dfrac{v_1^2}{n_1-1}+\dfrac{v_2^2}{n_2-1}}$$
+<p><strong>Where it comes from.</strong> The squared standard error $v_1+v_2$ is itself a random estimate. Satterthwaite's idea is to treat it as a scaled chi-square variable and match its variance. For normal data, $\text{Var}(s_i^2) = 2\sigma_i^4/(n_i-1)$, while a scaled chi-square with mean $V$ and $\nu$ degrees of freedom has variance $2V^2/\nu$. Equating $2V^2/\nu$ with $\text{Var}(v_1+v_2)$, then replacing each $\sigma_i^2$ with $s_i^2$, gives the formula.</p>
+<p>The result is usually not a whole number, and it always satisfies</p>
+$$\min(n_1-1,\ n_2-1) \le \nu \le n_1+n_2-2.$$
+<p><strong>Worked example.</strong> Two teaching methods produce these exam results:</p>
+<p>| Group | $n$ | $\bar{x}$ | $s$ | |---|---|---|---| | A | 10 | 82 | 10 | | B | 15 | 75 | 6 |</p>
+<p>Then $v_1 = 100/10 = 10$ and $v_2 = 36/15 = 2.4$, so</p>
+$$\nu = \frac{(12.4)^2}{\dfrac{10^2}{9}+\dfrac{2.4^2}{14}} = \frac{153.76}{11.11+0.411} \approx 13.35.$$
+<p>The statistic is $t = 7/\sqrt{12.4} \approx 1.99$.</p>
+<p><strong>Problem-solving application.</strong> Test $H_0:\mu_1=\mu_2$ against a two-sided alternative at $\alpha=0.05$.</p>
+<li><strong>Find the critical value.</strong> Software can use $\nu=13.35$ directly, giving $t^<em> \approx 2.15$. With a printed table, round </em>down<em> to 13 ($t^</em>=2.160$), which is slightly conservative.</li>
+<li><strong>Decide.</strong> Since $1.99 < 2.15$, fail to reject $H_0$.</li>
+<li><strong>Check the alternative method.</strong> Pooling would use $10+15-2=23$ degrees of freedom and understate the standard error here, because the smaller group has the larger variance. The pooled test gives $t \approx 2.19 > 2.069$ and rejects $H_0$. The choice of method changes the conclusion.</li>
+<p><strong>Practice insight.</strong> $\nu$ is pulled toward the degrees of freedom of the sample contributing most to $v_1+v_2$. Group A supplies most of the uncertainty, so $\nu$ sits much closer to 9 than to 23. For a quick hand calculation, $\min(n_1-1, n_2-1)=9$ is a safe, conservative substitute.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch10: Hypothesis Testing with Two Samples (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

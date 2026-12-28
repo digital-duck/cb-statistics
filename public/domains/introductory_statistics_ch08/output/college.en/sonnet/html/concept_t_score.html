@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T Score | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="t-score">T Score</h2>
+<p><strong>Definition.</strong> Suppose $X_1,\dots,X_n$ are independent draws from a normal population with mean $\mu$ and unknown standard deviation $\sigma$, with $n \ge 2$. The <strong>t score</strong> of the sample mean is</p>
+$$t = \frac{\bar{x}-\mu}{s/\sqrt{n}}, \qquad s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}$$
+<p>It measures how many <em>estimated</em> standard errors $\bar{x}$ lies from $\mu$. A z-score divides by the fixed quantity $\sigma/\sqrt{n}$; a t score divides by $s/\sqrt{n}$, which varies from sample to sample.</p>
+<p><strong>Theorem.</strong> Under these assumptions, $t$ follows Student's t-distribution with $\nu = n-1$ degrees of freedom.</p>
+<p><em>Why:</em> Write $t = Z/\sqrt{V/\nu}$, where $Z = \dfrac{\bar{x}-\mu}{\sigma/\sqrt{n}}$ and $V = \dfrac{(n-1)s^2}{\sigma^2}$. For normal data, $Z$ is standard normal, $V$ is chi-square with $n-1$ degrees of freedom, and the two are independent. This ratio is precisely the definition of a t random variable.</p>
+<p>The distribution is symmetric about 0 but has heavier tails than the normal, reflecting uncertainty in $s$. As $\nu \to \infty$, it approaches the standard normal. For non-normal populations, the result is only approximate, though it generally improves as $n$ grows.</p>
+<p><strong>Worked example.</strong> A machine should fill bottles to $\mu = 500$ mL. A sample of $n=16$ bottles has $\bar{x}=497$ and $s=4$. Then</p>
+$$t = \frac{497-500}{4/\sqrt{16}} = -3.00$$
+<p>The sample mean is 3 estimated standard errors below the target.</p>
+<p><strong>Problem-solving application.</strong> Is the machine off target? Test $H_0:\mu=500$ against $H_a:\mu\ne500$ at $\alpha=0.05$, assuming fill volumes are roughly normal.</p>
+<li><strong>Degrees of freedom:</strong> $\nu = 15$.</li>
+<li><strong>Critical value:</strong> from a t-table, $t^* = 2.131$.</li>
+<li><strong>Decision:</strong> $|t| = 3.00 > 2.131$, so reject $H_0$. The two-sided p-value is about $0.009$.</li>
+<li><strong>Estimate the size of the problem:</strong> the 95% confidence interval is</li>
+$$\bar{x} \pm t^*\frac{s}{\sqrt{n}} = 497 \pm 2.131(1) = (494.87,\ 499.13)$$
+<p>The interval lies entirely below 500, indicating underfilling.</p>
+<p>Using the normal cutoff 1.96 instead of 2.131 would make the interval too narrow. This matters most for small samples.</p>
+<p><strong>Try it.</strong> With $n=9$, $\bar{x}=52$, $s=6$, and $\mu_0=50$, you should get $t=1.00$. Since $t^*=2.306$ for $\nu=8$, you fail to reject $H_0$. This does not prove that $\mu=50$; the data simply do not provide strong evidence against it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

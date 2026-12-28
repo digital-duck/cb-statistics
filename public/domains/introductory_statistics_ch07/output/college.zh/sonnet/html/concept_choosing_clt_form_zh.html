@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choosing Clt Form | Introductory Statistics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="choosing-clt-form">Choosing Clt Form</h2>
+<p><strong>定义。</strong> “选择中心极限定理（CLT）的形式”，是指先判断题目问的随机量是<strong>单个值</strong> $X$、<strong>样本均值</strong> $\bar X$，还是<strong>总和</strong> $S=\sum_{i=1}^{n}X_i$，再选用对应的分布。</p>
+<p><strong>定理（CLT）。</strong> 设 $X_1,\dots,X_n$ 独立同分布，均值为 $\mu$，方差 $\sigma^2$ 有限且非零。当 $n$ 充分大时，近似地有</p>
+$$\bar X \sim N\!\left(\mu,\ \frac{\sigma^2}{n}\right),\qquad S \sim N\!\left(n\mu,\ n\sigma^2\right)$$
+<p>两式等价，因为 $S=n\bar X$。但单个值 $X$ 仍服从总体分布，<strong>CLT 对它不适用</strong>。常用经验准则是 $n\ge 30$（严重偏态时需要更大）；若总体本身正态，则任意 $n$ 下上述分布都精确成立。</p>
+<p>| 题目关键词 | 研究对象 | 标准化 | |---|---|---| | “随机抽一人” | $X$（需知总体分布） | $z=\dfrac{x-\mu}{\sigma}$ | | “平均”“均值” | $\bar X$ | $z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}$ | | “总计”“合计” | $S$ | $z=\dfrac{s-n\mu}{\sigma\sqrt n}$ |</p>
+<p><strong>例题。</strong> 乘客体重的均值 $\mu=70$ kg，标准差 $\sigma=15$ kg，总体分布未知。随机抽取 $36$ 人。</p>
+<li><strong>某一人超过 75 kg 的概率？</strong> 对象是 $X$。总体分布未知，因此无法计算，不能套用 CLT。</li>
+<li><strong>平均体重超过 75 kg 的概率？</strong> 对象是 $\bar X$，标准误为 $15/\sqrt{36}=2.5$，故 $z=2$，$P(\bar X>75)\approx 0.0228$。</li>
+<li><strong>总体重超过 2700 kg 的概率？</strong> 对象是 $S$，$n\mu=2520$，$\sigma\sqrt n=90$，故 $z=2$，$P(S>2700)\approx 0.0228$。</li>
+<p>后两问答案相同，因为 $S>2700$ 与 $\bar X>75$ 是同一事件。</p>
+<p><strong>解题应用。</strong> 电梯应按多大载重设计，才能使这 36 人超载的概率约为 $5\%$？问题涉及“总载重”，所以用总和形式，求第 95 百分位数：</p>
+$$s = n\mu+1.645\,\sigma\sqrt n = 2520+1.645(90)\approx 2668\text{ kg}$$
+<p><strong>自测。</strong> 仍用上述总体，但抽取 $100$ 人，求平均体重低于 $68$ kg 的概率。 <em>解：</em> 对象是 $\bar X$，$z=\dfrac{68-70}{15/10}\approx -1.33$，概率约为 $0.091$。</p>
+<p><strong>易错点：</strong> 均值的标准差是“除以 $\sqrt n$”，总和的标准差是“乘以 $\sqrt n$”（不是乘以 $n$）。动笔前先写出所求事件，如 $P(\bar X>75)$，通常就能避免选错形式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

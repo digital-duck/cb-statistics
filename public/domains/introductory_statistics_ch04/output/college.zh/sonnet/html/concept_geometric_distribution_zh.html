@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geometric Distribution | Introductory Statistics Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="geometric-distribution">Geometric Distribution</h2>
+<h3 id="定义">定义</h3>
+<p>独立重复进行伯努利试验，每次成功概率均为 $p$（$0<p\le 1$）。令 $X$ 为<strong>首次成功时的总试验次数</strong>（包含成功的那一次），则称 $X$ 服从几何分布，记作 $X\sim G(p)$。</p>
+<p>事件 $X=k$ 表示前 $k-1$ 次失败、第 $k$ 次成功。由独立性，</p>
+$$P(X=k)=(1-p)^{k-1}p,\qquad k=1,2,3,\dots$$
+<p>而 $X>k$ 等价于前 $k$ 次全部失败，故 $P(X>k)=(1-p)^k$。</p>
+<p><strong>定理</strong>：$E[X]=\dfrac1p$，$\mathrm{Var}(X)=\dfrac{1-p}{p^2}$。</p>
+<p><strong>均值的证明</strong>：对取正整数值的随机变量，有尾和公式 $E[X]=\sum_{k=0}^{\infty}P(X>k)$。代入得</p>
+$$E[X]=\sum_{k=0}^{\infty}(1-p)^k=\frac{1}{1-(1-p)}=\frac1p$$
+<p><strong>无记忆性</strong>：对非负整数 $m,n$，</p>
+$$P(X>m+n\mid X>m)=\frac{(1-p)^{m+n}}{(1-p)^m}=P(X>n)$$
+<p>即已经失败多少次，并不改变今后还需等待多久的概率分布。</p>
+<h3 id="例题">例题</h3>
+<p>某游戏每次抽卡获得稀有卡的概率为 $0.2$，各次独立。设 $X\sim G(0.2)$。</p>
+<li>恰好第 3 次首次抽中：$P(X=3)=0.8^2\times0.2=0.128$</li>
+<li>前 5 次都没抽中：$P(X>5)=0.8^5\approx0.328$</li>
+<li>平均所需次数：$E[X]=1/0.2=5$</li>
+<p>注意：平均需要 5 次，并不代表 5 次内一定抽中，仍有约三分之一的概率失败。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：至少抽多少次，才能有不低于 95% 的把握抽中？</strong></p>
+<p>要求 $P(X\le n)=1-0.8^n\ge0.95$，即 $0.8^n\le0.05$。两边取对数，因 $\ln 0.8<0$，不等号要反向：</p>
+$$n\ge\frac{\ln0.05}{\ln0.8}\approx13.43$$
+<p>故至少需要 <strong>14 次</strong>。</p>
+<p><strong>问题二：共有 3 种卡片，每包随机含一种且等概率。集齐全部平均要买几包？</strong></p>
+<p>思路是把等待过程分段。已有 $i$ 种时，买到新种类的概率为 $\frac{3-i}{3}$，所以该阶段所需包数服从 $G\!\left(\frac{3-i}{3}\right)$。由期望的线性性，</p>
+$$E[T]=1+\frac32+3=5.5$$
+<p><strong>解题要点</strong>：先确认试验独立且 $p$ 恒定（不放回抽样通常不满足）；再分清问的是“恰好第 $k$ 次”、“超过 $k$ 次”还是“平均次数”。另外，有些教材把 $X$ 定义为首次成功前的<strong>失败次数</strong>，此时均值为 $\frac{1-p}{p}$，使用公式前务必核对定义。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch4: Discrete Random Variables (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

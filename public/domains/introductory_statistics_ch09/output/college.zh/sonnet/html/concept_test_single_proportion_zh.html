@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Single Proportion | Introductory Statistics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="test-single-proportion">Test Single Proportion</h2>
+<p><strong>单一比例检验</strong>（单样本比例 $z$ 检验）用于判断总体比例 $p$ 是否与某个声称值 $p_0$ 存在显著差异。原假设为 $H_0: p=p_0$，备择假设为 $p\neq p_0$、$p>p_0$ 或 $p<p_0$。</p>
+<p><strong>理论依据。</strong> 设 $n$ 次独立试验中成功次数为 $X$，样本比例 $\hat p = X/n$。若 $H_0$ 成立，则 $X\sim B(n,p_0)$，从而</p>
+$$E(\hat p)=p_0,\qquad \mathrm{Var}(\hat p)=\frac{p_0(1-p_0)}{n}$$
+<p>由中心极限定理（棣莫弗–拉普拉斯定理），当 $n$ 足够大时，</p>
+$$z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\ \overset{\text{近似}}{\sim}\ N(0,1)$$
+<p><strong>适用条件</strong>：样本随机、观测独立（不放回抽样时，$n$ 一般不超过总体的 10%），且 $np_0>5$、$n(1-p_0)>5$。注意条件和标准误都使用 $p_0$ 而非 $\hat p$，因为计算是在“$H_0$ 为真”的前提下进行的。</p>
+<h3 id="例题">例题</h3>
+<p>某平台声称 60% 的用户对服务满意。随机调查 200 人，有 104 人满意。取 $\alpha=0.05$，检验该说法。</p>
+<li><strong>假设</strong>：$H_0: p=0.60$，$H_1: p\neq 0.60$。</li>
+<li><strong>条件</strong>：$np_0=120>5$，$n(1-p_0)=80>5$。</li>
+<li><strong>统计量</strong>：$\hat p=0.52$，</li>
+$$z=\frac{0.52-0.60}{\sqrt{0.60\times 0.40/200}}\approx -2.31$$
+<li><strong>$p$ 值</strong>：$2P(Z\le -2.31)\approx 0.021<0.05$。</li>
+<li><strong>结论</strong>：拒绝 $H_0$，有充分证据表明满意率不是 60%。</li>
+<p>若取 $\alpha=0.01$，则不能拒绝 $H_0$。因此显著性水平必须在查看数据之前确定。</p>
+<h3 id="解题应用-质量控制">解题应用：质量控制</h3>
+<p>供应商声称次品率为 4%。质检员怀疑实际更高，应如何设计检验（$\alpha=0.05$）？</p>
+<p><strong>第一步：确定样本量。</strong> 要使 $0.04n>5$，需 $n>125$。若只抽 100 件，应改用精确二项检验。现决定抽取 $n=400$ 件。</p>
+<p><strong>第二步：建立拒绝域。</strong> $H_0:p=0.04$，$H_1:p>0.04$。当 $z>1.645$ 时拒绝 $H_0$，即</p>
+$$\hat p>0.04+1.645\sqrt{\frac{0.04\times 0.96}{400}}\approx 0.0561$$
+<p>换算为件数：$400\times 0.0561\approx 22.4$，故次品数达到 <strong>23 件</strong>即拒绝 $H_0$。</p>
+<p><strong>第三步：作出决策。</strong> 若实际查出 25 件次品，则 $\hat p=0.0625$，$z\approx 2.30$，$p$ 值约为 $0.011$。应拒绝 $H_0$，认为次品率高于 4%。</p>
+<p><strong>易错提醒</strong>：“不能拒绝 $H_0$”不等于“证明 $p=p_0$”，只说明现有证据不足。此外，统计显著也不代表差异具有实际重要性，报告结论时应同时给出 $\hat p$ 与 $p_0$ 的差距。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch9: Hypothesis Testing with One Sample (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,35 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="conditional-probability">Conditional Probability</h2>
-<p><strong>Definition.</strong> Let $(\Omega, \mathcal{F}, P)$ be a probability space and let $B \in \mathcal{F}$ be an event with $P(B) > 0$. The <em>conditional probability</em> of event $A$ given event $B$ is defined as</p>
+<p><strong>Conditional probability</strong> measures how likely an event $A$ is once you know that event $B$ has occurred. For $P(B) > 0$,</p>
 $$P(A \mid B) = \frac{P(A \cap B)}{P(B)}.$$
-<p>Intuitively, conditioning on $B$ restricts the sample space from $\Omega$ to $B$, then re-normalizes the measure so that $P(B \mid B) = 1$. The function $A \mapsto P(A \mid B)$ is itself a valid probability measure on $(\Omega, \mathcal{F})$.</p>
-<hr>
-<p><strong>Worked Example.</strong> A standard deck of 52 cards is shuffled and one card is drawn. Let $A$ = {card is an Ace} and $B$ = {card is a Spade}. We wish to compute $P(A \mid B)$.</p>
-<li>$P(B) = 13/52 = 1/4$, since there are 13 spades.</li>
-<li>$P(A \cap B) = 1/52$, since only the Ace of Spades satisfies both conditions.</li>
-<p>Therefore,</p>
-$$P(A \mid B) = \frac{1/52}{1/4} = \frac{1}{13}.$$
-<p>This equals the unconditional probability $P(A) = 4/52 = 1/13$, which will shortly motivate the concept of <em>independence</em>.</p>
-<hr>
-<p><strong>Theorem (Multiplication Rule).</strong> For any events $A$ and $B$ with $P(B) > 0$,</p>
-$$P(A \cap B) = P(A \mid B)\, P(B).$$
-<p>More generally, for events $A_1, A_2, \ldots, A_n$ with $P(A_1 \cap \cdots \cap A_{n-1}) > 0$,</p>
-$$P\!\left(\bigcap_{i=1}^{n} A_i\right) = P(A_1)\, P(A_2 \mid A_1)\, P(A_3 \mid A_1 \cap A_2) \cdots P\!\left(A_n \,\Big|\, \bigcap_{i=1}^{n-1} A_i\right).$$
-<p><em>Proof sketch.</em> The base case follows directly from the definition by algebraic rearrangement. The general case follows by induction, applying the definition at each step to the accumulated intersection.</p>
-<hr>
-<p><strong>Lab Cell (SymPy).</strong></p>
-<pre><code>from sympy import Rational
-
-# Card-draw example
-P_B       = Rational(13, 52)   # P(Spade)
-P_A_and_B = Rational(1, 52)    # P(Ace ∩ Spade)
-P_A_given_B = P_A_and_B / P_B
-
-print(f"P(A | B) = {P_A_given_B}")   # 1/13</code></pre>
-<p>Running this cell confirms $P(A \mid B) = \tfrac{1}{13}$, matching the hand calculation above. Students are encouraged to modify the numerators to explore how conditioning on smaller sets concentrates probability mass.</p>
+<p>Knowing $B$ happened shrinks the sample space to $B$. The numerator keeps the part of $A$ inside that smaller space, and dividing by $P(B)$ rescales so that $P(B \mid B) = 1$.</p>
+<p>Rearranging the definition gives a way to find the probability that both events occur:</p>
+$$P(A \cap B) = P(B)\,P(A \mid B).$$
+<p>In words, first $B$ must happen, and then $A$ must happen given that $B$ did.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Roll two fair dice. Let $A$ be "the sum is 8" and $B$ be "the first die is even."</p>
+<p>$B$ contains $3 \times 6 = 18$ of the 36 equally likely outcomes. The outcomes in $A \cap B$ are $(2,6)$, $(4,4)$, and $(6,2)$. Therefore</p>
+$$P(A \mid B) = \frac{3/36}{18/36} = \frac{1}{6}.$$
+<p>Now reverse the condition. We know the sum is 8 and ask whether the first die is even. Since $A$ has 5 outcomes, and 3 of them are also in $B$, $P(B \mid A) = 3/5$. In general, $P(A \mid B) \neq P(B \mid A)$, so always check which event is the given information.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A factory's machine X makes 60% of its parts, with a 2% defect rate. Machine Y makes the other 40%, with a 5% defect rate. A randomly chosen part is defective. Which machine probably made it?</p>
+<p>The defect rates give the probability of a defect <em>given</em> a machine, but the question asks for the probability of a machine <em>given</em> a defect.</p>
+<li><strong>Name the events:</strong> $D$ is "defective," and $X$ and $Y$ identify the machine.</li>
+<li><strong>Find each path to a defect:</strong> $P(X \cap D) = (0.60)(0.02) = 0.012$ and $P(Y \cap D) = (0.40)(0.05) = 0.020$.</li>
+<li><strong>Add the paths:</strong> A part comes from exactly one machine, so these cases do not overlap and cover every defect. Thus $P(D) = 0.012 + 0.020 = 0.032$.</li>
+<li><strong>Condition on the evidence:</strong></li>
+$$P(Y \mid D) = \frac{P(Y \cap D)}{P(D)} = \frac{0.020}{0.032} = 0.625.$$
+<p>Machine Y is the more likely source, even though it makes fewer parts. Its higher defect rate outweighs its smaller share of production.</p>
+<p><strong>Try it:</strong> Find $P(Y \mid D^c)$, the probability that a <em>good</em> part came from Y, where $D^c$ means "not defective." You should get $0.380/0.968 \approx 0.393$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

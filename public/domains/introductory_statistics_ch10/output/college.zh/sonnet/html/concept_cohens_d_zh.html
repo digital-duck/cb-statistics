@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cohens D | Introductory Statistics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cohens-d">Cohens D</h2>
+<p><strong>定义。</strong> Cohen's $d$ 是一种<strong>效应量</strong>，以合并标准差为单位衡量两组均值的差异：</p>
+$$d=\frac{\bar{x}_1-\bar{x}_2}{s_p},\qquad s_p=\sqrt{\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}}$$
+<p>其中 $\bar{x}_i$、$s_i$、$n_i$ 分别是第 $i$ 组的样本均值、标准差和样本量。使用 $s_p$ 通常假定两组总体方差相近。$d$ 没有单位，因此可以跨量表比较。$d$ 的符号表示差异方向，$|d|$ 表示大小。Cohen 给出的经验基准是：$0.2$ 为小效应，$0.5$ 为中等效应，$0.8$ 为大效应。这些只是参考，实际意义要结合研究领域判断。</p>
+<p><strong>例题。</strong> 比较两种教学法的考试成绩：</p>
+<p>| 组别 | $n$ | 均值 | 标准差 | |---|---|---|---| | 新方法 | 30 | 78 | 10 | | 传统方法 | 25 | 72 | 12 |</p>
+<p>先求合并标准差：</p>
+$$s_p=\sqrt{\frac{29(10^2)+24(12^2)}{53}}\approx 10.95$$
+<p>再求效应量：</p>
+$$d=\frac{78-72}{10.95}\approx 0.55$$
+<p>两组均值相差约 $0.55$ 个标准差，属于中等效应。若两总体均为正态且方差相等，随机抽取一名新方法学生，其成绩高于随机一名传统方法学生的概率为 $\Phi(d/\sqrt{2})\approx 0.65$。</p>
+<p><strong>解题应用。</strong></p>
+<p><strong>1. 区分“显著”与“重要”。</strong> 独立样本 $t$ 统计量与 $d$ 满足</p>
+$$t=\frac{d}{\sqrt{1/n_1+1/n_2}}$$
+<p>例题中 $t\approx 2.02$，在双侧 $\alpha=0.05$ 下刚好显著。但若每组有 $10000$ 人，即使 $d=0.05$，也有 $t\approx 3.54$。结果高度显著，效应却极小。可见 $p$ 值受样本量影响，不能代替效应量。</p>
+<p><strong>2. 规划样本量。</strong> 双侧检验中，每组所需人数近似为</p>
+$$n\approx \frac{2(z_{1-\alpha/2}+z_{1-\beta})^2}{d^2}$$
+<p>若预期 $d=0.5$，取 $\alpha=0.05$、检验功效 $1-\beta=0.80$，则</p>
+$$n\approx\frac{2(1.96+0.84)^2}{0.5^2}\approx 62.7$$
+<p>正态近似下每组至少需 $63$ 人（按 $t$ 分布精确计算约为 $64$ 人）。由于 $n\propto 1/d^2$，预期效应减半，所需样本量约增至四倍。</p>
+<p><strong>练习：</strong> 某药物组与安慰剂组各 $50$ 人，血压降幅均值分别为 $12$ 和 $9$ mmHg，标准差均为 $6$ mmHg。求 $d$ 和 $t$。（答案：$d=0.5$，$t=2.5$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch10: Hypothesis Testing with Two Samples (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

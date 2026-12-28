@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,32 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="and-event">And Event</h2>
-<p><strong>Definition.</strong> Let $(\Omega, \mathcal{F}, P)$ be a probability space. Given two events $A, B \in \mathcal{F}$, the <em>and event</em> (also called the <em>intersection</em>) is the event</p>
-$$A \cap B \;=\; \{\,\omega \in \Omega \mid \omega \in A \text{ and } \omega \in B\,\}.$$
-<p>Informally, $A \cap B$ occurs precisely when <em>both</em> $A$ and $B$ occur on the same trial. The probability of the and event satisfies</p>
-$$P(A \cap B) \;=\; P(A)\,P(B \mid A), \qquad P(A) > 0,$$
-<p>where $P(B \mid A)$ denotes the conditional probability of $B$ given $A$. When $A$ and $B$ are <em>independent</em>, $P(B \mid A) = P(B)$, so the formula reduces to $P(A \cap B) = P(A)\,P(B)$.</p>
-<p><strong>Worked Example.</strong> A standard deck contains 52 cards. Define $A$ = "the drawn card is a King" and $B$ = "the drawn card is a Heart." Then $|A| = 4$, $|B| = 13$, and $|A \cap B| = 1$ (the King of Hearts). Sampling uniformly without replacement for a single draw gives</p>
-$$P(A) = \frac{4}{52}, \quad P(B) = \frac{13}{52}, \quad P(A \cap B) = \frac{1}{52}.$$
-<p>Since $P(A)\,P(B) = \frac{4}{52} \cdot \frac{13}{52} = \frac{52}{2704} = \frac{1}{52} = P(A \cap B)$, the events are independent in this single-draw setting.</p>
-<p><strong>Theorem (Inclusion–Exclusion for Two Events).</strong> For any $A, B \in \mathcal{F}$,</p>
-$$P(A \cup B) \;=\; P(A) + P(B) - P(A \cap B).$$
-<p><em>Proof sketch.</em> Every $\omega \in A \cup B$ is counted once in $P(A) + P(B)$, except elements of $A \cap B$, which are counted twice. Subtracting $P(A \cap B)$ once corrects the double count. $\square$</p>
-<p>This theorem reveals that computing $P(A \cap B)$ is essential to any union calculation, making the and event a foundational building block of probability arithmetic.</p>
-<p><strong>Lab Cell (SymPy).</strong></p>
-<pre><code>from sympy import Rational, symbols
-
-P_A = Rational(4, 52)
-P_B = Rational(13, 52)
-P_A_and_B = Rational(1, 52)
-
-print("P(A ∩ B) =", P_A_and_B)
-print("P(A)·P(B) =", P_A * P_B)
-print("Independent?", P_A * P_B == P_A_and_B)
-print("P(A ∪ B) =", P_A + P_B - P_A_and_B)</code></pre>
-<p>Running this cell confirms independence and computes $P(A \cup B) = \tfrac{16}{52} = \tfrac{4}{13}$.</p>
+<p><strong>Definition.</strong> Given events $A$ and $B$ in a sample space $S$, the event <strong>$A$ AND $B$</strong> is the intersection</p>
+$$A \cap B = \{\omega \in S : \omega \in A \text{ and } \omega \in B\}.$$
+<p>It occurs only when a single trial produces an outcome belonging to both events. This is the one new idea here; we can find its probability with tools you already know. Recall the definition of conditional probability, for $P(B) > 0$, and rearrange it to get the <strong>multiplication rule</strong>:</p>
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)} \quad\Longrightarrow\quad P(A \cap B) = P(B)\,P(A \mid B).$$
+<p>Recall also two special cases. If $A$ and $B$ are <strong>independent</strong>, then $P(A \cap B) = P(A)\,P(B)$. If they are <strong>mutually exclusive</strong>, then $A \cap B = \varnothing$, so $P(A \cap B) = 0$.</p>
+<p><strong>Worked example.</strong> Roll one fair six-sided die. Let $A$ be "even" and $B$ be "greater than 3."</p>
+$$A = \{2,4,6\}, \quad B = \{4,5,6\}, \quad A \cap B = \{4,6\}$$
+<p>Since outcomes are equally likely, $P(A \cap B) = 2/6 = 1/3$. Notice that $P(A)P(B) = \tfrac12 \cdot \tfrac12 = \tfrac14 \neq \tfrac13$, so these events are <em>not</em> independent. Multiplying the individual probabilities would give the wrong answer. The multiplication rule works: $P(B)\,P(A \mid B) = \tfrac12 \cdot \tfrac23 = \tfrac13$.</p>
+<p><strong>Problem-solving application.</strong> A box holds 10 chips, 3 of them defective. You draw 2 without replacement. What is the probability that both are defective?</p>
+<li><strong>Name the events.</strong> Let $D_1$ and $D_2$ mean the first and second chips are defective.</li>
+<li><strong>Check independence.</strong> Removing a chip changes what remains, so the draws are dependent.</li>
+<li><strong>Apply the multiplication rule.</strong></li>
+$$P(D_1 \cap D_2) = P(D_1)\,P(D_2 \mid D_1) = \frac{3}{10}\cdot\frac{2}{9} = \frac{1}{15}$$
+<p>With replacement, the draws would be independent, giving $(0.3)^2 = 0.09$ instead of about $0.067$.</p>
+<p><strong>Strategy.</strong> When a problem says "both," first ask whether you can count the overlap directly. If not, ask whether knowing that one event happened changes the probability of the other. A useful check is that $P(A \cap B) \le \min\{P(A), P(B)\}$, because the intersection is contained in each event.</p>
+<p><strong>Try it.</strong> In a class, 60% of students take calculus, and 25% of those calculus students also take physics. What fraction take both? (Answer: $0.60 \times 0.25 = 0.15$.)</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grouped Standard Deviation | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="grouped-standard-deviation">Grouped Standard Deviation</h2>
+<p><strong>Definition.</strong> When data are summarized in a frequency table, the individual values are lost. The <strong>grouped standard deviation</strong> estimates the spread by treating every observation in an interval as if it sat at that interval's midpoint. For $k$ intervals with midpoints $m_i$ and frequencies $f_i$, let $n=\sum f_i$. The estimated mean and sample standard deviation are</p>
+$$\bar{x} \approx \frac{\sum f_i m_i}{n}, \qquad s \approx \sqrt{\frac{\sum f_i (m_i-\bar{x})^2}{n-1}}$$
+<p>If the table describes an entire population, divide by $n$ instead of $n-1$. Expanding the square gives a computational shortcut:</p>
+$$\sum f_i(m_i-\bar{x})^2=\sum f_i m_i^2 - n\bar{x}^2$$
+<p><strong>Worked example.</strong> A sample of 20 commute times (in minutes) is grouped below.</p>
+<p>| Interval | $f_i$ | $m_i$ | $f_i m_i$ | $f_i(m_i-\bar{x})^2$ | |---|---|---|---|---| | $[0,10)$ | 4 | 5 | 20 | $4(-11)^2=484$ | | $[10,20)$ | 8 | 15 | 120 | $8(-1)^2=8$ | | $[20,30)$ | 6 | 25 | 150 | $6(9)^2=486$ | | $[30,40)$ | 2 | 35 | 70 | $2(19)^2=722$ | | <strong>Total</strong> | 20 | | 360 | 1700 |</p>
+<p>The mean is $\bar{x}\approx 360/20=18$, but the deviations above must use this value. With $\bar{x}=18$, the last column becomes $4(169)=676$, $8(9)=72$, $6(49)=294$, and $2(289)=578$, for a total of $1620$. Therefore</p>
+$$s\approx\sqrt{1620/19}\approx 9.23 \text{ minutes}$$
+<p>The shortcut confirms the total: $\sum f_i m_i^2=8100$, and $8100-20(18)^2=1620$.</p>
+<p><strong>Problem-solving application.</strong> A second route has the same estimated mean of 18 minutes but $s\approx 4$ minutes. You must arrive on time. Which route is easier to plan around?</p>
+<p>The averages match, so spread decides. The second route's times typically fall much closer to 18 minutes, making it more predictable. A smaller $s$ does not guarantee that every trip is shorter, however.</p>
+<p><strong>How good is the estimate?</strong> It is exact only if every value equals its midpoint. In the first interval, the four commutes could all be near 0 or all near 10, and the table would look identical. Narrower intervals limit this midpoint error. An open-ended interval such as "40 or more" has no midpoint, so you must state an assumed upper bound and check how much $s$ changes when that assumption varies.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

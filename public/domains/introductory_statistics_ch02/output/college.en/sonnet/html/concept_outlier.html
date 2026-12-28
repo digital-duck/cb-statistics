@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outlier | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="outlier">Outlier</h2>
+<p>An <strong>outlier</strong> is an observation that falls far from the overall pattern of the rest of the data. To make "far" precise for one quantitative variable, we use the <strong>$1.5 \times IQR$ rule</strong>. Let $Q_1$ and $Q_3$ be the first and third quartiles, and let $IQR = Q_3 - Q_1$, the width of the interval between them. A value $x$ is flagged as an outlier if</p>
+$$x < Q_1 - 1.5(IQR) \quad \text{or} \quad x > Q_3 + 1.5(IQR).$$
+<p>The rule is a convention for identifying values worth investigating, not proof that a value is wrong.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Nine commute times, in minutes, are</p>
+$$12,\ 14,\ 15,\ 15,\ 16,\ 17,\ 18,\ 19,\ 45.$$
+<p>The median is $16$. Excluding it, the quartiles are the medians of the lower and upper halves:</p>
+$$Q_1 = 14.5, \qquad Q_3 = 18.5, \qquad IQR = 4.$$
+<p>The cutoffs are $14.5 - 1.5(4) = 8.5$ and $18.5 + 1.5(4) = 24.5$. Since $45 > 24.5$, it is an outlier. No other value lies outside these cutoffs.</p>
+<p>Now compare summaries with and without it:</p>
+<p>| Statistic | With 45 | Without 45 | |---|---|---| | Mean | $19$ | $15.75$ | | Median | $16$ | $15.5$ |</p>
+<p>The single outlier changes the mean by $3.25$ minutes but the median by only $0.5$ minute. When an outlier is present, the median often describes a typical value better than the mean does.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Replace 45 with an unknown largest value $M \ge 19$. Which values of $M$ are outliers?</p>
+<p><strong>Solution.</strong> Changing $M$ does not change the middle value or the quartiles, because $M$ remains the last value in the ordered list. The upper cutoff therefore stays at $24.5$, so $M$ is an outlier exactly when</p>
+$$M > 24.5.$$
+<p>For example, a 24-minute commute would not be flagged, but a 25-minute commute would.</p>
+<p><strong>What next?</strong> Suppose the value really is 45. Check its source before deciding what to do. If it is a typing error for 15, correct it. If it came from a different process, such as a day when the school bus was not running, you might analyze it separately. If it is a legitimate commute, keep it, report the median and $IQR$, and explain the unusual value. Never delete a point only because it is inconvenient.</p>
+<p><strong>Your turn:</strong> Keep the original data, but replace 12 with an unknown smallest value $m \le 14$. Which values of $m$ are outliers? Explain why the quartiles do not change.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

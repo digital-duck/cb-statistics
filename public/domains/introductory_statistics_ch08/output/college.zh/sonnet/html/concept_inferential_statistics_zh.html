@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inferential Statistics | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inferential-statistics-推断统计">Inferential Statistics（推断统计）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>推断统计</strong>是利用<strong>样本</strong>数据，对未知的<strong>总体参数</strong>作出估计或检验，并用概率量化不确定性的方法。参数（如总体均值 $\mu$、总体比例 $p$）是固定但未知的数；统计量（如样本均值 $\bar X$、样本比例 $\hat p$）由样本算出，随抽样而变化。统计量的概率分布称为<strong>抽样分布</strong>，它是推断的基础。</p>
+<p><strong>中心极限定理</strong>：设 $X_1,\dots,X_n$ 独立同分布，均值为 $\mu$，方差 $\sigma^2$ 有限且大于零，则当 $n\to\infty$ 时，</p>
+$$\frac{\bar X-\mu}{\sigma/\sqrt{n}} \xrightarrow{d} N(0,1)$$
+<p>因此，即使总体不是正态分布，只要 $n$ 足够大，$\bar X$ 也近似服从正态分布。其标准差 $\sigma/\sqrt n$ 称为<strong>标准误</strong>。对比例而言，当样本中“成功”与“失败”次数都不少于约 10 时，可构造近似置信区间：</p>
+$$\hat p \pm z^*\sqrt{\frac{\hat p(1-\hat p)}{n}}$$
+<h3 id="例题">例题</h3>
+<p>某校随机抽取 $n=400$ 名学生，其中 $240$ 人支持推迟到校时间。求支持比例 $p$ 的 95% 置信区间（假设全校人数远大于样本量）。</p>
+<li>点估计：$\hat p = 240/400 = 0.60$。</li>
+<li>检查条件：随机抽样；成功 240 次、失败 160 次，均大于 10。</li>
+<li>标准误：$\sqrt{0.6\times0.4/400}\approx 0.0245$。</li>
+<li>区间：$0.60 \pm 1.96\times 0.0245$，即 $(0.552,\ 0.648)$。</li>
+<p><strong>解读</strong>：用此方法反复抽样，约 95% 的区间会包含真实的 $p$。这<strong>不</strong>表示“$p$ 落在本区间内的概率为 95%”。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（样本量设计）</strong>：若要把 95% 置信水平下的误差范围控制在 $\pm 0.03$ 以内，需要多少人？</p>
+<p>取最保守值 $\hat p=0.5$：</p>
+$$n \ge \frac{1.96^2\times 0.25}{0.03^2}\approx 1067.1$$
+<p>故至少需要 $1068$ 人。注意：误差与 $1/\sqrt n$ 成正比，误差减半需要约四倍样本。</p>
+<p><strong>问题二（假设检验）</strong>：能否认为支持者超过半数？设 $H_0: p=0.5$，$H_a: p>0.5$，显著性水平 $\alpha=0.05$。检验时标准误须按 $H_0$ 计算：</p>
+$$z=\frac{0.60-0.50}{\sqrt{0.5\times 0.5/400}}=4.0$$
+<p>单侧 $p$ 值约为 $0.00003<0.05$，故拒绝 $H_0$，有充分证据表明支持者超过半数。</p>
+<p><strong>易错提醒</strong>：公式无法修正有偏的抽样。若只调查经常迟到的学生，样本再大，结论也不能推广到全校。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

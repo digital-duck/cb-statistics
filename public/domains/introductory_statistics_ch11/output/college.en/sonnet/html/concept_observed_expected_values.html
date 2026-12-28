@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,32 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="observed-expected-values">Observed Expected Values</h2>
-<p><strong>Definition.</strong> Let $X$ be a discrete random variable with sample space $\Omega = \{x_1, x_2, \ldots, x_k\}$ and probability mass function $P(X = x_i) = p_i$. The <em>expected value</em> (or <em>expectation</em>) of $X$ is the probability-weighted average of its possible outcomes:</p>
-$$E[X] = \sum_{i=1}^{k} x_i \, p_i.$$
-<p>For a continuous random variable with probability density function $f(x)$, the analogous definition is $E[X] = \int_{-\infty}^{\infty} x \, f(x) \, dx$, provided the integral converges absolutely.</p>
-<p>The <em>observed</em> expected value refers to the empirical counterpart: given $n$ independent observations $\{x^{(1)}, x^{(2)}, \ldots, x^{(n)}\}$ drawn from the distribution of $X$, the sample mean</p>
-$$\bar{x} = \frac{1}{n} \sum_{j=1}^{n} x^{(j)}$$
-<p>serves as an estimate of $E[X]$. The distinction between $E[X]$ (a population parameter) and $\bar{x}$ (a statistic computed from data) is fundamental in inferential statistics.</p>
-<p><strong>Worked Example.</strong> A fair six-sided die has outcomes $\{1, 2, 3, 4, 5, 6\}$, each with probability $\frac{1}{6}$. The theoretical expected value is</p>
-$$E[X] = \frac{1}{6}(1 + 2 + 3 + 4 + 5 + 6) = \frac{21}{6} = 3.5.$$
-<p>If the die is rolled $n = 5$ times and yields observations $\{2, 5, 3, 6, 1\}$, the observed expected value is $\bar{x} = \frac{17}{5} = 3.4$, which approximates but need not equal 3.5 for any finite sample.</p>
-<p><strong>Key Theorem (Law of Large Numbers).</strong> Let $X_1, X_2, \ldots$ be independent and identically distributed random variables with finite mean $\mu = E[X]$. Then the sample mean converges in probability to $\mu$:</p>
-$$\bar{X}_n = \frac{1}{n}\sum_{j=1}^{n} X_j \xrightarrow{P} \mu \quad \text{as } n \to \infty.$$
-<p><em>Proof sketch.</em> By Chebyshev's inequality, $P(|\bar{X}_n - \mu| \geq \varepsilon) \leq \frac{\operatorname{Var}(X)}{n\varepsilon^2}$, which tends to zero as $n \to \infty$ whenever $\operatorname{Var}(X) < \infty$.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import Rational, symbols, summation
-
-# Theoretical expected value of a fair die
-i = symbols('i')
-E_X = summation(i * Rational(1, 6), (i, 1, 6))
-print("E[X] =", E_X)          # 7/2
-
-# Observed expected value from a sample
-observations = [2, 5, 3, 6, 1]
-x_bar = Rational(sum(observations), len(observations))
-print("x̄   =", x_bar)         # 17/5</code></pre>
+<p>An <strong>observed count</strong> $O_i$ is the number of sampled individuals that actually fall in category $i$. An <strong>expected count</strong> $E_i$ is the long-run average number that would fall there if the null hypothesis $H_0$ were true. For a sample of size $n$ where $H_0$ assigns category $i$ probability $p_i$,</p>
+$$E_i = np_i.$$
+<p>Since $\sum p_i = 1$ and every individual lands in exactly one category, $\sum E_i = \sum O_i = n$. The chi-square statistic measures the total discrepancy relative to what was expected:</p>
+$$\chi^2 = \sum_i \frac{(O_i - E_i)^2}{E_i}.$$
+<p>Use raw counts, never percentages. Expected counts need not be whole numbers, and the chi-square approximation is generally considered reliable when every $E_i \ge 5$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A company claims its candies are 50% red, 30% green, and 20% blue. A random bag of $n = 200$ contains 88 red, 72 green, and 40 blue.</p>
+<p>| Color | $O_i$ | $E_i = np_i$ | $O_i - E_i$ | $(O_i-E_i)^2/E_i$ | |---|---|---|---|---| | Red | 88 | 100 | $-12$ | 1.44 | | Green | 72 | 60 | 12 | 2.40 | | Blue | 40 | 40 | 0 | 0.00 |</p>
+<p>Thus $\chi^2 = 3.84$. With $3 - 1 = 2$ degrees of freedom, the critical value at $\alpha = 0.05$ is 5.991. Since $3.84 < 5.991$, we fail to reject $H_0$: these differences are consistent with ordinary sampling variation.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Is passing independent of course format?</p>
+<p>| Observed | Pass | Fail | Total | |---|---|---|---| | Online | 48 | 32 | 80 | | In person | 102 | 18 | 120 | | Total | 150 | 50 | 200 |</p>
+<p>Here $H_0$ gives no probabilities directly, so we estimate them from the margins. Independence means $P(\text{row } i \text{ and column } j) = P(\text{row } i)\,P(\text{column } j)$. Therefore,</p>
+$$E_{ij} = n\cdot\frac{R_i}{n}\cdot\frac{C_j}{n} = \frac{R_i C_j}{n},$$
+<p>where $R_i$ and $C_j$ are the row and column totals.</p>
+<p>For online passes, $E = (80)(150)/200 = 60$. The other expected counts are 20 (online fail), 90 (in-person pass), and 30 (in-person fail). Every difference $O - E$ has magnitude 12, so</p>
+$$\chi^2 = \frac{144}{60} + \frac{144}{20} + \frac{144}{90} + \frac{144}{30} = 16.0.$$
+<p>With $(2-1)(2-1) = 1$ degree of freedom, $16.0 > 3.841$, so we reject $H_0$. The data show an association between format and passing, with online students passing less often than independence predicts. This alone does not show that the format <em>caused</em> the difference unless students were randomly assigned.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch11: The Chi-Square Distribution (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T Score | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="t-score">T Score</h2>
+<h3 id="定义">定义</h3>
+<p>设 $X_1,\dots,X_n$ 是来自总体的随机样本，样本均值为 $\bar X$，样本标准差为</p>
+$$S=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(X_i-\bar X)^2}$$
+<p><strong>t 分数</strong>（t 统计量）定义为</p>
+$$T=\frac{\bar X-\mu}{S/\sqrt{n}}$$
+<p>它表示样本均值与总体均值 $\mu$ 相差多少个<strong>估计标准误</strong>。它与 z 分数的区别在于，未知的总体标准差 $\sigma$ 被 $S$ 代替。$S$ 本身随样本波动，因此 $T$ 的分布比标准正态分布尾部更厚。</p>
+<p><strong>定理</strong>：若 $X_i$ 独立同分布于 $N(\mu,\sigma^2)$，且 $n\ge 2$，则 $T\sim t_{n-1}$（自由度为 $n-1$ 的 t 分布）。</p>
+<p><strong>证明</strong>：令 $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}$，$V=\dfrac{(n-1)S^2}{\sigma^2}$。正态抽样理论表明 $Z\sim N(0,1)$，$V\sim\chi^2_{n-1}$，且二者独立。代入可得</p>
+$$T=\frac{Z}{\sqrt{V/(n-1)}}$$
+<p>这正是 $t_{n-1}$ 分布的定义。$\qquad\blacksquare$</p>
+<p>当 $n$ 增大时，$t_{n-1}$ 趋近于 $N(0,1)$。总体明显偏态且样本很小时，上述方法可能不可靠。</p>
+<h3 id="例题">例题</h3>
+<p>某品牌声称电池平均续航为 $50$ 小时。随机抽取 $16$ 节，测得 $\bar x=52$，$s=4$。假设续航服从正态分布，在显著性水平 $0.05$ 下，均值是否不同于 $50$？</p>
+<li>假设：$H_0:\mu=50$，$H_1:\mu\ne 50$。</li>
+<li>计算：$t=\dfrac{52-50}{4/\sqrt{16}}=2.00$。</li>
+<li>临界值：自由度为 $15$，$t_{0.025,15}=2.131$。</li>
+<li>结论：$|t|<2.131$，不能拒绝 $H_0$。</li>
+<p>注意：若错用正态临界值 $1.96$，会得出相反的结论。</p>
+<h3 id="解题应用-配对数据">解题应用：配对数据</h3>
+<p>$9$ 名学生参加培训前后各测验一次。分数提高量 $d_i$ 的均值为 $\bar d=3$，标准差为 $s_d=3$。培训前后的平均分是否有差异？</p>
+<p><strong>解题思路</strong>：两组成绩来自同一批人，并不独立，应先作差，再对差值做单样本 t 检验（假设差值近似正态）。</p>
+<p>检验 $H_0:\mu_d=0$ 对 $H_1:\mu_d\ne0$：</p>
+$$t=\frac{3-0}{3/\sqrt 9}=3.00$$
+<p>由于 $3.00>t_{0.025,8}=2.306$，拒绝 $H_0$。$95\%$ 置信区间为</p>
+$$3\pm 2.306\times 1=(0.694,\ 5.306)$$
+<p>区间不含 $0$，与检验结论一致。但若没有对照组，不能断定提高完全由培训引起。</p>
+<p><strong>自测</strong>：例题中若 $\bar x$ 和 $s$ 不变，样本量增至 $25$，结论如何？（提示：$t=2.50>t_{0.025,24}=2.064$，因此拒绝 $H_0$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

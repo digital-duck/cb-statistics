@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choosing Clt Form | Introductory Statistics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="choosing-clt-form">Choosing Clt Form</h2>
+<p><strong>Choosing the CLT form</strong> means identifying which random quantity a question asks about, then using that quantity's distribution. This is the one new idea here; the calculations use familiar z-scores and algebra.</p>
+<p>Let $X_1, \dots, X_n$ be independent draws from a population with mean $\mu$ and finite standard deviation $\sigma > 0$. Recall the central limit theorem (CLT): as $n$ grows, the standardized sample mean becomes approximately standard normal. Multiplying the sample mean by $n$ gives the total, so the same theorem covers both. For large $n$ (often $n \ge 30$, though strong skew may require more):</p>
+<p>| Question asks about | Variable | Center | Standard deviation | Shape | |---|---|---|---|---| | One individual | $X$ | $\mu$ | $\sigma$ | Same as population | | An average | $\bar{X} = \frac{1}{n}\sum X_i$ | $\mu$ | $\sigma/\sqrt{n}$ | Approximately normal | | A total | $S = n\bar{X}$ | $n\mu$ | $\sigma\sqrt{n}$ | Approximately normal |</p>
+<p>The CLT says nothing about a single value becoming normal. The average and total forms always give the same probability when the cutoff is converted correctly.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Package weights are right-skewed with $\mu = 12$ lb and $\sigma = 4$ lb. A truck receives a random sample of $n = 64$ packages.</p>
+<p><strong>(a) Probability that one package exceeds 13 lb.</strong> This concerns an individual. Because the population is skewed and its exact distribution is unknown, this probability cannot be computed from the information given.</p>
+<p><strong>(b) Probability that the average weight exceeds 13 lb.</strong> Use the average form:</p>
+$$z = \frac{13 - 12}{4/\sqrt{64}} = 2, \qquad P(\bar{X} > 13) \approx 0.0228$$
+<p><strong>(c) Probability that the total weight exceeds 800 lb.</strong> Use the total form:</p>
+$$z = \frac{800 - 64(12)}{4\sqrt{64}} = \frac{32}{32} = 1, \qquad P(S > 800) \approx 0.1587$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>Questions often hide the form inside a context. "Will the load exceed the limit?" refers to a total, even if the word <em>total</em> never appears.</p>
+<p>Suppose the truck's limit is 1000 lb. What is the largest number of packages it can carry while keeping the probability of overload at most $0.01$?</p>
+<p>The relevant variable is $S$. A right-tail probability of $0.01$ corresponds to $z \approx 2.326$, so the limit must be at least 2.326 standard deviations above the expected total:</p>
+$$12n + 2.326(4)\sqrt{n} \le 1000$$
+<p>Setting $u = \sqrt{n}$ gives $12u^2 + 9.304u - 1000 \le 0$. Its positive boundary is $u \approx 8.75$, so $n \le 76.55$. The truck can carry <strong>76 packages</strong>.</p>
+<p>Before calculating, ask: <em>Is the quantity one value, an average, or a total?</em> Then check independence and whether $n$ is large enough. If the population is already normal, $\bar{X}$ and $S$ are exactly normal for any $n$, and individual probabilities can also be calculated directly using $\mu$ and $\sigma$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

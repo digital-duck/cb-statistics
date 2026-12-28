@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Population Parameter | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="population-parameter-总体参数">Population Parameter（总体参数）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>总体</strong>是我们想研究的全部个体。<strong>总体参数</strong>是描述整个总体某一特征的数值。对一个确定的总体，它是<strong>固定常数</strong>，但通常未知。</p>
+<p>设有限总体含 $N$ 个数值 $x_1,\dots,x_N$，常见参数有：</p>
+$$\mu=\frac1N\sum_{i=1}^{N}x_i,\qquad \sigma^2=\frac1N\sum_{i=1}^{N}(x_i-\mu)^2,\qquad p=\frac{\text{具有某属性的个体数}}{N}$$
+<p>与之对应的是<strong>样本统计量</strong>（如 $\bar{x}$、$\hat{p}$），它由样本算出，随抽到的样本而变化。我们用统计量去估计参数。</p>
+<p>在简单随机抽样下，样本均值是总体均值的<strong>无偏估计</strong>，即 $E[\bar{X}]=\mu$。理由是每个抽到的 $X_j$ 取到任一 $x_i$ 的概率均为 $1/N$，故 $E[X_j]=\mu$，再由期望的线性性得</p>
+$$E[\bar X]=\frac1n\sum_{j=1}^{n}E[X_j]=\mu.$$
+<p>注意：无偏是指估计量在所有可能样本上的平均等于 $\mu$，并不保证某一次的 $\bar{x}$ 恰好等于 $\mu$。</p>
+<h3 id="例题">例题</h3>
+<p>总体为 4 名学生的每周自习小时数：$\{2,4,6,8\}$。</p>
+<p>总体均值 $\mu=(2+4+6+8)/4=5$。</p>
+<p>现在不放回地抽取 $n=2$ 人，全部 6 种等可能样本的均值为 $3,4,5,5,6,7$。</p>
+<p>单个样本可能得到 3 或 7，但六者的平均为 $30/6=5=\mu$。参数始终是 5，变化的只是统计量。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：某校有 1800 名学生。随机调查 150 人，其中 96 人乘公共交通上学。请指出总体、参数和统计量，并估计全校乘公共交通的人数。</p>
+<p><strong>解</strong>：</p>
+<li><strong>总体</strong>：该校全部 1800 名学生。</li>
+<li><strong>参数</strong>：全校乘公共交通的比例 $p$（未知）。</li>
+<li><strong>统计量</strong>：$\hat p=96/150=0.64$。</li>
+<li><strong>估计</strong>：人数约为 $1800\times0.64=1152$。</li>
+<p>结论应表述为“$p$ <strong>估计</strong>为 0.64”，而不是“$p$ 等于 0.64”。另外，如果这 150 人都是在校门口公交站找到的，样本就有偏，$\hat p$ 很可能高估 $p$；单纯扩大这种样本的容量并不能消除偏差。</p>
+<p><strong>判断技巧</strong>：先问“这个数描述的是谁？”描述全体的是参数，只描述被抽到者的是统计量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

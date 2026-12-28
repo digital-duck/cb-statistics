@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,32 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="continuous-probability-distribution">Continuous Probability Distribution</h2>
-<p><strong>Definition.</strong> A random variable $X$ is <em>continuous</em> if there exists a non-negative function $f : \mathbb{R} \to [0, \infty)$, called the <strong>probability density function (PDF)</strong>, such that for every interval $[a, b] \subseteq \mathbb{R}$,</p>
-$$P(a \le X \le b) = \int_a^b f(x)\, dx.$$
-<p>Two conditions must hold: $f(x) \ge 0$ for all $x$, and $\int_{-\infty}^{\infty} f(x)\, dx = 1$. Unlike the discrete case, $P(X = x) = 0$ for any single point; probability is carried by intervals, not atoms. The <strong>cumulative distribution function (CDF)</strong> is defined as</p>
-$$F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\, dt,$$
-<p>so $F$ is non-decreasing, right-continuous, $\lim_{x \to -\infty} F(x) = 0$, and $\lim_{x \to \infty} F(x) = 1$. Where $F$ is differentiable, $f(x) = F'(x)$.</p>
-<p><strong>Worked Example.</strong> Let $X \sim \text{Uniform}(0, 2)$, so $f(x) = \tfrac{1}{2}$ on $[0,2]$ and $0$ elsewhere. To find $P(0.5 \le X \le 1.5)$:</p>
-$$P(0.5 \le X \le 1.5) = \int_{0.5}^{1.5} \frac{1}{2}\, dx = \frac{1}{2}(1.5 - 0.5) = \frac{1}{2}.$$
-<p>The corresponding CDF is $F(x) = x/2$ for $x \in [0,2]$, confirming $F'(x) = 1/2 = f(x)$.</p>
-<p><strong>Key Theorem (Expectation and Variance).</strong> For a continuous random variable $X$ with PDF $f$, provided the integrals converge absolutely,</p>
-$$\mu = E[X] = \int_{-\infty}^{\infty} x\, f(x)\, dx, \qquad \sigma^2 = \text{Var}(X) = \int_{-\infty}^{\infty} (x - \mu)^2 f(x)\, dx.$$
-<p>Equivalently, $\sigma^2 = E[X^2] - \mu^2$. These are the continuous analogues of the weighted sums used in the discrete case, with integration replacing summation.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, integrate, oo, Rational, simplify
-
-x = symbols('x')
-f = Rational(1, 2)                          # Uniform(0,2) PDF
-
-prob = integrate(f, (x, Rational(1,2), Rational(3,2)))
-mu   = integrate(x * f, (x, 0, 2))
-var  = integrate((x - mu)**2 * f, (x, 0, 2))
-
-print("P(0.5 ≤ X ≤ 1.5) =", prob)          # 1/2
-print("E[X] =", mu)                          # 1
-print("Var(X) =", simplify(var))             # 1/3</code></pre>
+<p>A <strong>continuous random variable</strong> $X$ can take any value in an interval, such as a time, length, or mass. Its distribution is described by a <strong>probability density function (PDF)</strong> $f(x)$ satisfying</p>
+$$f(x) \ge 0 \quad \text{and} \quad \int_{-\infty}^{\infty} f(x)\,dx = 1.$$
+<p>Probability is the area under the curve:</p>
+$$P(a \le X \le b) = \int_a^b f(x)\,dx.$$
+<p>It follows that $P(X = c) = \int_c^c f(x)\,dx = 0$, so including or excluding endpoints changes nothing. The height $f(x)$ is a <em>density</em>, not a probability, and it may exceed 1.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $f(x) = kx^2$ for $0 \le x \le 2$, and $0$ elsewhere.</p>
+<p><strong>Find $k$.</strong> The total area must equal 1:</p>
+$$\int_0^2 kx^2\,dx = \frac{8k}{3} = 1 \implies k = \frac{3}{8}.$$
+<p><strong>Find $P(0.5 \le X \le 1.5)$.</strong> Integrate the density over that interval:</p>
+$$\int_{0.5}^{1.5} \frac{3}{8}x^2\,dx = \frac{x^3}{8}\Big|_{0.5}^{1.5} = \frac{3.375 - 0.125}{8} \approx 0.406$$
+<p>So about 40.6% of the total area lies between 0.5 and 1.5.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A help desk's waiting time $X$, in minutes, is modeled by the density</p>
+$$f(x) = \tfrac{1}{4}e^{-x/4}, \quad x \ge 0,$$
+<p>with $f(x) = 0$ for negative $x$.</p>
+<p><strong>Question 1: What fraction of callers wait more than 6 minutes?</strong> The total area is 1, so subtract the area from 0 to 6 from it:</p>
+$$P(X > 6) = 1 - \int_0^6 \tfrac{1}{4}e^{-x/4}\,dx = 1 - \left(1 - e^{-1.5}\right) = e^{-1.5} \approx 0.223$$
+<p><strong>Question 2: What waiting-time limit covers 90% of callers?</strong> Here the probability is known and the boundary is unknown. Set the area from 0 to $t$ equal to 0.90:</p>
+$$\int_0^t \tfrac{1}{4}e^{-x/4}\,dx = 1 - e^{-t/4} = 0.90$$
+<p>Solving for the boundary gives</p>
+$$t = -4\ln(0.10) \approx 9.21 \text{ minutes}.$$
+<p>A limit of about 9.21 minutes therefore covers 90% of callers.</p>
+<p><strong>Strategy:</strong> Identify the density, translate the question into an area, and then decide whether you are solving for the area or for a boundary. Finally, check that every probability lies between 0 and 1.</p>
+<p><strong>Try it:</strong> For the help desk, find $P(2 \le X \le 8)$. (Answer: $e^{-0.5} - e^{-2} \approx 0.471$.)</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch6: The Normal Distribution (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,44 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="dependent-events">Dependent Events</h2>
-<p><strong>Definition.</strong> Two events $A$ and $B$, defined on a common sample space $\Omega$, are said to be <em>dependent</em> if the occurrence of one alters the probability of the other. Formally, $A$ and $B$ are dependent whenever</p>
-$$P(A \mid B) \neq P(A) \qquad \text{or equivalently} \qquad P(A \cap B) \neq P(A)\,P(B).$$
-<p>The conditional probability $P(A \mid B)$ is defined as</p>
-$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \qquad P(B) > 0,$$
-<p>and measures the likelihood of $A$ given that $B$ is known to have occurred. Dependence arises whenever the information that $B$ has occurred is <em>informative</em> about $A$—the two events share some structural or causal link.</p>
-<p><strong>Worked Example.</strong> Draw two cards <em>without replacement</em> from a standard 52-card deck. Let $A$ = "first card is an Ace" and $B$ = "second card is an Ace."</p>
-<li>$P(A) = \tfrac{4}{52} = \tfrac{1}{13}$.</li>
-<li>Given $A$ has occurred, only 3 Aces remain among 51 cards, so $P(B \mid A) = \tfrac{3}{51} = \tfrac{1}{17}$.</li>
-<li>Since $P(B \mid A) = \tfrac{1}{17} \neq \tfrac{1}{13} = P(B)$, the events are dependent.</li>
-<p>The joint probability is $P(A \cap B) = \tfrac{4}{52} \cdot \tfrac{3}{51} = \tfrac{12}{2652} = \tfrac{1}{221}$, which differs from $P(A)P(B) = \tfrac{1}{169}$, confirming dependence. Sampling <em>without replacement</em> is the canonical source of dependence in combinatorial probability.</p>
-<p><strong>Key Theorem (Multiplication Rule for Dependent Events).</strong> For any two events $A$ and $B$ with $P(B) > 0$,</p>
-$$P(A \cap B) = P(B)\,P(A \mid B).$$
-<p>This identity extends by induction: for events $A_1, A_2, \dots, A_n$,</p>
-$$P\!\left(\bigcap_{i=1}^{n} A_i\right) = P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2)\cdots$$
-<p>The multiplication rule reduces the computation of joint probabilities to a chain of conditional probabilities, each of which may be easier to assess from the problem structure.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import Rational, simplify
-
-# P(A): first card is an Ace
-P_A = Rational(4, 52)
-
-# P(B | A): second card is an Ace given first was an Ace
-P_B_given_A = Rational(3, 51)
-
-# Joint probability via multiplication rule
-P_A_and_B = P_A * P_B_given_A
-
-# P(B) by total probability: P(B|A)P(A) + P(B|A^c)P(A^c)
-P_Ac = 1 - P_A
-P_B_given_Ac = Rational(4, 51)
-P_B = P_B_given_A * P_A + P_B_given_Ac * P_Ac
-
-print("P(A ∩ B) =", P_A_and_B)          # 1/221
-print("P(A)·P(B) =", simplify(P_A * P_B))  # 1/169
-print("Dependent:", P_A_and_B != P_A * P_B)</code></pre>
-<p>Running this cell confirms $P(A \cap B) \neq P(A)P(B)$, establishing dependence rigorously through exact rational arithmetic.</p>
+<p><strong>Definition.</strong> Events $A$ and $B$, with $P(A)>0$ and $P(B)>0$, are <strong>dependent</strong> if knowing that one occurred changes the probability of the other:</p>
+$$P(B\mid A)\neq P(B), \quad \text{where} \quad P(B\mid A)=\frac{P(A\cap B)}{P(A)}.$$
+<p>Rearranging the conditional probability formula gives the <strong>general multiplication rule</strong>:</p>
+$$P(A\cap B)=P(A)\,P(B\mid A).$$
+<p>Equivalently, $A$ and $B$ are dependent exactly when $P(A\cap B)\neq P(A)P(B)$. This test shows that dependence is symmetric: if $A$ changes the probability of $B$, then $B$ changes the probability of $A$. Dependence does not imply causation; it means only that one event carries information about the other.</p>
+<p><strong>Worked example.</strong> Draw two cards from a standard 52-card deck without replacement. Let $A$ be "the first card is an ace" and $B$ be "the second card is an ace."</p>
+<p>If $A$ occurs, 3 aces remain among 51 cards, so $P(B\mid A)=\frac{3}{51}=\frac{1}{17}$. Without knowing the first card, $P(B)=\frac{4}{52}=\frac{1}{13}$ by symmetry, since any of the 52 cards is equally likely to be second. These differ, so the events are dependent.</p>
+<p>The probability of drawing two aces is</p>
+$$P(A\cap B)=\frac{4}{52}\cdot\frac{3}{51}=\frac{1}{221}.$$
+<p>Wrongly assuming independence would give $\left(\frac{1}{13}\right)^2=\frac{1}{169}$, an overestimate.</p>
+<p><strong>Problem-solving application.</strong> A factory's Machine 1 makes 60% of its parts, with a 2% defect rate. Machine 2 makes the other 40%, with a 7% defect rate. A randomly chosen part is defective. Which machine probably made it?</p>
+<p>Let $M_2$ be "made by Machine 2" and $D$ be "defective."</p>
+<p><em>Step 1: Multiply along each path.</em></p>
+$$P(M_1\cap D)=(0.60)(0.02)=0.012$$
+$$P(M_2\cap D)=(0.40)(0.07)=0.028$$
+<p><em>Step 2: Add the disjoint paths</em> (the law of total probability).</p>
+$$P(D)=0.012+0.028=0.040$$
+<p><em>Step 3: Reverse the condition</em> (Bayes' theorem).</p>
+$$P(M_2\mid D)=\frac{P(M_2\cap D)}{P(D)}=\frac{0.028}{0.040}=0.70$$
+<p>Machine 2 is the more likely source. Observing a defect raises its probability from 40% to 70%, so $M_2$ and $D$ are dependent.</p>
+<p><strong>Strategy.</strong> Before multiplying probabilities, ask whether the first outcome changes the conditions for the second. If it does, use $P(B\mid A)$, not $P(B)$. Also note that mutually exclusive events with nonzero probabilities are always dependent: if one occurs, the other's probability drops to zero.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

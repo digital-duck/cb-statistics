@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Size For Mean | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sample-size-for-mean">Sample Size For Mean</h2>
+<h3 id="定义">定义</h3>
+<p><strong>估计总体均值所需的样本量</strong>，是指在给定置信水平下，使误差界限不超过目标值 $E$ 所需的最少观测数。当总体标准差 $\sigma$ 已知时，均值置信区间 $\bar{x}\pm E$ 的误差界限为</p>
+$$E=z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$$
+<p>其中 $z_{\alpha/2}$ 是置信水平 $1-\alpha$ 对应的标准正态临界值（90%、95%、99% 分别约为 1.645、1.960、2.576）。</p>
+<p>要求 $z_{\alpha/2}\,\sigma/\sqrt{n}\le E$。两边都是正数，移项后平方即得</p>
+$$n\ge\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2$$
+<p>因为 $n$ 必须是整数，所以结果要<strong>向上取整</strong>，即使小数部分很小也是如此，否则误差界限会超标。</p>
+<p>该公式要求数据来自简单随机抽样，并且总体服从正态分布，或样本量足够大，使中心极限定理适用。</p>
+<h3 id="例题">例题</h3>
+<p>某工厂要估计零件的平均重量。已知 $\sigma=15$ 克，要求在 95% 置信水平下误差不超过 3 克。</p>
+$$n\ge\left(\frac{1.96\times 15}{3}\right)^2=96.04$$
+<p>因此至少需要抽取 <strong>97</strong> 个零件。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情形一：提高精度。</strong> 若误差要缩小到 1.5 克，则 $n\ge 384.16$，应取 385。由于 $n\propto 1/E^2$，误差减半大约需要 4 倍的样本量。</p>
+<p><strong>情形二：预算受限。</strong> 若最多只能检测 200 个零件，可反过来求能达到的精度：</p>
+$$E=1.96\times\frac{15}{\sqrt{200}}\approx 2.08\text{ 克}$$
+<p>所以“误差不超过 2 克”的目标在此预算下无法实现。此时需要增加预算、放宽误差要求或降低置信水平。</p>
+<p><strong>情形三：存在无效数据。</strong> 若预计只有 80% 的检测记录有效，而目标仍是 97 个有效观测，则应安排 $97/0.8=121.25$，即 122 次检测。这一调整只弥补数量损失；如果无效记录并非随机出现，估计仍可能有偏。</p>
+<p><strong>情形四：$\sigma$ 未知。</strong> 可用历史数据或小规模预调查的标准差代替，并适当取偏大的值以留出余量。若最终用 $t$ 区间分析，所需样本量通常略大于 $z$ 公式的结果，小样本时尤其应当注意。</p>
+<p><strong>解题检查清单：</strong> 确定 $E$ 与置信水平，查出临界值，取得 $\sigma$ 的可靠估计，代入公式，最后向上取整。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

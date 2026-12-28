@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,38 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="sampling-distribution">Sampling Distribution</h2>
-<p><strong>Definition.</strong> Let $X_1, X_2, \ldots, X_n$ be independent and identically distributed (i.i.d.) random variables drawn from a population with mean $\mu$ and finite variance $\sigma^2$. A <em>sampling distribution</em> is the probability distribution of a statistic $T = g(X_1, \ldots, X_n)$ computed across all possible samples of size $n$. The most important instance is the sampling distribution of the sample mean</p>
-$$\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i.$$
-<p>Because $\bar{X}$ is itself a random variable, it possesses an expected value and variance:</p>
-$$E[\bar{X}] = \mu, \qquad \operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n}.$$
-<p>The quantity $\sigma/\sqrt{n}$ is called the <em>standard error</em> of the mean; it measures how tightly sample means cluster around the true population mean.</p>
-<p><strong>Worked Example.</strong> Suppose examination scores in a large course are distributed with $\mu = 72$ and $\sigma = 10$. A professor repeatedly draws random samples of $n = 25$ students and records each sample mean. The standard error of these means is</p>
-$$\frac{\sigma}{\sqrt{n}} = \frac{10}{\sqrt{25}} = 2.$$
-<p>Thus the sample means vary with a spread of 2 points around 72, far narrower than the individual score spread of 10 points. Increasing the sample size to $n = 100$ would further reduce the standard error to 1, illustrating the fundamental principle that larger samples yield more precise estimates.</p>
-<p><strong>Key Theorem (Central Limit Theorem).</strong> For i.i.d. random variables with mean $\mu$ and variance $\sigma^2 < \infty$, the standardized sample mean</p>
-$$Z_n = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}$$
-<p>converges in distribution to the standard normal $\mathcal{N}(0,1)$ as $n \to \infty$. Formally,</p>
-$$\lim_{n \to \infty} P(Z_n \leq z) = \Phi(z),$$
-<p>where $\Phi$ denotes the standard normal CDF. In practice, the normal approximation is considered reliable for $n \geq 30$ when the population distribution is not severely skewed.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>import numpy as np
-from sympy import symbols, sqrt, simplify
-
-# Symbolic standard error
-sigma, n = symbols('sigma n', positive=True)
-standard_error = sigma / sqrt(n)
-print("Standard error:", standard_error)
-print("SE at sigma=10, n=25:", standard_error.subs({sigma: 10, n: 25}))
-
-# Numerical simulation of sampling distribution
-rng = np.random.default_rng(42)
-population = rng.normal(loc=72, scale=10, size=100_000)
-sample_means = [population[rng.choice(len(population), 25, replace=False)].mean()
-                for _ in range(5_000)]
-print(f"Simulated mean of sample means: {np.mean(sample_means):.3f}")
-print(f"Simulated std of sample means:  {np.std(sample_means):.3f}")</code></pre>
+<p>A <strong>statistic</strong>, such as the sample mean $\bar X$, is computed from a random sample, so its value changes from sample to sample. The <strong>sampling distribution</strong> of a statistic is its probability distribution over all possible random samples of a fixed size $n$ from a population. It tells you how far an estimate is likely to fall from the truth.</p>
+<p><strong>Theorem.</strong> Let $X_1,\dots,X_n$ be independent draws from a population with mean $\mu$ and finite variance $\sigma^2$. Then</p>
+$$E[\bar X]=\mu,\qquad \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}.$$
+<p><strong>Proof.</strong> By linearity, $E[\bar X]=\frac1n\sum E[X_i]=\mu$. Because the draws are independent, their variances add: $\operatorname{Var}(\bar X)=\frac{1}{n^2}\sum \operatorname{Var}(X_i)=\frac{\sigma^2}{n}$. $\blacksquare$</p>
+<p>The standard deviation $\sigma/\sqrt n$ is called the <strong>standard error</strong>. The <strong>Central Limit Theorem</strong> adds that, for large $n$, $\bar X$ is approximately normal even if the population is not. If the population is normal, $\bar X$ is exactly normal for every $n$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Draw $n=2$ values with replacement from the population $\{1,3,8\}$, where $\mu=4$ and $\sigma^2=\tfrac{26}{3}$. Listing all $9$ equally likely ordered samples gives:</p>
+<p>| $\bar x$ | 1 | 2 | 3 | 4.5 | 5.5 | 8 | |---|---|---|---|---|---|---| | $P(\bar X=\bar x)$ | 1/9 | 2/9 | 1/9 | 2/9 | 2/9 | 1/9 |</p>
+<p>This table <em>is</em> the sampling distribution. Computing from it, $E[\bar X]=4=\mu$ and $\operatorname{Var}(\bar X)=\tfrac{13}{3}=\sigma^2/2$, as the theorem predicts.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A machine fills bottles with mean $\mu=500$ mL and $\sigma=8$ mL.</p>
+<p><strong>1. Is a low sample mean suspicious?</strong> A sample of $64$ bottles averages $498$ mL. The standard error is $8/\sqrt{64}=1$, so</p>
+$$P(\bar X\le 498)\approx P(Z\le -2)\approx 0.023.$$
+<p>A result this low would be rare if the machine were on target, so it is worth inspecting.</p>
+<p><strong>2. How large a sample is needed?</strong> Suppose $\bar X$ must fall within $1$ mL of $\mu$ with probability at least $0.95$. Using the normal approximation, we need</p>
+$$1.96\cdot\frac{8}{\sqrt n}\le 1 \;\Longrightarrow\; n\ge (15.68)^2\approx 245.9.$$
+<p>Choose $n=246$.</p>
+<p><strong>Strategy:</strong> identify the statistic, find its center and standard error, justify the distribution's shape, then standardize. Note that halving the standard error requires <em>four times</em> as much data.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

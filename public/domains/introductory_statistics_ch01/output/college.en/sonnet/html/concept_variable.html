@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,22 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="variable">Variable</h2>
-<p><strong>Definition.</strong> A <em>variable</em> is a symbolic placeholder that represents an unspecified element drawn from a given set, called the <em>domain</em> of the variable. Formally, if $S$ is a non-empty set, a variable $x$ over $S$ is a symbol together with the assignment $x \in S$. The variable carries no fixed value until it is <em>bound</em>—either by substitution, quantification, or the solution of an equation. Until bound, $x$ denotes an arbitrary member of $S$ simultaneously, which is precisely what makes algebraic reasoning general rather than particular.</p>
-<p>Variables are distinguished by role. A <em>free variable</em> appears in an expression without a governing quantifier or assignment; a <em>bound variable</em> is governed by a quantifier ($\forall$, $\exists$) or an operator such as integration ($\int_a^b f(x)\,dx$, where $x$ is bound). The distinction matters: replacing a free variable by a value changes the expression, whereas renaming a bound variable ($\alpha$-renaming) leaves the mathematical meaning unchanged.</p>
-<p><strong>Worked Example.</strong> Consider the polynomial $p(x) = x^2 - 5x + 6$. Here $x$ is a free variable ranging over $\mathbb{R}$. Setting $p(x) = 0$ binds $x$ to the solution set. Factoring gives $(x-2)(x-3) = 0$, so $x \in \{2, 3\}$. For each bound value, $p(2) = 4 - 10 + 6 = 0$ and $p(3) = 9 - 15 + 6 = 0$, confirming correctness. The variable $x$ has been replaced by concrete numbers, and the general statement collapses to two particular arithmetic facts.</p>
-<p><strong>Key Theorem (Substitution Principle).</strong> Let $E(x)$ be an algebraic expression with free variable $x$ over domain $S$, and let $a \in S$. Then the substitution $x \mapsto a$ yields a well-defined value $E(a) \in S'$ (for some codomain $S'$), and every valid identity $E(x) = F(x)$ holding for all $x \in S$ remains valid at $x = a$. This principle underpins equation solving, function evaluation, and formal proof by specialization.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, factor, solve
-
-x = symbols('x')
-p = x**2 - 5*x + 6
-
-print("Factored form:", factor(p))
-print("Roots:", solve(p, x))          # bind x to solution values
-print("Evaluate at x=2:", p.subs(x, 2))</code></pre>
-<p>Running this cell prints <code>(x - 2)*(x - 3)</code>, roots <code>[2, 3]</code>, and evaluation <code>0</code>, mirroring the worked example and confirming that <code>subs</code> implements the Substitution Principle computationally.</p>
+<p>A <strong>variable</strong> is a characteristic or measurement that can be determined for each member of a population. The value may differ from member to member, which is why it "varies." We name variables with capital letters such as $X$ and $Y$, and write an individual observed value with a lowercase letter such as $x$ or $y$.</p>
+<p>Variables come in two main types:</p>
+<li><strong>Numerical (quantitative):</strong> values are numbers with units or counts, where arithmetic is meaningful, such as height in centimeters or number of siblings.</li>
+<li><strong>Categorical (qualitative):</strong> values are labels that place members in groups, such as blood type or class year.</li>
+<p>A variable is different from data. The variable is the question asked of every member; data are the answers actually recorded.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A school wants to study its 1,200 students. It samples five of them and records:</p>
+<li>$X$ = number of minutes a student spends commuting to school</li>
+<li>$Y$ = the student's main mode of transportation</li>
+<p>The data for $X$ are $12, 25, 8, 40, 15$. The data for $Y$ are bus, car, walk, bus, car.</p>
+<p>$X$ is numerical, so we can average the five recorded values:</p>
+$$\frac{12 + 25 + 8 + 40 + 15}{5} = \frac{100}{5} = 20 \text{ minutes}$$
+<p>$Y$ is categorical, so a "mean mode of transportation" has no meaning. Instead, we can report the fraction of sampled students in a category. For bus riders, this is $2/5 = 0.40$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A clinic records each patient's ZIP code, resting heart rate, and whether they smoke. Classify each variable and choose a suitable summary.</p>
+<p><strong>Strategy:</strong> Ask, "Would averaging these values tell me something meaningful?"</p>
+<p>| Variable | Type | Suitable summary | |---|---|---| | ZIP code | Categorical | Count or proportion per ZIP code | | Resting heart rate (beats per minute) | Numerical | Mean or median | | Smoking status (yes/no) | Categorical | Proportion who smoke |</p>
+<p>ZIP code is the trap: it <em>looks</em> numerical, but it is only a label. Averaging $10001$ and $60601$ does not produce a meaningful location.</p>
+<p>Coding can also change what a calculation means. Suppose we record $1$ for a smoker and $0$ for a nonsmoker, and four patients have the values $1, 0, 0, 1$. Their average is</p>
+$$\frac{1 + 0 + 0 + 1}{4} = 0.50$$
+<p>This average is meaningful because adding the values counts the smokers, so the result is the proportion who smoke. Smoking status itself is still categorical.</p>
+<p><strong>Check yourself:</strong> Is a jersey number numerical or categorical? It is categorical, since it identifies a player rather than measuring a quantity.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exponential Distribution | Introductory Statistics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="exponential-distribution-指数分布">Exponential Distribution（指数分布）</h2>
+<h3 id="定义">定义</h3>
+<p>若连续随机变量 $X$ 表示“等到某事件发生所需的时间”，且概率密度函数为</p>
+$$f(x)=me^{-mx}\quad (x\ge 0),\qquad f(x)=0\quad (x<0),$$
+<p>则称 $X$ 服从参数为 $m>0$ 的指数分布，记作 $X\sim \text{Exp}(m)$。$m$ 是<strong>速率</strong>，即单位时间内事件平均发生的次数。</p>
+<p>对密度积分，得到累积分布函数与“生存概率”：</p>
+$$P(X\le x)=\int_0^x me^{-mt}\,dt=1-e^{-mx},\qquad P(X>x)=e^{-mx}$$
+<p>用分部积分可得 $E[X]=\dfrac1m$，$\text{Var}(X)=\dfrac{1}{m^2}$。</p>
+<p><strong>定理（无记忆性）</strong>：对任意 $s,t\ge0$，$P(X>s+t\mid X>s)=P(X>t)$。</p>
+<p><strong>证明</strong>：</p>
+$$P(X>s+t\mid X>s)=\frac{e^{-m(s+t)}}{e^{-ms}}=e^{-mt}=P(X>t).\qquad\blacksquare$$
+<p>也就是说，已经等了多久，并不影响还需要等多久的概率分布。</p>
+<h3 id="例题">例题</h3>
+<p>某客服中心平均每 5 分钟接到一个电话，等待时间服从指数分布。因 $E[X]=1/m=5$，故 $m=0.2$（次/分钟）。</p>
+<li>3 分钟内来电：$P(X\le 3)=1-e^{-0.6}\approx 0.451$</li>
+<li>等待超过 10 分钟：$P(X>10)=e^{-2}\approx 0.135$</li>
+<li>已等 5 分钟，还要再等 10 分钟以上：由无记忆性，仍为 $e^{-2}\approx 0.135$</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1（保修期设计）</strong>：某元件寿命服从指数分布，平均 5 年。厂家希望保修期内的故障比例不超过 5%，保修期最长为多少？</p>
+<p>这是“已知概率，反求时间”。由 $m=0.2$，要求 $1-e^{-0.2t}\le 0.05$，解得</p>
+$$t\le -\frac{\ln 0.95}{0.2}\approx 0.256\ \text{年}\approx 3.1\ \text{个月}.$$
+<p>注意：平均寿命长达 5 年，并不意味着早期故障很少。</p>
+<p><strong>问题 2（串联系统）</strong>：两个独立元件的寿命分别为 $X_1\sim\text{Exp}(0.2)$、$X_2\sim\text{Exp}(0.3)$，任一失效则系统停机。求系统的平均寿命。</p>
+<p>系统寿命为 $T=\min(X_1,X_2)$。“系统仍在运行”等价于“两个元件都未失效”，所以</p>
+$$P(T>t)=e^{-0.2t}\cdot e^{-0.3t}=e^{-0.5t}.$$
+<p>因此 $T\sim\text{Exp}(0.5)$，平均寿命为 $2$ 年。独立指数变量取最小值时，<strong>速率相加</strong>。</p>
+<p><strong>适用性检查</strong>：指数模型假设故障率恒定。若设备会随使用而老化，无记忆性不成立，应改用韦布尔（Weibull）分布等模型。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

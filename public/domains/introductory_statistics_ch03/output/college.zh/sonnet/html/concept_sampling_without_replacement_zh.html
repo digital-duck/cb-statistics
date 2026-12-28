@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling Without Replacement | Introductory Statistics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sampling-without-replacement">Sampling Without Replacement</h2>
+<p><strong>定义</strong>：<strong>不放回抽样</strong>是指总体中每个个体最多被抽中一次，抽出后不再放回。因此总体构成随抽取而改变，各次抽取<strong>不独立</strong>，计算联合概率须用条件概率：</p>
+$$P(A_1\cap A_2)=P(A_1)\,P(A_2\mid A_1)$$
+<p>若总体有 $N$ 个个体，其中 $K$ 个为"成功"，不放回地随机抽取 $n$ 个，则成功数 $X$ 服从<strong>超几何分布</strong>：</p>
+$$P(X=k)=\frac{\dbinom{K}{k}\dbinom{N-K}{n-k}}{\dbinom{N}{n}}$$
+<p>其中 $\max(0,\,n-N+K)\le k\le\min(n,K)$。</p>
+<p><strong>定理</strong>：记 $p=K/N$，则（$N>1$）</p>
+$$E[X]=np,\qquad \mathrm{Var}(X)=np(1-p)\cdot\frac{N-n}{N-1}$$
+<p><em>期望的证明</em>：令 $I_i$ 表示第 $i$ 次是否成功。在未知其他抽取结果时，每个个体出现在第 $i$ 位的可能性相同，故 $E[I_i]=p$。由期望的线性性（不要求独立），$E[X]=\sum_{i=1}^{n}E[I_i]=np$。</p>
+<p>因子 $\frac{N-n}{N-1}$ 称为<strong>有限总体校正系数</strong>。当 $n=N$ 时方差为零，因为普查没有抽样波动。</p>
+<h3 id="例题">例题</h3>
+<p>袋中有 5 个红球和 3 个蓝球，不放回地抽 2 个。</p>
+<p>两球皆红：</p>
+$$P(R_1\cap R_2)=\frac58\cdot\frac47=\frac{5}{14}$$
+<p>第二球为红（按第一球颜色分情况）：</p>
+$$P(R_2)=\frac58\cdot\frac47+\frac38\cdot\frac57=\frac58$$
+<p>注意 $P(R_2)=P(R_1)$，但 $P(R_2\mid R_1)=\frac47\ne P(R_2)$。可见<strong>各次的边际概率相同，并不意味着相互独立</strong>。</p>
+<h3 id="解题应用-质量检验">解题应用：质量检验</h3>
+<p>一批 50 个零件中有 4 个次品。质检员不放回地抽查若干个，发现任一次品即拒收整批。</p>
+<p><strong>问题一</strong>：抽 5 个时，拒收概率是多少？</p>
+<p>"至少一个次品"宜用补事件：</p>
+$$P(X\ge1)=1-\frac{\binom{46}{5}}{\binom{50}{5}}=1-\frac{46\cdot45\cdot44\cdot43\cdot42}{50\cdot49\cdot48\cdot47\cdot46}\approx 0.353$$
+<p>若误用放回抽样模型，会得到 $1-0.92^5\approx0.341$，低估了检出率。</p>
+<p><strong>问题二</strong>：要使拒收概率至少为 50%，最少抽几个？</p>
+<p>设 $q_n=P(X=0)$，则有递推式</p>
+$$q_n=q_{n-1}\cdot\frac{46-(n-1)}{50-(n-1)}$$
+<p>由 $q_5\approx0.647$ 得 $q_6\approx0.590$，$q_7\approx0.536$，$q_8\approx0.486$。因此最少需抽 <strong>8 个</strong>。</p>
+<p><strong>解题要点</strong>：先判断是否放回；"至少一个"优先考虑补事件；仅当抽样比例很小（常用经验准则 $n\le 0.1N$）时，才可用二项分布近似。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

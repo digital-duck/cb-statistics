@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Size For Proportion | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sample-size-for-proportion">Sample Size For Proportion</h2>
+<p><strong>Definition.</strong> The required sample size is the smallest number of observations $n$ that keeps the margin of error for a population proportion $p$ at or below a target $E$, at a chosen confidence level. It comes from the error bound for a large random sample:</p>
+$$E = z^*\sqrt{\frac{p^*(1-p^*)}{n}} \quad\Longrightarrow\quad n = \frac{(z^*)^2\,p^*(1-p^*)}{E^2}$$
+<p>Here $z^<em>$ is the critical value (1.645, 1.960, or 2.576 for 90%, 95%, or 99% confidence), and $p^</em>$ is a planning value for the unknown proportion. Always <strong>round $n$ up</strong>, since rounding down allows the margin to exceed $E$.</p>
+<p><strong>Why $p^* = 0.5$ is the safe choice.</strong> When you have no prior estimate, use 0.5. Completing the square gives</p>
+$$p(1-p) = \tfrac14 - \left(p - \tfrac12\right)^2 \le \tfrac14,$$
+<p>with equality only at $p = \tfrac12$. So $p^* = 0.5$ yields the largest $n$, which is enough whatever the true proportion is.</p>
+<p><strong>Worked example.</strong> A pollster wants 95% confidence and a margin of 3 percentage points, with no prior information.</p>
+$$n = \frac{(1.96)^2(0.25)}{(0.03)^2} \approx 1067.1 \;\Rightarrow\; n = 1068$$
+<p>If a reliable pilot study suggested $p \approx 0.20$, then $p(1-p) = 0.16$, giving $n \approx 682.95$, or <strong>683</strong>. Good prior information can substantially reduce cost.</p>
+<p><strong>Problem-solving application.</strong> A university wants to estimate the proportion of students who skip breakfast, within 4 points at 99% confidence. Earlier surveys put it between 10% and 30%, and only about 60% of invited students respond. How many should be invited?</p>
+<li><strong>Choose $p^<em>$.</strong> Take the value in the plausible range closest to 0.5, which is $p^</em> = 0.30$.</li>
+<li><strong>Compute the completed responses needed.</strong></li>
+$$n = \frac{(2.576)^2(0.30)(0.70)}{(0.04)^2} \approx 870.9 \;\Rightarrow\; 871$$
+<li><strong>Adjust for nonresponse.</strong> Invitations $= 871/0.60 \approx 1451.7$, so invite <strong>1452</strong> students.</li>
+<p>Step 3 protects the <em>number</em> of responses, but it does not remove bias. If breakfast-skippers respond less often than others, a larger sample will still miss the truth.</p>
+<p><strong>Planning insight.</strong> Because $n \propto 1/E^2$, halving the margin of error requires about four times as many observations. Before promising very high precision, check whether the decision you are informing actually needs it.</p>
+<p><strong>Try it.</strong> At 90% confidence with no prior estimate, what $n$ gives $E = 0.05$? (Answer: $270.6$ rounds up to $271$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

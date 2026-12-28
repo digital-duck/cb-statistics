@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,71 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="sample-standard-deviation">Sample Standard Deviation</h2>
-<p><strong>Definition.</strong> Let $x_1, x_2, \ldots, x_n$ be a random sample of size $n$ drawn from a population. The <em>sample standard deviation</em> is defined as</p>
-$$s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2},$$
-<p>where $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$ is the sample mean. The quantity $s^2$ is called the <em>sample variance</em>. The denominator $n - 1$, rather than $n$, is called <em>Bessel's correction</em>; its purpose is discussed in the theorem below.</p>
-<hr>
-<p><strong>Worked Example.</strong> A biologist records the resting heart rates (beats per minute) of five subjects: $62, 75, 71, 68, 74$.</p>
-<li>Compute the sample mean: $\bar{x} = \frac{62+75+71+68+74}{5} = \frac{350}{5} = 70$.</li>
-<li>Compute each squared deviation:</li>
-<table style="border-collapse: collapse; border: 1px solid #333;">
-  <thead>
-    <tr>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i - \bar{x}$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$(x_i-\bar{x})^2$</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">62</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$-8$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">64</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">75</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$5$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">25</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">71</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$1$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">68</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$-2$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">74</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">$4$</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">16</td>
-    </tr>
-  </tbody>
-</table>
-<li>Sum of squared deviations: $\sum(x_i - \bar{x})^2 = 110$.</li>
-<li>Sample variance: $s^2 = \frac{110}{4} = 27.5$.</li>
-<li>Sample standard deviation: $s = \sqrt{27.5} \approx 5.24$ bpm.</li>
-<hr>
-<p><strong>Key Theorem (Unbiasedness of $s^2$).</strong> Let $X_1, \ldots, X_n$ be i.i.d. random variables with mean $\mu$ and variance $\sigma^2 < \infty$. Then</p>
-$$\mathbb{E}[s^2] = \sigma^2.$$
-<p><em>Proof sketch.</em> Write $\sum(X_i - \bar{X})^2 = \sum X_i^2 - n\bar{X}^2$. Taking expectations and using $\mathbb{E}[X_i^2] = \sigma^2 + \mu^2$ together with $\mathbb{E}[\bar{X}^2] = \frac{\sigma^2}{n} + \mu^2$ yields $\mathbb{E}\!\left[\sum(X_i-\bar{X})^2\right] = (n-1)\sigma^2$. Dividing by $n-1$ gives $\mathbb{E}[s^2] = \sigma^2$. $\square$</p>
-<p>This result justifies Bessel's correction: dividing by $n$ instead would yield a <em>biased</em> estimator that systematically underestimates $\sigma^2$.</p>
-<hr>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>import sympy as sp
-
-data = [62, 75, 71, 68, 74]
-n = len(data)
-x_bar = sp.Rational(sum(data), n)
-sq_devs = [(sp.Integer(x) - x_bar)**2 for x in data]
-s2 = sum(sq_devs) / (n - 1)
-s = sp.sqrt(s2)
-print(f"mean={x_bar}, variance={s2}, std_dev={sp.simplify(s)}")</code></pre>
-<p>Running this cell produces exact rational arithmetic, confirming $s^2 = \tfrac{55}{2}$ and $s = \tfrac{\sqrt{110}}{2}$.</p>
+<p><strong>Definition.</strong> For observations $x_1,\dots,x_n$ with $n\ge 2$ and sample mean $\bar{x}=\frac1n\sum x_i$, the <strong>sample standard deviation</strong> is</p>
+$$s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}$$
+<p>It measures the typical distance of observations from their mean, in the same units as the data, and estimates the population standard deviation $\sigma$. The quantity $s^2$ is the <strong>sample variance</strong>.</p>
+<p><strong>Why divide by $n-1$?</strong> The deviations satisfy $\sum(x_i-\bar{x})=0$, so only $n-1$ of them are free to vary. More precisely:</p>
+<p><strong>Theorem.</strong> If $X_1,\dots,X_n$ are independent draws from a population with mean $\mu$ and finite variance $\sigma^2$, then $E[s^2]=\sigma^2$.</p>
+<p><strong>Proof.</strong> Expanding around $\mu$ gives</p>
+$$\sum(X_i-\bar{X})^2=\sum(X_i-\mu)^2-n(\bar{X}-\mu)^2$$
+<p>Since $E[(X_i-\mu)^2]=\sigma^2$ and $E[(\bar{X}-\mu)^2]=\sigma^2/n$, the expected value of the right side is $n\sigma^2-\sigma^2=(n-1)\sigma^2$. Dividing by $n-1$ yields $\sigma^2$. $\blacksquare$</p>
+<p>Thus $s^2$ is <em>unbiased</em> for $\sigma^2$. However, because the square root is nonlinear, $s$ itself tends to slightly underestimate $\sigma$, especially in small samples.</p>
+<p><strong>Worked example.</strong> Find $s$ for the data $4, 8, 6, 5, 7$.</p>
+<li>Mean: $\bar{x}=30/5=6$</li>
+<li>Deviations: $-2, 2, 0, -1, 1$</li>
+<li>Sum of squared deviations: $4+4+0+1+1=10$</li>
+<li>Variance: $s^2=10/4=2.5$</li>
+<li>Standard deviation: $s=\sqrt{2.5}\approx 1.58$</li>
+<p><strong>Problem-solving application.</strong> Two machines should fill bottles with 500 mL. Five bottles from each contain:</p>
+<li><strong>A:</strong> 498, 501, 500, 502, 499</li>
+<li><strong>B:</strong> 495, 505, 500, 496, 504</li>
+<p>Which machine is more consistent?</p>
+<p>Both sample means are 500 mL, so the mean alone cannot distinguish them. For A, the squared deviations sum to $4+1+0+4+1=10$, so $s_A=\sqrt{10/4}\approx 1.58$ mL. For B, they sum to $25+25+0+16+16=82$, so $s_B=\sqrt{82/4}\approx 4.53$ mL.</p>
+<p>Machine A is more consistent in these samples: B's estimated spread is nearly three times as large. With only five bottles per machine, these estimates are quite uncertain, so an engineer should collect more data before making a costly decision.</p>
+<p><strong>Your turn.</strong> Suppose every reading from B is 3 mL too low because of a faulty gauge. Correcting it adds 3 to each value and to $\bar{x}$, leaving every deviation $x_i-\bar{x}$ unchanged. What happens to $s_B$? It stays 4.53 mL: shifting data changes location, not spread. By contrast, multiplying every value by a constant $c$ multiplies $s$ by $|c|$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

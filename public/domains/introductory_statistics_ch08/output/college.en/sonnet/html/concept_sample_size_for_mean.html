@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Size For Mean | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sample-size-for-mean">Sample Size For Mean</h2>
+<p><strong>Definition.</strong> The sample size for estimating a population mean is the smallest number of observations $n$ that keeps the margin of error at or below a target $E$ for a chosen confidence level. When the population standard deviation $\sigma$ is known, the margin of error of a confidence interval for $\mu$ is</p>
+$$E = z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$$
+<p>where $z_{\alpha/2}$ is the standard normal critical value (1.645 for 90% confidence, 1.960 for 95%, 2.576 for 99%). Multiplying by $\sqrt{n}$, dividing by $E$, and squaring gives</p>
+$$n = \left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2$$
+<p>Since we require a margin of error <em>no larger</em> than $E$, <strong>always round $n$ up</strong> to the next whole number.</p>
+<p>The formula assumes independent random observations and a sample mean that is approximately normal, which holds if the population is normal or $n$ is large. If $\sigma$ is unknown, substitute a planning value from a pilot study or earlier research. The result is then approximate, especially for small $n$, where the final interval will use a $t$ critical value.</p>
+<p><strong>Worked example.</strong> Test scores have $\sigma = 15$. How many students must be sampled to estimate the mean within 3 points with 95% confidence?</p>
+$$n = \left(\frac{(1.960)(15)}{3}\right)^2 = (9.8)^2 = 96.04$$
+<p>Round up to $n = 97$. A sample of 96 would leave the margin of error slightly above 3.</p>
+<p><strong>Problem-solving application.</strong> A company wants to estimate its mean delivery time within 2 minutes with 99% confidence. A pilot study suggests $\sigma \approx 8$ minutes. Each observation costs \$5, and the budget is \$400. Is the plan affordable?</p>
+<p><em>Step 1: Find the required sample.</em></p>
+$$n = \left(\frac{(2.576)(8)}{2}\right)^2 \approx 106.2 \;\Rightarrow\; 107$$
+<p>This costs $107 \times 5 = \$535$, which exceeds the budget.</p>
+<p><em>Step 2: Find what the budget can buy.</em> With $n = 400/5 = 80$,</p>
+$$E = 2.576\cdot\frac{8}{\sqrt{80}} \approx 2.30 \text{ minutes}$$
+<p><em>Step 3: Consider the trade-off.</em> Lowering confidence to 95% while keeping $E = 2$ gives $n = (1.960 \cdot 8/2)^2 \approx 61.5$, so 62 observations costing \$310. The company must choose between higher confidence with less precision and tighter precision with less confidence, unless it increases the budget.</p>
+<p><strong>Key scaling insight.</strong> Because $n \propto 1/E^2$, halving the margin of error requires about <strong>four times</strong> as many observations. Likewise, doubling $\sigma$ quadruples the required sample. Check the cost of a precision target before committing to it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

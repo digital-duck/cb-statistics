@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Type Ii Error | Introductory Statistics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="type-ii-error">Type Ii Error</h2>
+<h3 id="定义">定义</h3>
+<p><strong>第二类错误</strong>（Type II error）是指原假设 $H_0$ 实际为假，检验却没有拒绝它，也就是“漏报”。其概率记为 $\beta$：</p>
+$$\beta = P(\text{不拒绝 } H_0 \mid \text{参数的真实值为某个备择值})$$
+<p>$1-\beta$ 称为<strong>检验功效</strong>（power），即成功发现真实效应的概率。</p>
+<p>注意，$\beta$ 依赖于参数的真实值，所以必须先指定一个备择值才能计算。真实值离原假设越远，$\beta$ 越小。</p>
+<h3 id="例题">例题</h3>
+<p>某种电池的原平均寿命为 100 小时，标准差 $\sigma=15$（已知，且改进后不变），寿命近似服从正态分布。工厂抽取 $n=36$ 个改进后的电池，在 $\alpha=0.05$ 下检验</p>
+$$H_0:\mu=100,\qquad H_1:\mu>100$$
+<p>若真实均值为 $\mu_1=106$，求 $\beta$。</p>
+<p><strong>第一步：在 $H_0$ 下确定拒绝域。</strong> 标准误为 $15/\sqrt{36}=2.5$，当样本均值超过下面的临界值时拒绝 $H_0$：</p>
+$$c = 100+1.645\times 2.5 \approx 104.11$$
+<p><strong>第二步：在真实分布下计算不拒绝的概率。</strong> 此时 $\bar X\sim N(106,\ 2.5^2)$，因此</p>
+$$\beta=P(\bar X\le 104.11)=P(Z\le -0.755)\approx 0.225$$
+<p>即使电池寿命确实提高了 6 小时，仍有约 22.5% 的概率检测不出来。检验功效约为 0.775。</p>
+<h3 id="解题应用-需要多大样本">解题应用：需要多大样本？</h3>
+<p>工厂要求 $\beta\le 0.10$，同时保持 $\alpha=0.05$。对这类单侧 $z$ 检验，令 $\delta=\mu_1-\mu_0>0$，有</p>
+$$\beta=\Phi\!\left(z_{1-\alpha}-\frac{\delta\sqrt n}{\sigma}\right)$$
+<p>要使 $\beta$ 不超过目标值 $\beta^*$，解不等式得</p>
+$$n\ge\left(\frac{(z_{1-\alpha}+z_{1-\beta^*})\,\sigma}{\delta}\right)^2$$
+<p>代入数值：</p>
+$$n\ge\left(\frac{(1.645+1.282)\times 15}{6}\right)^2\approx 53.5$$
+<p>样本量必须向上取整，所以至少需要 $n=54$ 个电池。</p>
+<h3 id="解题要点">解题要点</h3>
+<li><strong>$\alpha$ 与 $\beta$ 的权衡</strong>：其他条件不变时，降低 $\alpha$ 会使临界值外移，从而增大 $\beta$。</li>
+<li><strong>减小 $\beta$ 的途径</strong>：增大样本量、降低数据变异、提高 $\alpha$。效应量越大，也越容易被发现，但它通常不由研究者控制。</li>
+<li><strong>结论表述</strong>：“不拒绝 $H_0$”不等于“证明 $H_0$ 为真”。若功效很低，这一结果几乎说明不了什么。</li>
+<p><strong>自测</strong>：上例中若 $n=36$，但改用 $\alpha=0.01$（$z_{0.99}=2.326$），$\beta$ 是多少？（答案：$\Phi(-0.074)\approx 0.47$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch9: Hypothesis Testing with One Sample (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

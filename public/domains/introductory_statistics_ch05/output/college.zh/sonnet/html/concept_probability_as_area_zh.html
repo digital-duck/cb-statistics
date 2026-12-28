@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability As Area | Introductory Statistics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="probability-as-area">Probability As Area</h2>
+<p><strong>定义</strong>：设连续型随机变量 $X$ 的概率密度函数（PDF）为 $f(x)$，满足 $f(x)\ge 0$ 且 $\int_{-\infty}^{\infty} f(x)\,dx=1$。那么 $X$ 落在区间 $[a,b]$ 内的概率，等于曲线 $y=f(x)$ 在 $a$ 与 $b$ 之间与 $x$ 轴所围的面积：</p>
+$$P(a\le X\le b)=\int_a^b f(x)\,dx$$
+<p>要注意两点：</p>
+<li><strong>单点概率为零</strong>：$P(X=c)=\int_c^c f(x)\,dx=0$，因此 $P(a\le X\le b)=P(a<X<b)$。</li>
+<li><strong>密度不是概率</strong>：$f(x)$ 是单位长度上的概率，可以大于 1；只有面积才是概率，且不超过 1。</li>
+<p><strong>例题</strong>：某公交车的等待时间 $X$（分钟）的密度为 $f(x)=k(10-x)$，$0\le x\le 10$，其余为 0。求 $k$，并求等待时间在 2 到 5 分钟之间的概率。</p>
+<p><em>第一步：归一化。</em> 总面积是底为 10、高为 $10k$ 的三角形：</p>
+$$\tfrac12\cdot 10\cdot 10k=1\ \Rightarrow\ k=\tfrac{1}{50}$$
+<p><em>第二步：求区间面积。</em> $[2,5]$ 上的图形是梯形，两条平行边为 $f(2)=0.16$ 与 $f(5)=0.10$，宽为 3：</p>
+$$P(2\le X\le 5)=\frac{0.16+0.10}{2}\times 3=0.39$$
+<p>图形规则时用几何公式即可；曲线弯曲时则需积分。</p>
+<p><strong>解题应用</strong>：某元件寿命 $T$（年）服从密度 $f(t)=0.5e^{-0.5t}$（$t\ge 0$）。厂家希望保修期内的故障比例不超过 10%，保修期 $w$ 最长可以定为多少？</p>
+<p><em>思路</em>：把“故障比例”翻译成“$0$ 到 $w$ 之间的面积”，再反求端点。</p>
+$$P(T\le w)=\int_0^w 0.5e^{-0.5t}\,dt=1-e^{-0.5w}\le 0.10$$
+<p>解得 $e^{-0.5w}\ge 0.9$，即</p>
+$$w\le -2\ln 0.9\approx 0.211\text{ 年}$$
+<p>约为 2.5 个月。</p>
+<p><strong>通用步骤</strong>：① 画出 $f(x)$ 并确认总面积为 1；② 将问题改写为某区间的面积；③ 选用几何公式或积分计算；④ 若求“至少”类概率，可考虑补集 $P(X>a)=1-P(X\le a)$。</p>
+<p><strong>自测</strong>：在上面的公交车问题中，求 $P(X>6)$。（答案：右侧小三角形面积 $\tfrac12\times4\times0.08=0.16$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

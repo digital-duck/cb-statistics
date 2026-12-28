@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Evaluation Of Studies | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="critical-evaluation-of-studies">Critical Evaluation Of Studies</h2>
+<p><strong>研究的批判性评估</strong>，是指在接受结论之前，先检查数据的来源和结论的推理是否可靠。常见问题有五类：</p>
+<li><strong>样本偏差</strong>：抽样方式使某些群体更容易或更难入选。</li>
+<li><strong>自我选择</strong>：由参与者自己决定是否参加或接受哪种处理。</li>
+<li><strong>不当影响</strong>：提问措辞、调查者身份等左右了回答。</li>
+<li><strong>因果混淆</strong>：把相关当作因果，或弄反因果方向。</li>
+<li><strong>混杂</strong>：第三个变量 $Z$ 同时与处理 $X$ 和结果 $Y$ 有关。</li>
+<p>混杂的作用可由全概率公式看出：</p>
+$$P(Y\mid X)=\sum_z P(Y\mid X,Z=z)\,P(Z=z\mid X)$$
+<p>各组的权重 $P(Z=z\mid X)$ 可能差别很大，使总体比较失真。若 $Z$ 是唯一的混杂因素，应改用相同的权重 $P(Z=z)$ 来比较。</p>
+<h3 id="例题">例题</h3>
+<p>某校称：“补课学生的及格率更低，所以补课有害。”学生自愿报名，数据如下（及格人数/总人数）：</p>
+<p>| 基础 | 补课 | 未补课 | |---|---|---| | 弱 | $48/80=60\%$ | $10/20=50\%$ | | 强 | $18/20=90\%$ | $64/80=80\%$ | | 合计 | $66/100=66\%$ | $74/100=74\%$ |</p>
+<p>合计结果显示补课组低 8 个百分点，但两个基础层内，补课组都<strong>高</strong> 10 个百分点。这种反转称为<strong>辛普森悖论</strong>。原因是基础弱的学生更倾向报名（自我选择），基础因而成为混杂变量。</p>
+<p>两种基础各占一半，按此统一加权：</p>
+<li>补课：$0.5(60\%)+0.5(90\%)=75\%$</li>
+<li>未补课：$0.5(50\%)+0.5(80\%)=65\%$</li>
+<p>结论应修正为：数据不支持“补课有害”。但这仍不能证明补课有效，因为学习动机等因素尚未控制。要作因果推断，最好采用随机分配。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：学校向 2000 名学生发问卷，300 人回复，其中 240 人支持延后到校。能否说“80% 的学生支持”？</p>
+<p><strong>分析</strong>：80% 只描述回复者。回复是自愿的，关心此事的人可能更愿意作答。考虑两个极端，即未回复的 1700 人全部反对或全部支持，则全体支持率 $p$ 满足</p>
+$$\frac{240}{2000}\le p\le\frac{240+1700}{2000},\qquad 12\%\le p\le 97\%$$
+<p>区间如此之宽，说明仅凭这些数据无法判断多数人是否支持。改进办法是随机抽取较小样本，持续跟进以提高回复率，并使用匿名、中立的问题。</p>
+<p><strong>练习</strong>：某研究发现“吃早餐的学生成绩更好”。请指出一个可能的混杂变量和一种反向因果解释，再说明应如何设计实验加以检验。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

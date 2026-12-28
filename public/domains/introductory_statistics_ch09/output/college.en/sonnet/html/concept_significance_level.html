@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,29 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="significance-level">Significance Level</h2>
-<p><strong>Definition.</strong> Let $H_0$ denote a null hypothesis and $T$ a test statistic whose distribution under $H_0$ is known. The <em>significance level</em> (or <em>size</em>) of a hypothesis test is the pre-specified probability</p>
-$$\alpha = P(\text{reject } H_0 \mid H_0 \text{ is true}),$$
-<p>representing the maximum tolerable probability of a Type I error — incorrectly rejecting a true null hypothesis. Common choices are $\alpha \in \{0.10,\, 0.05,\, 0.01\}$. The significance level is chosen <em>before</em> observing data; it defines the rejection region $\mathcal{R}$ such that $P(T \in \mathcal{R} \mid H_0) \leq \alpha$.</p>
-<p><strong>Worked Example.</strong> A quality engineer tests whether the mean fill volume $\mu$ of a bottling line equals 500 mL. She sets $\alpha = 0.05$ and collects a sample of $n = 36$ bottles, obtaining $\bar{x} = 497.2$ mL with known population standard deviation $\sigma = 9$ mL. Under $H_0: \mu = 500$, the test statistic is</p>
-$$Z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}} = \frac{497.2 - 500}{9/\sqrt{36}} = \frac{-2.8}{1.5} \approx -1.867.$$
-<p>For a two-tailed test at $\alpha = 0.05$, the rejection region is $|Z| > z_{0.025} = 1.960$. Since $|-1.867| = 1.867 < 1.960$, she fails to reject $H_0$. Had she chosen $\alpha = 0.10$ instead, the critical value would be $z_{0.05} = 1.645$, and the same data would lead to rejection — illustrating that the choice of $\alpha$ directly controls the decision boundary.</p>
-<p><strong>Key Theorem (Neyman–Pearson, 1933).</strong> Among all tests of $H_0 : \theta = \theta_0$ against $H_1 : \theta = \theta_1$ with significance level $\alpha$, the likelihood ratio test</p>
-$$\Lambda = \frac{L(\theta_1 \mid \mathbf{x})}{L(\theta_0 \mid \mathbf{x})} > k_\alpha$$
-<p>is the most powerful test; that is, it minimises the Type II error probability $\beta$ for the given $\alpha$. This result justifies why $\alpha$ is fixed first: power is maximised subject to the Type I error constraint.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from scipy import stats
-
-x_bar, mu0, sigma, n = 497.2, 500, 9, 36
-alpha = 0.05
-
-z_stat = (x_bar - mu0) / (sigma / n**0.5)
-z_crit = stats.norm.ppf(1 - alpha / 2)          # two-tailed critical value
-p_value = 2 * (1 - stats.norm.cdf(abs(z_stat)))
-
-print(f"Z = {z_stat:.3f},  z_crit = ±{z_crit:.3f},  p = {p_value:.4f}")
-print("Reject H₀" if abs(z_stat) &gt; z_crit else "Fail to reject H₀")</code></pre>
+<p><strong>Definition.</strong> The <strong>significance level</strong>, denoted $\alpha$, is the probability of rejecting the null hypothesis $H_0$ when $H_0$ is actually true (a <strong>Type I error</strong>) that the researcher agrees to tolerate, chosen <em>before</em> collecting data:</p>
+$$\alpha = P(\text{reject } H_0 \mid H_0 \text{ true})$$
+<p>For a composite null such as $\mu \le 50$, $\alpha$ is the <em>largest</em> such probability over all values allowed by $H_0$.</p>
+<p>The value of $\alpha$ fixes the <strong>rejection region</strong>, the set of test statistic values considered too unusual under $H_0$. Equivalently, you reject $H_0$ when the p-value is at most $\alpha$. Choosing $\alpha$ after seeing the data destroys this guarantee, because the threshold can be moved to produce whatever conclusion you want.</p>
+<p><strong>Worked example.</strong> A machine should fill bottles with a mean of $500$ mL. The population standard deviation is known to be $\sigma = 6$ mL. You test $H_0: \mu = 500$ against $H_a: \mu \ne 500$ at $\alpha = 0.05$, using $n = 36$ bottles.</p>
+<li>A two-sided test splits $\alpha$ into two tails of $0.025$, so reject if $|z| \ge 1.96$.</li>
+<li>The sample gives $\bar{x} = 497.8$. Then</li>
+$$z = \frac{\bar{x}-\mu_0}{\sigma/\sqrt{n}} = \frac{497.8-500}{6/\sqrt{36}} = -2.20$$
+<li>Since $|-2.20| \ge 1.96$ (p-value $\approx 0.028$), reject $H_0$. There is evidence that the mean fill differs from $500$ mL.</li>
+<p>At $\alpha = 0.01$ the cutoff would be $2.576$, and the same data would <em>not</em> lead to rejection.</p>
+<p><strong>Problem-solving application.</strong> Choosing $\alpha$ means weighing errors. For fixed $n$ and a given true alternative, lowering $\alpha$ raises $\beta$, the probability of a <strong>Type II error</strong> (failing to reject a false $H_0$).</p>
+<p>Suppose the true mean is $497$ mL. The standard error is $1$, so $z$ is centered at $-3$ with standard deviation $1$. The power, $1-\beta$, is the chance of landing in the rejection region (the far upper tail is negligible):</p>
+<li>$\alpha = 0.05$: $P(Z \le -1.96 + 3) = P(Z \le 1.04) \approx 0.85$</li>
+<li>$\alpha = 0.01$: $P(Z \le -2.576 + 3) = P(Z \le 0.42) \approx 0.66$</li>
+<p>The stricter level cuts false alarms from $5\%$ to $1\%$, but raises missed faults from about $15\%$ to $34\%$. If stopping the line needlessly is very costly, use $0.01$. If underfilled bottles are the greater concern, use $0.05$. To lower both risks, increase $n$.</p>
+<p><strong>Your turn:</strong> With $100$ independent tests of true null hypotheses at $\alpha = 0.05$, how many false rejections do you expect? (Answer: $100 \times 0.05 = 5$.)</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch9: Hypothesis Testing with One Sample (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

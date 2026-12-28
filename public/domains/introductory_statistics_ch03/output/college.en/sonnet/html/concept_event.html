@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,28 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="event">Event</h2>
-<p><strong>Definition.</strong> Let $\Omega$ be the sample space introduced in the previous section — the set of all possible outcomes of a random experiment. An <strong>event</strong> is any subset $A \subseteq \Omega$ to which a probability can be assigned. In the finite and countable settings covered in this course, every subset qualifies; in more advanced treatments, the assignable subsets are organised into a $\sigma$-algebra, but that structure is not needed here. The probability function $P$ maps each event to a number in $[0, 1]$ and satisfies the Kolmogorov axioms: $P(\Omega) = 1$, $P(\emptyset) = 0$, and countable additivity for mutually exclusive events.</p>
-<p>Events are the fundamental objects on which probability operates. Because events are sets, the full language of set algebra is available: if $A$ and $B$ are events, then so are the complement $A^c$ (outcomes not in $A$), the union $A \cup B$ (at least one occurs), and the intersection $A \cap B$ (both occur). This lets compound logical statements about outcomes be handled with standard set operations.</p>
-<p><strong>Worked Example.</strong> Roll a fair six-sided die. The sample space is $\Omega = \{1, 2, 3, 4, 5, 6\}$. Define the event $A = \{2, 4, 6\}$ ("the outcome is even") and $B = \{1, 2, 3\}$ ("the outcome is at most 3"). Then:</p>
-$$A \cap B = \{2\}, \qquad A \cup B = \{1,2,3,4,6\}, \qquad A^c = \{1,3,5\}.$$
-<p>Assigning uniform probability $P(\{\omega\}) = \tfrac{1}{6}$ to each singleton yields $P(A) = \tfrac{1}{2}$, $P(B) = \tfrac{1}{2}$, and $P(A \cap B) = \tfrac{1}{6}$.</p>
-<p><strong>Theorem (Inclusion–Exclusion).</strong> For any two events $A, B \subseteq \Omega$,</p>
-$$P(A \cup B) = P(A) + P(B) - P(A \cap B).$$
-<p><em>Proof sketch.</em> Each outcome in $A \cap B$ is counted twice in $P(A) + P(B)$ but belongs to $A \cup B$ exactly once; subtracting $P(A \cap B)$ corrects the double-counting. $\square$</p>
-<p>In the example above: $P(A \cup B) = \tfrac{1}{2} + \tfrac{1}{2} - \tfrac{1}{6} = \tfrac{5}{6}$, matching the direct count $|\{1,2,3,4,6\}|/6$.</p>
-<p><strong>Lab Cell (SymPy).</strong></p>
-<pre><code>from sympy import Rational, FiniteSet
-
-Omega = FiniteSet(1, 2, 3, 4, 5, 6)
-A = FiniteSet(2, 4, 6)
-B = FiniteSet(1, 2, 3)
-
-p = lambda S: Rational(len(S), len(Omega))
-
-print(p(A | B))                    # 5/6
-print(p(A) + p(B) - p(A &amp; B))     # 5/6  — inclusion–exclusion</code></pre>
+<p>An <strong>event</strong> is a subset of the sample space $S$, the set of all possible outcomes of a random experiment. We say an event $A \subseteq S$ <strong>occurs</strong> if the observed outcome is an element of $A$. An event may contain one outcome or many. The empty set $\varnothing$ can never occur, while $S$ itself always occurs.</p>
+<p>Because events are sets, the familiar set operations translate directly into logic:</p>
+<p>| Notation | The event occurs when | |---|---| | $A \cup B$ | $A$ or $B$ (or both) occurs | | $A \cap B$ | both $A$ and $B$ occur | | $A^c$ | $A$ does not occur |</p>
+<p>Recall that when $S$ is finite and all outcomes are equally likely,</p>
+$$P(A) = \frac{|A|}{|S|}.$$
+<p>For finite $S$, every subset can be an event, giving $2^{|S|}$ events.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Roll two fair six-sided dice, one red and one blue. The sample space consists of ordered pairs $(r, b)$, so $|S| = 36$. Let $A$ be "the sum is 7" and $B$ be "the dice match."</p>
+$$A = \{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\}$$
+$$B = \{(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)\}$$
+<p>Then $P(A) = P(B) = 6/36 = 1/6$. A matching pair always has an even sum, so $A \cap B = \varnothing$: the two events share no outcomes. Counting $A \cup B$ therefore counts nothing twice:</p>
+$$P(A \cup B) = P(A) + P(B) = \tfrac{1}{3}.$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> What is the probability of rolling at least one 6 with two dice?</p>
+<p><strong>Step 1: Define the event.</strong> Let $C$ be "at least one die shows 6."</p>
+<p><strong>Step 2: Consider the opposite.</strong> "At least one" often signals that $C^c$ is easier to count. Here $C^c$ is "neither die shows 6," with $5 \times 5 = 25$ outcomes.</p>
+<p><strong>Step 3: Compute.</strong> Since $C$ and $C^c$ share no outcomes and together make up $S$,</p>
+$$P(C) = 1 - P(C^c) = 1 - \frac{25}{36} = \frac{11}{36}.$$
+<p><strong>Check:</strong> Adding $P(\text{red is }6) + P(\text{blue is }6) = 12/36$ counts the outcome $(6,6)$ twice. Subtracting that overlap gives $11/36$, as before.</p>
+<p><strong>Try it:</strong> Find the probability that the sum is 7 <em>and</em> at least one die shows 6. List the outcomes in $A \cap C$ before calculating.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

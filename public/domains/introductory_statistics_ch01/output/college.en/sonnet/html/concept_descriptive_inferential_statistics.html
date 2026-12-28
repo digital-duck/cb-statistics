@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descriptive Inferential Statistics | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="descriptive-inferential-statistics">Descriptive Inferential Statistics</h2>
+<p><strong>Definition.</strong> You already know how to <em>describe</em> a sample $x_1,\dots,x_n$ with its mean and standard deviation:</p>
+$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i, \qquad s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}$$
+<p>This is <em>descriptive statistics</em>: summarizing the data you actually have. <em>Inferential statistics</em> goes further, using the sample to draw conclusions about a larger population.</p>
+<p>The one new tool here is the <strong>confidence interval</strong>, a range of plausible values for the population mean $\mu$. For a large random sample, the approximate 95% confidence interval is</p>
+$$\bar{x} \pm 1.96\,\frac{s}{\sqrt{n}}.$$
+<p>It rests on a result to recall, the Central Limit Theorem: if $X_1,\dots,X_n$ are independent draws from the same population with mean $\mu$ and finite standard deviation $\sigma>0$, then as $n\to\infty$,</p>
+$$\frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \xrightarrow{d} N(0,1).$$
+<p>So for large $n$, sample means are approximately normally distributed around $\mu$, even if the population is not.</p>
+<p><strong>Worked example.</strong> A school randomly samples 64 students and records nightly sleep, finding $\bar{x}=6.8$ hours and $s=1.2$ hours.</p>
+<li><em>Descriptive:</em> these 64 students averaged 6.8 hours.</li>
+<li><em>Inferential:</em> the interval is $6.8 \pm 1.96\,(1.2/\sqrt{64})$, or about $(6.51,\ 7.09)$ hours.</li>
+<p>We are 95% confident that this interval captures the schoolwide mean. "95%" describes the method: over many repeated samples, about 95% of intervals built this way would contain $\mu$.</p>
+<p><strong>Problem-solving application.</strong> The principal wants the interval to extend at most $0.2$ hours on either side of $\bar{x}$. How many students are needed? Using $s=1.2$ as a planning estimate, require</p>
+$$1.96\,\frac{1.2}{\sqrt{n}} \le 0.2 \;\Longrightarrow\; \sqrt{n}\ge 11.76 \;\Longrightarrow\; n \ge 138.3.$$
+<p>Round <strong>up</strong> to $n=139$.</p>
+<p>Notice the cost of precision: the interval's width shrinks like $1/\sqrt{n}$, so halving it requires about four times as many students.</p>
+<p>Before calculating, always check how the data were collected. Surveying 139 students in a first-period class could give a precise-looking interval centered on the wrong value. A larger $n$ reduces random sampling error, but it does not correct for an unrepresentative sample.</p>
+<p><strong>Try it:</strong> With $n=100$, $\bar{x}=7.1$, and $s=1.5$, construct the 95% interval. Does it support a claim that the population mean is below 8 hours? (Answer: $(6.81,\ 7.39)$; yes, the entire interval lies below 8.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

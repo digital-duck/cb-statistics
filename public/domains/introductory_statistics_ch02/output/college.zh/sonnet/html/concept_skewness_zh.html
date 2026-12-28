@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skewness | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="skewness">Skewness</h2>
+<p><strong>定义。</strong> 偏度（skewness）衡量分布的不对称程度。对数据 $x_1,\dots,x_n$，记 $k$ 阶中心矩为 $m_k=\frac1n\sum_{i=1}^n (x_i-\bar{x})^k$，则矩偏度系数为</p>
+$$g_1=\frac{m_3}{m_2^{3/2}}\qquad(m_2>0)$$
+<p>立方保留了偏差的正负号，并放大远离均值的点；除以 $m_2^{3/2}$ 使结果没有单位。</p>
+<li>$g_1>0$：<strong>右偏</strong>（正偏），通常右尾较长，常见 众数 < 中位数 < 均值。</li>
+<li>$g_1<0$：<strong>左偏</strong>（负偏），通常左尾较长，常见 均值 < 中位数 < 众数。</li>
+<li>对称分布的 $g_1=0$；若为单峰对称，则均值、中位数、众数重合。</li>
+<p><strong>例题。</strong> 求数据 $1,2,2,3,12$ 的偏度。</p>
+<p>均值 $\bar{x}=4$，中位数与众数均为 $2$。各偏差为 $-3,-2,-2,-1,8$，因此</p>
+$$m_2=\frac{9+4+4+1+64}{5}=16.4,\quad m_3=\frac{-27-8-8-1+512}{5}=93.6$$
+$$g_1=\frac{93.6}{16.4^{3/2}}\approx 1.41>0$$
+<p>数据明显右偏：极端值 $12$ 把均值拉到了中位数右侧。</p>
+<p><strong>解题应用一：线性变换。</strong> 若上述数据是五名学生的扣分，得分为 $y_i=100-x_i$，偏度是多少？</p>
+<p>一般地，设 $y_i=a x_i+b$（$a\neq0$），则 $y_i-\bar{y}=a(x_i-\bar{x})$，所以</p>
+$$g_1(y)=\frac{a^3m_3}{(a^2m_2)^{3/2}}=\frac{a^3}{|a|^3}\,g_1(x)$$
+<p>可见平移和正向缩放不改变偏度，取反则改变符号。这里 $a=-1$，故 $g_1(y)\approx-1.41$，得分呈左偏，无需重新计算。</p>
+<p><strong>解题应用二：检验经验法则。</strong> “均值等于中位数，所以分布对称”对吗？</p>
+<p>考察 $-3,-1,0,0,4$：均值、中位数、众数都是 $0$，但</p>
+$$m_2=5.2,\quad m_3=7.2,\quad g_1\approx0.61$$
+<p>分布并不对称。因此，三个集中量的大小关系只是<strong>经验法则</strong>，不是定理。判断时应先画直方图观察形状，再计算 $g_1$。还要注意，反过来 $g_1=0$ 也不能保证分布对称，因为左右两侧的立方偏差可能恰好抵消。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

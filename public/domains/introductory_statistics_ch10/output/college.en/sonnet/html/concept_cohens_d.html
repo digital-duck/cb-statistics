@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cohens D | Introductory Statistics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cohens-d">Cohens D</h2>
+<p><strong>Definition.</strong> Cohen's $d$ measures effect size: how far apart two means are, in units of standard deviation. For two independent samples,</p>
+$$d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}, \qquad s_p = \sqrt{\frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}}$$
+<p>Here $\bar{x}_i$, $s_i$, and $n_i$ are each group's mean, standard deviation, and size. The <strong>pooled standard deviation</strong> $s_p$ weights each sample variance by its degrees of freedom and assumes the two populations have similar spread.</p>
+<p>Cohen's conventional benchmarks for $|d|$ are <strong>small</strong> (0.2), <strong>medium</strong> (0.5), and <strong>large</strong> (0.8). These are rough guides, and what matters in practice depends on the field. The sign of $d$ only shows which mean is larger.</p>
+<p><strong>Worked example.</strong> A class using practice quizzes ($n_1 = 30$) averages 78 with $s_1 = 10$. A rereading class ($n_2 = 25$) averages 72 with $s_2 = 12$.</p>
+$$s_p = \sqrt{\frac{29(100) + 24(144)}{53}} = \sqrt{119.92} \approx 10.95$$
+$$d = \frac{78 - 72}{10.95} \approx 0.55$$
+<p>The quiz group scored about half a standard deviation higher, a medium effect.</p>
+<p><strong>Why it differs from significance.</strong> The pooled two-sample $t$ statistic is related to $d$ by</p>
+$$t = d\sqrt{\frac{n_1 n_2}{n_1+n_2}}$$
+<p>This follows because $t = (\bar{x}_1-\bar{x}_2)\big/\big(s_p\sqrt{1/n_1+1/n_2}\big)$. For a fixed $d$, $|t|$ grows with sample size. Therefore, a tiny effect can be statistically significant in a huge study, while a large effect may fail to reach significance in a small one.</p>
+<p><strong>Problem-solving application.</strong> A study with 5,000 students per group reports that an app raises mean scores from 500 to 503, with $s_p = 100$. Should a school buy it?</p>
+<li>Compute the effect: $d = 3/100 = 0.03$.</li>
+<li>Check significance: $t = 0.03\sqrt{2500} = 1.5$, which is not significant at the two-sided 0.05 level.</li>
+<li>Consider a larger study: with 20,000 per group and the same means, $t = 0.03\sqrt{10000} = 3.0$, which is significant.</li>
+<li>Decide: $d$ remains 0.03, far below even the "small" benchmark. Unless the app is nearly free and easy to use, the gain is unlikely to justify adopting it.</li>
+<p><strong>Try it:</strong> Two groups of 20 have means 45 and 41, each with $s = 5$. Find $d$ and $t$. (Answer: $d = 0.80$, $t \approx 2.53$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch10: Hypothesis Testing with Two Samples (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

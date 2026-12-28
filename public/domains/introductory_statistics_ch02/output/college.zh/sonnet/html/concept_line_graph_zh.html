@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Line Graph | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="line-graph">Line Graph</h2>
+<p><strong>定义</strong>：折线图（此处指频数折线图）以横轴表示数据值 $x_i$，纵轴表示频数 $f_i$（该值出现的次数）。先描出各点 $(x_i, f_i)$，再按 $x$ 从小到大的顺序用线段依次连接。总数据量为 $n=\sum f_i$。</p>
+<p>它便于观察分布的形状、峰值和变化趋势。注意：若数据是离散的（如人数、本数），线段只起引导视线的作用，线段中间的点没有实际含义。</p>
+<h3 id="例题">例题</h3>
+<p>调查 20 名学生上个月的读书本数：</p>
+<p>| 本数 $x_i$ | 0 | 1 | 2 | 3 | 4 | |---|---|---|---|---|---| | 频数 $f_i$ | 2 | 4 | 7 | 5 | 2 |</p>
+<p><strong>作图</strong>：描出 $(0,2)$、$(1,4)$、$(2,7)$、$(3,5)$、$(4,2)$ 并依次连接。折线先升后降，在 $x=2$ 处达到最高点。</p>
+<p><strong>读图计算</strong>：</p>
+<li><strong>众数</strong>：最高点的横坐标，即 $2$。注意众数不是频数 $7$。</li>
+<li><strong>中位数</strong>：累积频数依次为 $2, 6, 13, \dots$，第 10、11 个数据都是 $2$，故中位数为 $2$。</li>
+<li><strong>平均数</strong>：</li>
+$$\bar{x}=\frac{\sum x_i f_i}{n}=\frac{0+4+14+15+8}{20}=2.05$$
+<h3 id="解题应用-比较人数不同的两组数据">解题应用：比较人数不同的两组数据</h3>
+<p><strong>问题</strong>：另一个班有 40 名学生，读 $0$ 至 $4$ 本的人数依次为 $8, 12, 10, 6, 4$。有人说：“读 2 本的学生，乙班有 10 人，甲班（上例）只有 7 人，所以乙班学生更倾向于读 2 本。”这个结论对吗？</p>
+<p><strong>分析</strong>：两班总人数不同，直接比较频数会产生误导。应改用<strong>相对频率</strong> $r_i=f_i/n$ 作纵轴：</p>
+<p>| 本数 | 0 | 1 | 2 | 3 | 4 | |---|---|---|---|---|---| | 甲班 | 0.10 | 0.20 | 0.35 | 0.25 | 0.10 | | 乙班 | 0.20 | 0.30 | 0.25 | 0.15 | 0.10 |</p>
+<p><strong>结论</strong>：这个说法不对。读 2 本的比例，甲班为 $35\%$，高于乙班的 $25\%$。把两条折线画在同一坐标系中还可看出，乙班的峰值在 $x=1$，整体偏向左侧。计算平均数可以验证：乙班 $\bar{x}=66/40=1.65$，低于甲班的 $2.05$。</p>
+<p><strong>解题要诀</strong>：读图时先确认纵轴表示频数还是相对频率；比较样本量不同的组时，使用相对频率。</p>
+<p><strong>自测</strong>：若甲班新增 5 名学生，每人都读了 4 本，折线上哪个点会移动？新的众数和平均数是多少？（答案：只有 $x=4$ 处的点升至 $(4,7)$；众数为 $2$ 和 $4$；$\bar{x}=61/25=2.44$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

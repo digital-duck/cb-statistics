@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law Of Large Numbers | Introductory Statistics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="law-of-large-numbers">Law Of Large Numbers</h2>
+<p><strong>定义。</strong> 设 $X_1, X_2, \dots$ 独立同分布，期望为 $\mu$，样本均值为 $\bar X_n = \frac{1}{n}\sum_{i=1}^n X_i$。<strong>弱大数定律</strong>指出：对任意 $\varepsilon>0$，</p>
+$$\lim_{n\to\infty} P\big(|\bar X_n-\mu|\ge\varepsilon\big)=0$$
+<p>若 $X_i$ 表示事件 $A$ 在第 $i$ 次试验中是否发生（发生记 1，否则记 0），则 $\bar X_n$ 就是相对频率，$\mu=p=P(A)$。所以重复次数越多，相对频率明显偏离理论概率的可能性越小。</p>
+<p><strong>证明（方差有限时）。</strong> 设 $\mathrm{Var}(X_i)=\sigma^2$。由独立性得 $\mathrm{Var}(\bar X_n)=\sigma^2/n$，再由切比雪夫不等式：</p>
+$$P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\xrightarrow{n\to\infty}0 \qquad \blacksquare$$
+<pre class="mermaid">flowchart LR
+    A["独立重复试验"] --> B["记录事件发生次数"]
+    B --> C["计算相对频率"]
+    C --> D["试验次数增大"]
+    D --> E["大偏差的概率趋于零"]</pre>
+<p><em>图：从重复试验到相对频率稳定于理论概率。</em></p>
+<p><strong>例题。</strong> 抛一枚均匀硬币 $n$ 次，$p=0.5$，$\sigma^2=p(1-p)=0.25$。求 $n=1000$ 时，正面频率与 0.5 之差达到 0.05 的概率上界。</p>
+$$P\big(|\bar X_{1000}-0.5|\ge 0.05\big)\le\frac{0.25}{1000\times 0.05^2}=0.1$$
+<p>因此频率落在 $(0.45,\,0.55)$ 内的概率至少为 $0.9$。切比雪夫给出的只是保守上界，实际偏离概率要小得多。</p>
+<p><strong>解题应用。</strong> 某工厂想估计次品率 $p$（未知），要求估计误差小于 $0.02$ 的概率至少为 $95\%$。假设各次抽检相互独立，应抽检多少件？</p>
+<li>要求 $\dfrac{p(1-p)}{n(0.02)^2}\le 0.05$。</li>
+<li>$p$ 未知，取最坏情形：$p(1-p)\le 0.25$。</li>
+<li>解得 $n\ge \dfrac{0.25}{0.05\times 0.0004}=12500$。</li>
+<p>可见，若将允许误差减半，所需样本量要增至原来的 4 倍。</p>
+<p><strong>常见误区。</strong> 连续抛出 10 次正面后，下一次出现反面的概率仍是 $0.5$。大数定律不会“补偿”过去的结果，早期偏差只是被大量后续数据稀释。另外，趋于稳定的是<strong>频率</strong>，而非次数之差：正面次数与 $n/2$ 的绝对差距通常随 $\sqrt{n}$ 的量级增大。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

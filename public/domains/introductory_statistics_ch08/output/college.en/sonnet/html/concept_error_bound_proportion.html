@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,27 +43,25 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="error-bound-proportion">Error Bound Proportion</h2>
-<p><strong>Definition.</strong> Let $\hat{x}$ be an approximation to a true value $x \neq 0$. The <em>absolute error</em> is $\varepsilon_{\text{abs}} = |\hat{x} - x|$, and the <em>relative error</em> is $\varepsilon_{\text{rel}} = \varepsilon_{\text{abs}} / |x|$. An <em>error bound proportion</em> is a constant $\delta \in (0, 1)$ such that</p>
-$$\varepsilon_{\text{rel}} = \frac{|\hat{x} - x|}{|x|} \leq \delta.$$
-<p>The bound $\delta$ expresses the worst-case fractional deviation of the approximation from the truth, independent of the scale of $x$. This scale-invariance makes $\delta$ the natural language for numerical guarantees: a bound $\delta = 0.01$ certifies accuracy to within $1\%$ regardless of whether $x$ is measured in nanometres or light-years.</p>
-<p><strong>Worked Example.</strong> Suppose the true value of a physical constant is $x = 6.674 \times 10^{-11}$ N m² kg⁻² (Newton's gravitational constant), and a student's measurement yields $\hat{x} = 6.700 \times 10^{-11}$. Compute the error bound proportion:</p>
-$$\varepsilon_{\text{abs}} = |6.700 - 6.674| \times 10^{-11} = 0.026 \times 10^{-11},$$
-$$\delta = \frac{0.026 \times 10^{-11}}{6.674 \times 10^{-11}} \approx 0.00390 \approx 0.39\%.$$
-<p>The measurement satisfies any stated bound $\delta \geq 0.0039$. Note that comparing raw absolute errors would conflate the quality of measurements taken on very different scales; the proportion $\delta$ avoids this conflation.</p>
-<p><strong>Key Theorem (Propagation of Relative Error).</strong> If $f(x) = x^n$ and $|\hat{x} - x|/|x| \leq \delta$, then for sufficiently small $\delta$,</p>
-$$\frac{|f(\hat{x}) - f(x)|}{|f(x)|} \leq n\,\delta + O(\delta^2).$$
-<p><em>Proof sketch.</em> Write $\hat{x} = x(1 + \eta)$ with $|\eta| \leq \delta$. Then $f(\hat{x}) = x^n (1+\eta)^n = x^n (1 + n\eta + O(\eta^2))$, so the relative error in $f$ is $|n\eta + O(\eta^2)| \leq n\delta + O(\delta^2)$. $\square$</p>
-<p>This theorem shows that exponentiation <em>amplifies</em> the error bound proportion by the exponent $n$, a critical consideration in numerical analysis and uncertainty propagation.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, Rational, Abs, N
-
-x_true = Rational(6674, 100000)   # scaled to avoid large exponents
-x_hat  = Rational(6700, 100000)
-
-delta = Abs(x_hat - x_true) / Abs(x_true)
-print("Error bound proportion:", N(delta, 4))   # 0.003896</code></pre>
+<p><strong>Definition.</strong> When a random sample is used to estimate a population proportion $p$, the <strong>error bound proportion</strong> (EBP), or margin of error, is the half-width of the confidence interval around the sample proportion $p' = x/n$, where $x$ is the number of successes in $n$ trials:</p>
+$$EBP = z_{\alpha/2}\sqrt{\frac{p'q'}{n}}, \qquad q' = 1-p'$$
+<p>The confidence interval is $(p' - EBP,\; p' + EBP)$. Here $z_{\alpha/2}$ is the critical value leaving area $\alpha/2$ in each tail of the standard normal curve, where $\alpha = 1 - \text{confidence level}$.</p>
+<p><strong>Why the formula works.</strong> If $X \sim B(n,p)$, then $E[X] = np$ and $\text{Var}(X) = npq$. Dividing by $n$ gives $E[p'] = p$ and $\text{Var}(p') = pq/n$. For large $n$, the Central Limit Theorem makes $p'$ approximately normal, so</p>
+$$P\left(|p'-p| \le z_{\alpha/2}\sqrt{pq/n}\right) \approx 1-\alpha.$$
+<p>Since $p$ is unknown, we substitute $p'$ into the standard deviation. A common check for using this approximation is $np' > 5$ and $nq' > 5$, along with independent random sampling.</p>
+<p><strong>Worked example.</strong> In a random sample of $n = 400$ students, $x = 240$ prefer online textbooks. Find a 95% confidence interval.</p>
+<li>$p' = 240/400 = 0.60$ and $q' = 0.40$. Both $np' = 240$ and $nq' = 160$ exceed 5.</li>
+<li>For 95% confidence, $z_{0.025} = 1.96$.</li>
+<li>$EBP = 1.96\sqrt{(0.60)(0.40)/400} \approx 0.048$.</li>
+<p>The interval is $(0.552,\; 0.648)$. We are 95% confident that between 55.2% and 64.8% of all students prefer online textbooks. "95% confident" means that the method captures $p$ in about 95% of repeated samples.</p>
+<p><strong>Problem-solving application: choosing a sample size.</strong> A pollster wants $EBP \le 0.03$ at 95% confidence with no prior estimate of $p$. Solving the formula for $n$ gives</p>
+$$n \ge \frac{z_{\alpha/2}^2\,p'q'}{EBP^2}.$$
+<p>The product $p'(1-p') = 0.25 - (p' - 0.5)^2$ is largest at $p' = 0.5$, so that value is the safe, conservative choice:</p>
+$$n \ge \frac{(1.96)^2(0.25)}{(0.03)^2} \approx 1067.1$$
+<p>Round <strong>up</strong> to $n = 1068$.</p>
+<p>Notice that $EBP \propto 1/\sqrt{n}$: halving the margin of error requires four times as many responses. Also, EBP measures only random sampling variability. A larger sample will not repair bias from leading questions, nonresponse, or an unrepresentative sample.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

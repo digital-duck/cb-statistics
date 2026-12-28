@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influential Points | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="influential-points">Influential Points</h2>
+<p>An <strong>influential point</strong> is an observation whose removal substantially changes the fitted regression line. The usual candidates have <strong>high leverage</strong>, meaning their $x$-values lie far from $\bar{x}$. In simple linear regression, the leverage of point $i$ is</p>
+$$h_i=\frac1n+\frac{(x_i-\bar x)^2}{S_{xx}},\qquad S_{xx}=\sum (x_j-\bar x)^2$$
+<p>Deleting point $i$ changes the slope by</p>
+$$b-b_{(i)}=\frac{(x_i-\bar x)\,e_i}{S_{xx}(1-h_i)}$$
+<p>where $b$ is the slope using all points, $b_{(i)}$ is the slope without point $i$, and $e_i=y_i-\hat y_i$ is its residual from the full fit. Influence therefore depends on <em>both</em> horizontal position and departure from the pattern.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>The points $(1,2), (2,3), (3,5), (4,6)$ have regression line $\hat y=0.5+1.4x$. Add a fifth point, $(10,5)$.</p>
+<p>For all five points, $\bar x=4$, $\bar y=4.2$, $S_{xx}=50$, and $S_{xy}=13$. Thus</p>
+$$b=\frac{13}{50}=0.26,\qquad \hat y=3.16+0.26x$$
+<p>One point reduced the slope from $1.4$ to $0.26$. Its leverage is</p>
+$$h_5=\frac15+\frac{6^2}{50}=0.92$$
+<p>Its residual is only $5-5.76=-0.76$, because the point has pulled the line toward itself. <strong>A small residual does not rule out influence.</strong> The formula confirms the slope change:</p>
+$$\frac{(6)(-0.76)}{50(1-0.92)}=-1.14=0.26-1.4$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>To investigate a suspicious point:</p>
+<li>Plot the data and look for isolated $x$-values.</li>
+<li>Fit the line with and without the point.</li>
+<li>Compare slopes, intercepts, and relevant predictions.</li>
+<li>Check for recording errors or a different population. Do not delete a point merely because it is inconvenient; if it is valid, consider reporting both analyses.</li>
+<p><strong>Try it:</strong> Suppose the fifth point were $(10,14.5)$ instead. Would it be influential?</p>
+<p><strong>Solution:</strong> Its $x$-value is unchanged, so its leverage is still $0.92$. However, the original line predicts $0.5+1.4(10)=14.5$. The point lies exactly on that line, so adding it leaves both slope and intercept unchanged. It has high leverage but is <strong>not influential on the fitted line</strong>. It does, however, increase $S_{xx}$, which can make the slope estimate appear more precise. That apparent precision relies heavily on one observation, so collecting more data at large $x$-values would be worthwhile.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

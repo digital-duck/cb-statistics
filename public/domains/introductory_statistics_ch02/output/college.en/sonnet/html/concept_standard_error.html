@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Error | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-error">Standard Error</h2>
+<p><strong>Definition.</strong> The <strong>standard error</strong> (SE) of the sample mean $\bar{X}$ is the standard deviation of its sampling distribution: the distribution of $\bar{X}$ over all possible samples of size $n$. It measures how far a sample mean typically falls from the population mean $\mu$.</p>
+<p><strong>Theorem.</strong> If $X_1,\dots,X_n$ are independent draws from a population with mean $\mu$ and finite standard deviation $\sigma$, then</p>
+$$\operatorname{SE}(\bar{X}) = \frac{\sigma}{\sqrt{n}}.$$
+<p><em>Proof.</em> Constants come out of a variance squared, and variances of independent variables add:</p>
+$$\operatorname{Var}(\bar{X}) = \operatorname{Var}\!\left(\frac{1}{n}\sum_{i=1}^n X_i\right) = \frac{1}{n^2}\sum_{i=1}^n \operatorname{Var}(X_i) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}.$$
+<p>Taking the square root gives the result. $\blacksquare$</p>
+<p>Because $\sigma$ is usually unknown, we substitute the sample standard deviation $s$ to get the <strong>estimated standard error</strong>, $s/\sqrt{n}$. Keep the distinction clear: $s$ describes the spread of individual observations, while SE describes the spread of the <em>sample mean</em>. When sampling without replacement, the formula is a good approximation if $n$ is at most about 10% of the population.</p>
+<p><strong>Worked example.</strong> A random sample of $n = 64$ batteries has mean life $\bar{x} = 41.2$ hours and $s = 4.0$ hours. The estimated standard error is</p>
+$$\operatorname{SE} = \frac{4.0}{\sqrt{64}} = 0.5 \text{ hours}.$$
+<p>Individual batteries typically differ from the average by about 4 hours, but means of 64 batteries typically differ from $\mu$ by only about 0.5 hours.</p>
+<p><strong>Problem-solving application.</strong> <em>How large a sample is needed to cut this SE to 0.2 hours?</em> Set the formula equal to the target, using $s = 4.0$ as a planning value:</p>
+$$\frac{4.0}{\sqrt{n}} \le 0.2 \quad\Longrightarrow\quad \sqrt{n} \ge 20 \quad\Longrightarrow\quad n \ge 400.$$
+<p>Notice the <strong>square-root law</strong>: reducing SE by a factor of $2.5$ requires $2.5^2 = 6.25$ times as much data. Precision becomes increasingly expensive.</p>
+<p>SE also helps judge claims. Suppose the manufacturer says $\mu = 43$ hours. The observed mean lies</p>
+$$\frac{41.2 - 43}{0.5} = -3.6$$
+<p>standard errors from the claim. For a sample this large, the Central Limit Theorem says $\bar{X}$ is approximately normal, so a gap beyond 3 standard errors would be very unusual if the claim were true. This is evidence against it.</p>
+<p><strong>Try it.</strong> With $s = 12$ and $n = 36$, find the SE, then the sample size that halves it. (Answers: $2$; $144$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

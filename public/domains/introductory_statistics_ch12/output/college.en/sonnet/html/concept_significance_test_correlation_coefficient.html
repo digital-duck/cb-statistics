@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,36 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="significance-test-correlation-coefficient">Significance Test Correlation Coefficient</h2>
-<p><strong>Definition.</strong> Let $(X, Y)$ be a bivariate normal population with true correlation $\rho$. Given a random sample of $n$ paired observations $(x_1, y_1), \ldots, (x_n, y_n)$, the <em>sample correlation coefficient</em> is</p>
-$$r = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^n (x_i - \bar{x})^2 \sum_{i=1}^n (y_i - \bar{y})^2}}, \quad r \in [-1, 1].$$
-<p>A <strong>significance test for the correlation coefficient</strong> determines whether the observed $r$ provides sufficient evidence to reject the null hypothesis $H_0: \rho = 0$ (no linear association) in favor of $H_1: \rho \neq 0$.</p>
-<p><strong>Test statistic.</strong> Under $H_0$, the quantity</p>
-$$t = \frac{r\sqrt{n-2}}{\sqrt{1 - r^2}}$$
-<p>follows a $t$-distribution with $\nu = n - 2$ degrees of freedom. We reject $H_0$ at significance level $\alpha$ when $|t| > t_{\alpha/2,\, n-2}$.</p>
-<hr>
-<p><strong>Worked Example.</strong> A researcher measures study hours ($X$) and exam scores ($Y$) for $n = 22$ students, obtaining $r = 0.60$. Is this correlation significant at $\alpha = 0.05$?</p>
-<p>Compute the test statistic:</p>
-$$t = \frac{0.60\sqrt{22-2}}{\sqrt{1 - 0.60^2}} = \frac{0.60 \times \sqrt{20}}{\sqrt{0.64}} = \frac{0.60 \times 4.472}{0.800} \approx 3.354.$$
-<p>The critical value from the $t$-table with $\nu = 20$ degrees of freedom is $t_{0.025,\,20} = 2.086$. Since $3.354 > 2.086$, we reject $H_0$ and conclude there is statistically significant evidence of a positive linear relationship.</p>
-<hr>
-<p><strong>Key Theorem</strong> <em>(Fisher, 1915).</em> Under the bivariate normal model with $\rho = 0$, the statistic $t = r\sqrt{n-2}/\sqrt{1-r^2}$ is exactly $t$-distributed with $n-2$ degrees of freedom. For $\rho \neq 0$, Fisher's $z$-transformation $z = \tanh^{-1}(r)$ is approximately normal with mean $\tanh^{-1}(\rho)$ and variance $1/(n-3)$, enabling confidence intervals for $\rho$.</p>
-<hr>
-<p><strong>Lab Cell (SymPy / SciPy).</strong></p>
-<pre><code>import numpy as np
-from scipy import stats
-
-rng = np.random.default_rng(42)
-x = rng.normal(size=22)
-y = 0.6 * x + rng.normal(scale=0.8, size=22)
-
-r, p_value = stats.pearsonr(x, y)
-t_stat = r * np.sqrt(20) / np.sqrt(1 - r**2)
-
-print(f"r = {r:.4f},  t = {t_stat:.4f},  p = {p_value:.4f}")
-# Reject H₀ if p &lt; 0.05</code></pre>
-<p>Running this cell reproduces the test mechanically and confirms the analytic calculation.</p>
+<p>A <strong>significance test for the correlation coefficient</strong> asks whether a sample correlation $r$ is strong enough to conclude that the population correlation $\rho$ is not zero. The hypotheses are</p>
+$$H_0:\rho=0 \qquad H_a:\rho\neq 0$$
+<p><strong>Theorem.</strong> Suppose the $n$ pairs are independent, $y$ depends on $x$ through a linear model with normal, constant-variance errors, and $H_0$ is true. Then</p>
+$$t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}$$
+<p>follows a $t$ distribution with $n-2$ degrees of freedom.</p>
+<p><strong>Why it works.</strong> The regression slope is $b_1=r\,s_y/s_x$, and its standard error can be written as $SE_{b_1}=(s_y/s_x)\sqrt{(1-r^2)/(n-2)}$. Dividing $b_1$ by $SE_{b_1}$ gives the formula above. Testing $\rho=0$ is therefore equivalent to testing for zero slope.</p>
+<p>Reject $H_0$ at level $\alpha$ if $|t|>t^*_{\alpha/2,\,n-2}$, or equivalently if the p-value is less than $\alpha$. Always check a scatterplot first for curvature and influential outliers.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A sample of $n=20$ students gives $r=0.52$ between weekly study hours and exam score. Test at $\alpha=0.05$.</p>
+$$t=\frac{0.52\sqrt{18}}{\sqrt{1-0.52^2}}\approx 2.58$$
+<p>With 18 degrees of freedom, $t^<em>=2.101$. Since $2.58>2.101$ (p-value $\approx 0.019$), we reject $H_0$. There is significant evidence of a linear relationship in the population. This does not show that studying </em>causes* higher scores.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> A pilot study finds $r=0.50$ with $n=12$. Is this significant at $\alpha=0.05$? If not, how many observations would make the same $r$ significant?</p>
+<p><strong>Strategy.</strong> Solve the test statistic for the smallest significant correlation:</p>
+$$r_{\text{crit}}=\frac{t^*}{\sqrt{(t^*)^2+n-2}}$$
+<p>For $n=12$, $t^*=2.228$, so $r_{\text{crit}}\approx 0.576$. Because $0.50<0.576$, we fail to reject $H_0$. This does not prove that $\rho=0$; the sample is simply too small to rule it out.</p>
+<p>Now increase $n$, updating $t^*$ each time:</p>
+<p>| $n$ | $t^*$ | $r_{\text{crit}}$ | |---|---|---| | 15 | 2.160 | 0.514 | | 16 | 2.145 | 0.497 |</p>
+<p>The smallest sufficient sample size is $n=16$, assuming $r$ stays at $0.50$.</p>
+<p><strong>Interpretation check.</strong> Significance is not the same as strength. With $n=1000$, even $r=0.08$ gives $t\approx 2.54$ and is significant at the 0.05 level, yet $r^2=0.0064$: the linear model explains less than 1% of the variation in $y$. Report both the test result and the size of $r$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

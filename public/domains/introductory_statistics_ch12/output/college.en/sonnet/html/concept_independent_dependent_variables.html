@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,30 +43,30 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="independent-dependent-variables">Independent Dependent Variables</h2>
-<p><strong>Definition.</strong> Given a relation $f : X \to Y$, we call $x \in X$ the <em>independent variable</em> and $y \in Y$ the <em>dependent variable</em>. The independent variable is the quantity chosen freely by the investigator; the dependent variable is determined by $f$ once $x$ is fixed. Formally, $y$ is dependent on $x$ if there exists a well-defined rule such that for each admissible value of $x$, exactly one value $y = f(x)$ is produced. The domain $X$ is the set of all permissible values of the independent variable, and the codomain $Y$ contains all possible outputs.</p>
-<p>This distinction is not merely notational. It encodes a <em>causal or functional direction</em>: changing $x$ induces a change in $y$, but not conversely. When multiple independent variables are present, we write $z = f(x, y)$, where $x$ and $y$ are jointly independent and $z$ is the single dependent variable.</p>
-<hr>
-<p><strong>Worked Example.</strong> A projectile is launched vertically with initial velocity $v_0 = 20\ \text{m s}^{-1}$. Its height is modeled by</p>
-$$h(t) = v_0 t - \tfrac{1}{2}g t^2, \qquad g = 9.8\ \text{m s}^{-2}.$$
-<p>Here $t \geq 0$ (time elapsed, in seconds) is the independent variable; $h$ (height, in meters) is the dependent variable. At $t = 1\ \text{s}$:</p>
-$$h(1) = 20(1) - \tfrac{1}{2}(9.8)(1)^2 = 20 - 4.9 = 15.1\ \text{m}.$$
-<p>The experimenter controls $t$ by reading a clock; $h$ responds accordingly. Reversing the labeling—treating $h$ as given and asking for $t$—requires solving a quadratic and yields <em>two</em> solutions in general, illustrating that the inverse relation need not be a function on the full range.</p>
-<hr>
-<p><strong>Key Theorem (Implicit Function Theorem — introductory form).</strong> Let $F(x, y)$ be continuously differentiable near a point $(x_0, y_0)$ satisfying $F(x_0, y_0) = 0$. If $\partial F / \partial y \neq 0$ at $(x_0, y_0)$, then in a neighborhood of $x_0$ there exists a unique differentiable function $y = g(x)$ such that $F(x, g(x)) = 0$. In this neighborhood, $x$ is the independent variable and $y$ the dependent one.</p>
-<hr>
-<p><strong>Lab Cell (SymPy).</strong></p>
-<pre><code>import sympy as sp
-
-t = sp.Symbol('t', nonneg=True)
-v0, g = 20, sp.Rational(49, 10)       # g = 4.9 * 2 = 9.8
-h = v0*t - sp.Rational(1,2)*g*t**2
-
-print("h(t) =", h)
-print("h(1) =", h.subs(t, 1))         # 15.1 m
-print("Max height at t =", sp.solve(sp.diff(h, t), t))   # [200/98]</code></pre>
-<p>Running this cell confirms $h(1) = 15.1$ and locates the peak at $t = v_0/g \approx 2.04\ \text{s}$, a value derived by treating the derivative $dh/dt$ as a function of the same independent variable $t$.</p>
+<p>In a relationship between two numeric variables, the <strong>independent variable</strong> (usually $x$) is the input you choose or control. The <strong>dependent variable</strong> (usually $y$) is the output whose value depends on that input. When each allowed input gives exactly one output, the relationship is a <strong>function</strong>:</p>
+$$y = f(x)$$
+<p>The set of meaningful $x$-values is the <strong>domain</strong>, and the resulting set of $y$-values is the <strong>range</strong>. On a graph, the independent variable goes on the horizontal axis and the dependent variable on the vertical axis.</p>
+<p>To identify the roles, ask: "Which quantity do I need to know first in order to find the other?"</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A streaming service charges a $\$5$ monthly fee plus $\$3$ per rented movie. You choose how many movies to rent, and that choice determines your bill.</p>
+<li>Independent variable: $m$, the number of movies rented in a month</li>
+<li>Dependent variable: $C$, the monthly cost in dollars</li>
+$$C(m) = 5 + 3m$$
+<p>For $4$ movies, $C(4) = 5 + 3(4) = 17$, so the bill is $\$17$. The domain is $m \in \{0, 1, 2, \dots\}$ because you cannot rent a negative or fractional number of movies. The range is $\{5, 8, 11, \dots\}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A $60$-liter tank starts full and drains at a constant $4$ liters per minute. Model the situation, then find when $22$ liters remain.</p>
+<p><strong>1. Assign roles.</strong> Time passes regardless of how much water is in the tank, and the volume remaining depends on the time elapsed. So $t$ (minutes) is independent and $V$ (liters) is dependent.</p>
+<p><strong>2. Build the model.</strong></p>
+$$V(t) = 60 - 4t$$
+<p><strong>3. Restrict the domain.</strong> Volume cannot be negative, so $60 - 4t \ge 0$, which gives $0 \le t \le 15$.</p>
+<p><strong>4. Solve.</strong> Here the output is known and the input is unknown:</p>
+$$22 = 60 - 4t \implies t = 9.5$$
+<p>The tank holds $22$ liters after $9.5$ minutes, which lies within the domain.</p>
+<p><strong>5. Consider reversing the roles.</strong> If your question becomes "How long does it take to reach a given volume?", you can treat $V$ as the input:</p>
+$$t(V) = \frac{60 - V}{4}, \qquad 0 \le V \le 60$$
+<p>This is the <strong>inverse function</strong>. It shows that "independent" and "dependent" describe how you set up a relationship, not permanent properties of the quantities. It also shows that dependence in a model does not by itself prove causation: a falling volume lets you calculate the time, but it does not cause time to pass.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

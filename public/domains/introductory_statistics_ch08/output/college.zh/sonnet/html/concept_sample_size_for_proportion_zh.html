@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Size For Proportion | Introductory Statistics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sample-size-for-proportion">Sample Size For Proportion</h2>
+<p><strong>比例估计的样本量</strong>是指：在给定置信水平下，要使总体比例 $p$ 的估计误差不超过 $E$，至少需要抽取的个体数。</p>
+<p>总体比例置信区间的误差界为</p>
+$$E = z^*\sqrt{\frac{p^*(1-p^*)}{n}}$$
+<p>其中 $z^<em>$ 是置信水平对应的临界值（90%、95%、99% 分别约为 1.645、1.96、2.576），$p^</em>$ 是抽样前对比例的预估值。解出 $n$：</p>
+$$n = \left(\frac{z^*}{E}\right)^2 p^*(1-p^*)$$
+<p>计算结果若不是整数，必须<strong>向上取整</strong>，否则误差界会略超要求。</p>
+<p><strong>没有预估值时取 $p^*=0.5$。</strong> 原因是</p>
+$$p(1-p)=\frac14-\left(p-\frac12\right)^2\le\frac14$$
+<p>当 $p=0.5$ 时方差项最大，算出的 $n$ 足以应对任何真实比例。</p>
+<p>该公式基于简单随机抽样和正态近似，通常要求 $np^<em>\ge 10$ 且 $n(1-p^</em>)\ge 10$。</p>
+<h3 id="例题">例题</h3>
+<p>某校想估计支持推迟上学时间的学生比例，要求置信水平 95%，误差不超过 3 个百分点。</p>
+<p><strong>无先验信息：</strong></p>
+$$n=\left(\frac{1.96}{0.03}\right)^2(0.5)(0.5)\approx 1067.11$$
+<p>故需 <strong>1068</strong> 人。</p>
+<p><strong>若以往调查显示比例约为 0.2：</strong></p>
+$$n=\left(\frac{1.96}{0.03}\right)^2(0.2)(0.8)\approx 682.95$$
+<p>故需 <strong>683</strong> 人。可靠的先验信息能节省约 36% 的样本。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>一家公司要估计用户续订比例，要求置信水平 90%，$E=0.04$，没有历史数据。</p>
+<p><strong>1. 基本样本量</strong></p>
+$$n=\left(\frac{1.645}{0.04}\right)^2(0.25)\approx 422.8\Rightarrow 423$$
+<p><strong>2. 考虑回复率</strong></p>
+<p>若预计只有 60% 的受访者回复，应发出 $423/0.6=705$ 份问卷。注意，多发问卷只能保证回收数量，不能消除无应答偏差。</p>
+<p><strong>3. 提高精度的代价</strong></p>
+<p>若把 $E$ 减半为 0.02，则 $n\approx 1691.3$，需 1692 人。由于 $n\propto 1/E^2$，误差减半大约需要四倍样本。</p>
+<p><strong>4. 反向求解</strong></p>
+<p>若预算只够调查 300 人，可达到的误差界为</p>
+$$E=1.645\sqrt{\frac{0.25}{300}}\approx 0.047$$
+<p>即约 4.7 个百分点，达不到原定的 4 个百分点。此时需要增加预算、放宽误差要求或降低置信水平。</p>
+<p><strong>易错提醒：</strong> 公式中的 $E$ 要用小数（3 个百分点写作 0.03）；当总体远大于样本时，所需样本量几乎与总体规模无关。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

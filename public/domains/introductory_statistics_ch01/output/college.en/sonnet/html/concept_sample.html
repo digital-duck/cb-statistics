@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,12 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="sample">Sample</h2>
-<p>A <strong>sample</strong> is a subset of a population selected for study, used to draw conclusions about that larger population without examining every member of it. Sampling is the practical backbone of statistics: censusing an entire population is often impossible, too expensive, or too slow, so researchers instead collect data from a manageable subset and use it to estimate population characteristics.</p>
-<p>The critical requirement is that the sample represent the population well. A sample that systematically differs from the population it's drawn from produces <strong>bias</strong> — a survey of only smartphone users, for instance, cannot fairly represent the opinions of an entire city, since it excludes people without smartphones. The gold standard for avoiding this problem is a <strong>random sample</strong>, in which every member of the population has a known, nonzero chance of being selected, so no subgroup is systematically over- or under-represented.</p>
-<p><strong>Worked example.</strong> Suppose a university with 20,000 students wants to know the average number of hours students study per week. Surveying all 20,000 students is impractical, so the university selects 500 students using a random number generator applied to the student ID list. The average study time from these 500 students — say, 12.3 hours — becomes an estimate of the true average for the entire student body. Because the sample was chosen randomly rather than, say, by surveying only students in the library, the estimate is far more likely to reflect the whole population accurately.</p>
-<p><strong>Problem-solving application.</strong> When designing or evaluating a sample, ask three questions: (1) Does every member of the population have a chance of being included? (2) Is the sample large enough to reduce the effect of random chance (larger samples generally yield more stable estimates)? (3) Is there a hidden factor — timing, location, method of contact — that could exclude or overrepresent certain groups? For example, a phone survey conducted only during weekday work hours will oversample retirees and undersample working adults, biasing results even though selection appears random within the pool of people who answer. Recognizing these pitfalls is essential before trusting any conclusion drawn from sample data, since the validity of statistical inference depends entirely on how well the sample mirrors the population it claims to describe.</p>
+<p><strong>Definition.</strong> A <strong>sample</strong> is a subset of a <strong>population</strong> (the entire group of interest) that is selected and studied to learn about that population. A number computed from the population is a <strong>parameter</strong>, such as the proportion $p$ or mean $\mu$. A number computed from a sample is a <strong>statistic</strong>, such as $\hat{p}$ or $\bar{x}$, and is used to estimate the parameter.</p>
+<p>How the sample is chosen matters. In a <strong>simple random sample (SRS)</strong> of size $n$ from a population of size $N$, every group of $n$ individuals is equally likely to be chosen. There are $\binom{N}{n}$ such groups, so each has probability $1/\binom{N}{n}$, and each individual has probability $n/N$ of being included.</p>
+<p>Under simple random sampling, $\hat{p}$ is <strong>unbiased</strong>: its average over all possible samples equals $p$. Its typical distance from $p$, the <strong>standard error</strong>, is approximately</p>
+$$SE(\hat{p}) \approx \sqrt{\frac{p(1-p)}{n}}$$
+<p>when $n$ is small relative to $N$ (commonly $n \le 0.10N$).</p>
+<pre class="mermaid">flowchart LR
+    A["Population (parameter p)"] -->|random selection| B["Sample of size n"]
+    B -->|compute| C["Statistic p-hat"]
+    C -->|estimates| A</pre>
+<p><em>Random selection produces a sample whose statistic estimates the population parameter.</em></p>
+<p><strong>Worked example.</strong> A school has $N = 2000$ students. In an SRS of $n = 100$, 62 favor a later start time. The estimate is $\hat{p} = 62/100 = 0.62$. Since $p$ is unknown, substitute $\hat{p}$ for it:</p>
+$$SE \approx \sqrt{\frac{(0.62)(0.38)}{100}} \approx 0.049$$
+<p>A rough 95% margin of error is $2(SE) \approx 0.097$, so plausible values of $p$ run from about 52% to 72%.</p>
+<p><strong>Problem-solving application.</strong> The principal wants a margin of error of at most 3 percentage points. How large must the sample be?</p>
+<p>We need $2\sqrt{p(1-p)/n} \le 0.03$. Because $p(1-p)$ is largest at $p = 0.5$, using that value guarantees the target whatever the true $p$ is:</p>
+$$n \ge \frac{4(0.25)}{(0.03)^2} \approx 1111.1$$
+<p>So $n = 1112$. This exceeds 10% of the school, so we can apply the <strong>finite population correction</strong>, which accounts for sampling without replacement:</p>
+$$n_{\text{adj}} = \frac{n}{1 + (n-1)/N} \approx \frac{1112}{1 + 1111/2000} \approx 714.9$$
+<p>Surveying 715 students is enough.</p>
+<p><strong>Watch for bias.</strong> Polling 1500 students as they arrive early for morning clubs would still be misleading, because early risers may oppose a later start less or more than others. A larger sample reduces random variability, but it does not repair a biased selection method.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

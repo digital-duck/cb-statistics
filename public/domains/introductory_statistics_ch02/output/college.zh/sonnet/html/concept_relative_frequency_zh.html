@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relative Frequency | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relative-frequency-相对频率">Relative Frequency(相对频率)</h2>
+<h3 id="定义">定义</h3>
+<p>设样本含有 $n$ 个数据值,某个观测值(或类别)$x_i$ 出现了 $f_i$ 次,则 $f_i$ 称为它的<strong>频数</strong>,而它的<strong>相对频率</strong>为</p>
+$$r_i=\frac{f_i}{n}$$
+<p>它表示样本中取该值的数据所占的比例,可写成分数、小数或百分数。</p>
+<p>若 $k$ 个类别互不重叠且覆盖全部数据,则有两条基本性质:</p>
+<li>$0\le r_i\le 1$,因为 $0\le f_i\le n$。</li>
+<li>$\displaystyle\sum_{i=1}^{k} r_i=1$,证明如下:$\displaystyle\sum_{i=1}^{k}\frac{f_i}{n}=\frac{1}{n}\sum_{i=1}^{k}f_i=\frac{n}{n}=1$。</li>
+<p>相对频率消除了样本量的影响,因此可以公平地比较大小不同的数据集。</p>
+<h3 id="例题">例题</h3>
+<p>调查 $40$ 名学生每天的上学方式:步行 $10$ 人,骑车 $6$ 人,公交 $18$ 人,家长接送 $6$ 人。</p>
+<p>| 方式 | 频数 $f_i$ | 相对频率 $r_i$ | |---|---|---| | 步行 | 10 | $10/40=0.25$ | | 骑车 | 6 | $6/40=0.15$ | | 公交 | 18 | $18/40=0.45$ | | 接送 | 6 | $6/40=0.15$ | | 合计 | 40 | $1.00$ |</p>
+<p>因此,有 $45\%$ 的学生乘公交。步行或骑车的比例为 $0.25+0.15=0.40$;由于两类互不重叠,相对频率可以直接相加。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1(比较)</strong>:甲班 $30$ 人中有 $12$ 人参加社团,乙班 $50$ 人中有 $17$ 人参加。哪个班的参与程度更高?</p>
+<p>乙班人数更多($17>12$),但 $r_甲=12/30=0.40$,$r_乙=17/50=0.34$,所以甲班的参与比例更高。</p>
+<p><strong>问题 2(反推)</strong>:某样本中"公交"的相对频率为 $0.45$,"步行"为 $0.25$,且乘公交者比步行者多 $16$ 人。求样本量。</p>
+<p>由 $f_i=r_i n$ 得 $0.45n-0.25n=16$,解得 $n=80$。</p>
+<p><strong>问题 3(合并数据)</strong>:合并问题 1 的两个班,总体相对频率是多少?</p>
+<p>应先合并频数,再相除:</p>
+$$r=\frac{12+17}{30+50}=\frac{29}{80}=0.3625$$
+<p>直接取平均 $(0.40+0.34)/2=0.37$ 是错误的,因为两班人数不同。正确结果是以样本量为权重的加权平均。</p>
+<p><strong>延伸</strong>:在独立重复且条件相同的试验中,大数定律指出,当 $n\to\infty$ 时,某事件的相对频率依概率收敛于该事件的概率。这是用实验数据估计概率的理论依据,但样本较小时,估计值可能明显偏离真实概率。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

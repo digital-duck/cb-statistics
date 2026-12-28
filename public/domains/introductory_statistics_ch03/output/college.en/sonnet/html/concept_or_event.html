@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,41 +43,22 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="or-event">Or Event</h2>
-<p><strong>Definition.</strong> Let $(\Omega, \mathcal{F}, P)$ be a probability space. Given two events $A, B \in \mathcal{F}$, the <em>or event</em> (also called the <em>union event</em>) is the event $A \cup B$, defined as the set of all outcomes belonging to at least one of $A$ or $B$:</p>
-$$A \cup B = \{\omega \in \Omega : \omega \in A \text{ or } \omega \in B\}.$$
-<p>The probability of $A \cup B$ is governed by the <strong>Addition Rule</strong>:</p>
+<p><strong>Definition.</strong> For events $A$ and $B$ in a sample space $S$, the event <strong>$A$ or $B$</strong> consists of every outcome that is in $A$, in $B$, or in both. In set notation it is the union</p>
+$$A \cup B = \{\omega \in S : \omega \in A \text{ or } \omega \in B\}.$$
+<p>An outcome satisfying both conditions belongs to $A \cup B$, but is counted only once.</p>
+<p><strong>Addition Rule.</strong> For any two events,</p>
 $$P(A \cup B) = P(A) + P(B) - P(A \cap B).$$
-<p>The subtraction of $P(A \cap B)$ corrects for double-counting outcomes that lie in both events simultaneously. When $A$ and $B$ are mutually exclusive — that is, $A \cap B = \emptyset$ — the rule simplifies to $P(A \cup B) = P(A) + P(B)$.</p>
-<p><strong>Worked Example.</strong> A single fair die is rolled once, so $\Omega = \{1, 2, 3, 4, 5, 6\}$ with each outcome equally likely. Define:</p>
-$$A = \{\text{outcome is even}\} = \{2, 4, 6\}, \qquad B = \{\text{outcome is greater than 4}\} = \{5, 6\}.$$
-<p>Then $A \cap B = \{6\}$, and by the Addition Rule:</p>
-$$P(A \cup B) = \frac{3}{6} + \frac{2}{6} - \frac{1}{6} = \frac{4}{6} = \frac{2}{3}.$$
-<p>Direct verification: $A \cup B = \{2, 4, 5, 6\}$ contains four outcomes, confirming $P(A \cup B) = \tfrac{4}{6}$.</p>
-<p><strong>Key Theorem (Inclusion–Exclusion Principle).</strong> For any finite collection of events $A_1, A_2, \ldots, A_n \in \mathcal{F}$:</p>
-$$P\!\left(\bigcup_{i=1}^{n} A_i\right) = \sum_{i} P(A_i) - \sum_{i < j} P(A_i \cap A_j) + \sum_{i < j < k} P(A_i \cap A_j \cap A_k) - \cdots$$
-<p>This generalises the two-event Addition Rule by alternately adding and subtracting intersection probabilities to achieve exact counting.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import Rational, symbols
-from sympy.stats import Die, P, Or
-
-# Fair six-sided die
-X = Die('X', 6)
-A = (X % 2).eq(0)           # even outcomes
-B = X &gt; 4                    # outcomes greater than 4
-
-p_A   = P(A)
-p_B   = P(B)
-p_AB  = P(A &amp; B)
-p_AuB = P(A | B)
-
-print(f"P(A)       = {p_A}")
-print(f"P(B)       = {p_B}")
-print(f"P(A∩B)     = {p_AB}")
-print(f"P(A∪B)     = {p_AuB}")
-print(f"Addn Rule  = {p_A + p_B - p_AB}")</code></pre>
-<p>Running this cell confirms $P(A \cup B) = \tfrac{2}{3}$ and demonstrates that the Addition Rule and direct computation agree.</p>
+<p><em>Proof.</em> Let $C$ be the set of outcomes in $B$ but not in $A$. Then $A \cup B$ splits into two non-overlapping pieces, $A$ and $C$, so $P(A \cup B) = P(A) + P(C)$. Event $B$ also splits into two non-overlapping pieces, $A \cap B$ and $C$, so $P(B) = P(A \cap B) + P(C)$. Solving the second equation for $P(C)$ and substituting into the first gives the rule. $\blacksquare$</p>
+<p>The subtraction corrects for double counting. If $A$ and $B$ cannot occur together, then $P(A \cap B) = 0$, and the rule reduces to $P(A) + P(B)$.</p>
+<p><strong>Worked example.</strong> Draw one card from a standard 52-card deck. Let $A$ be "heart" and $B$ be "face card" (jack, queen, or king). There are 13 hearts, 12 face cards, and 3 cards that are both. Therefore</p>
+$$P(A \cup B) = \frac{13}{52} + \frac{12}{52} - \frac{3}{52} = \frac{22}{52} = \frac{11}{26}.$$
+<p><strong>Problem-solving application.</strong> In a class of 40 students, 22 take physics, 18 take computer science, and 9 take <em>neither</em>. How many take both, and what is the probability that a randomly chosen student takes exactly one of the two?</p>
+<li><strong>Find the size of the union.</strong> Everyone except the 9 students taking neither takes physics or computer science: $40 - 9 = 31$.</li>
+<li><strong>Solve the addition rule for the overlap.</strong> In counting form, $|A \cup B| = |A| + |B| - |A \cap B|$, so $31 = 22 + 18 - |A \cap B|$, giving $|A \cap B| = 9$.</li>
+<li><strong>Remove the overlap from the union.</strong> "Exactly one" leaves out students taking both, so the count is $31 - 9 = 22$. The probability is $\frac{22}{40} = 0.55$.</li>
+<p><strong>Strategy.</strong> Before calculating, decide whether the question means "at least one" (the union) or "exactly one" (the union without the overlap). Then check whether the events can occur together. Adding probabilities without checking for overlap is a common error, and a result greater than 1 is a sure sign of a mistake.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

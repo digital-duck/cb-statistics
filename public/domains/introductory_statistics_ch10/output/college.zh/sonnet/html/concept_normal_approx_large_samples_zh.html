@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normal Approx Large Samples | Introductory Statistics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="normal-approx-large-samples">Normal Approx Large Samples</h2>
+<p><strong>定义。</strong> 比较两个独立总体的均值、且总体方差未知时，检验统计量为</p>
+$$T=\frac{(\bar X_1-\bar X_2)-\Delta_0}{\sqrt{s_1^2/n_1+s_2^2/n_2}}$$
+<p>其中 $\Delta_0$ 是原假设下的均值差。当 $n_1+n_2>30$ 时，一条常用的经验法则是用标准正态分布 $N(0,1)$ 近似 $T$ 所服从的 $t$ 分布。30 并不是数学上的分界线，近似的好坏是随样本量逐渐改善的。</p>
+<p><strong>定理。</strong> 自由度 $\nu\to\infty$ 时，$t_\nu$ 依分布收敛于 $N(0,1)$。</p>
+<p><strong>证明。</strong> 记 $T_\nu=Z/\sqrt{V_\nu/\nu}$，其中 $Z\sim N(0,1)$，$V_\nu\sim\chi^2_\nu$，两者独立。$V_\nu$ 可写成 $\nu$ 个独立标准正态变量的平方和，由大数定律，$V_\nu/\nu\to 1$（依概率）。再由 Slutsky 定理，$T_\nu\to Z$（依分布）。$\blacksquare$</p>
+<p>直观地说，样本越大，样本方差带来的额外不确定性越小，$t$ 分布的厚尾也就越接近正态尾部。</p>
+<p><strong>例题。</strong> 比较两种教学法的考试成绩：$n_1=40,\ \bar x_1=78,\ s_1=8$；$n_2=35,\ \bar x_2=74,\ s_2=10$。在 $\alpha=0.05$ 水平下做双侧检验 $H_0:\mu_1=\mu_2$。</p>
+$$z=\frac{78-74}{\sqrt{64/40+100/35}}\approx\frac{4}{2.111}\approx 1.89$$
+<p>由于 $|z|<1.96$，不能拒绝 $H_0$（$p\approx 0.058$）。均值差的 95% 置信区间为 $4\pm1.96(2.111)$，即约 $(-0.14,\ 8.14)$，其中包含 0，与检验结论一致。</p>
+<p><strong>解题应用：何时要谨慎？</strong> 设 $n_1=n_2=16$，两组样本方差相近，算得统计量为 $2.00$。</p>
+<li>正态临界值为 $1.96$，结论是“拒绝 $H_0$”。</li>
+<li>$t$ 临界值（$\nu\approx 30$）为 $2.042$，结论是“不能拒绝 $H_0$”。</li>
+<p>可见样本量刚过门槛时，正态近似会略微低估尾部概率，使第一类错误率高于名义水平。解题时可按以下步骤判断：</p>
+<li><strong>检查独立性</strong>：若是配对数据，应改用配对差值分析。</li>
+<li><strong>检查各组样本量与分布形状</strong>：例如 $n_1=5,\ n_2=30$ 虽然总和超过 30，但小样本组主导不确定性时，有效自由度可能很低。数据严重偏斜或含异常值时，也需要更大的样本。</li>
+<li><strong>选择分布</strong>：手算且样本充足时可用 $z$；结果接近临界值或有软件可用时，优先使用 Welch $t$ 检验。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch10: Hypothesis Testing with Two Samples (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,31 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="confidence-interval-proportion">Confidence Interval Proportion</h2>
-<p><strong>Definition.</strong> Let $X_1, X_2, \ldots, X_n$ be independent Bernoulli random variables with unknown success probability $p \in (0,1)$. The sample proportion is the statistic</p>
-$$\hat{p} = \frac{1}{n}\sum_{i=1}^n X_i.$$
-<p>A <strong>confidence interval for a proportion</strong> is an interval $(\hat{p}_L, \hat{p}_U)$, constructed from the data, such that</p>
-$$P(\hat{p}_L \leq p \leq \hat{p}_U) = 1 - \alpha,$$
-<p>where $1 - \alpha$ is the <strong>confidence level</strong> (commonly $0.95$). The interval does not assert that $p$ is random; rather, the procedure produces intervals that contain the true $p$ in $(1-\alpha) \times 100\%$ of repeated experiments.</p>
-<p>By the Central Limit Theorem, for large $n$ the sampling distribution of $\hat{p}$ is approximately normal:</p>
-$$\hat{p} \;\approx\; \mathcal{N}\!\left(p,\; \frac{p(1-p)}{n}\right).$$
-<p>Replacing the unknown $p$ in the variance with $\hat{p}$ yields the <strong>Wald interval</strong>:</p>
-$$\hat{p} \;\pm\; z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}},$$
-<p>where $z_{\alpha/2}$ is the upper $\alpha/2$ quantile of the standard normal (e.g., $z_{0.025} \approx 1.96$ for a $95\%$ interval). The quantity $z_{\alpha/2}\sqrt{\hat{p}(1-\hat{p})/n}$ is called the <strong>margin of error</strong>.</p>
-<p><strong>Worked Example.</strong> A survey of $n = 400$ voters finds $\hat{p} = 0.58$ supporting a ballot measure. Construct a $95\%$ confidence interval.</p>
-$$\text{SE} = \sqrt{\frac{0.58 \times 0.42}{400}} = \sqrt{0.0006090} \approx 0.02468.$$
-$$\text{CI} = 0.58 \pm 1.96 \times 0.02468 = 0.58 \pm 0.0484 = (0.5316,\; 0.6284).$$
-<p>We conclude with $95\%$ confidence that the true proportion of supporters lies between $53.2\%$ and $62.8\%$.</p>
-<p><strong>Theorem (Coverage Validity).</strong> The Wald interval achieves nominal coverage $1-\alpha$ asymptotically as $n \to \infty$, provided $n\hat{p} \geq 5$ and $n(1-\hat{p}) \geq 5$. For small samples or extreme $p$, the <strong>Wilson interval</strong> provides superior coverage by solving the inequality $|(\hat{p}-p)/\sqrt{p(1-p)/n}| \leq z_{\alpha/2}$ directly for $p$.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import *
-
-p_hat, n_val = Rational(58, 100), 400
-z = Float(1.96)
-se = sqrt(p_hat * (1 - p_hat) / n_val)
-lower, upper = p_hat - z*se, p_hat + z*se
-print(f"95% CI: ({float(lower):.4f}, {float(upper):.4f})")</code></pre>
+<p>A <strong>confidence interval for a population proportion</strong> is a range of plausible values for an unknown proportion $p$, built from a random sample. If $X$ of $n$ sampled individuals have a trait, then $X \sim \text{Binomial}(n,p)$ (independent trials), and the sample proportion $\hat p = X/n$ satisfies</p>
+$$E[\hat p]=p,\qquad \text{SD}(\hat p)=\sqrt{\frac{p(1-p)}{n}}.$$
+<p>By the Central Limit Theorem, for large $n$,</p>
+$$Z=\frac{\hat p-p}{\sqrt{p(1-p)/n}} \approx N(0,1),$$
+<p>so $P(-z^<em> \le Z \le z^</em>) \approx C$, where $C$ is the confidence level. Since $p$ is unknown, we replace it in the standard deviation with $\hat p$, giving the <strong>standard error</strong>. Solving for $p$ yields the <strong>Wald interval</strong>:</p>
+$$\boxed{\hat p \pm z^*\sqrt{\frac{\hat p(1-\hat p)}{n}}}$$
+<p>Common critical values $z^*$ are 1.645 (90%), 1.960 (95%), and 2.576 (99%).</p>
+<p><strong>Conditions:</strong> the sample is random; $n$ is at most 10% of the population if sampling without replacement; and $n\hat p \ge 10$ and $n(1-\hat p)\ge 10$.</p>
+<p>The confidence level describes the <em>method</em>: about 95% of intervals built this way from repeated samples would capture $p$. It is not the probability that $p$ lies in one computed interval.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>In a random sample of 400 students from a large university, 232 support a later library closing time. Find a 95% confidence interval.</p>
+<p>Here $\hat p = 232/400 = 0.58$. There are 232 successes and 168 failures, both at least 10.</p>
+$$SE=\sqrt{\frac{(0.58)(0.42)}{400}}\approx 0.0247$$
+$$0.58 \pm 1.96(0.0247) = 0.58 \pm 0.048 \;\Rightarrow\; (0.532,\ 0.628)$$
+<p>We are 95% confident that between 53.2% and 62.8% of all students support the change. Because the whole interval exceeds 0.50, the data support a majority.</p>
+<h3 id="problem-solving-application-choosing-a-sample-size">Problem-Solving Application: Choosing a Sample Size</h3>
+<p>A pollster wants a margin of error of at most $E=0.03$ at 95% confidence. How many people are needed?</p>
+<p>Require $z^*\sqrt{p(1-p)/n}\le E$, so</p>
+$$n \ge \frac{(z^*)^2\,p(1-p)}{E^2}.$$
+<p>With no prior estimate, use $p=0.5$, which maximizes $p(1-p)$:</p>
+$$n \ge \frac{(1.96)^2(0.25)}{(0.03)^2}\approx 1067.1$$
+<p>Round <strong>up</strong> to $n=1068$. Since $n\propto 1/E^2$, halving the margin of error requires about four times the sample.</p>
+<p><strong>Caution:</strong> the Wald interval can cover $p$ far less often than advertised when $n$ is small or $p$ is near 0 or 1. In those cases, use the Wilson score interval. No formula corrects for biased sampling.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

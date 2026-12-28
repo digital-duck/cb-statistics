@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,35 +43,24 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="chi-square-distribution">Chi Square Distribution</h2>
-<p><strong>Definition.</strong> Let $Z_1, Z_2, \ldots, Z_k$ be independent standard normal random variables, each satisfying $Z_i \sim \mathcal{N}(0,1)$. The random variable</p>
-$$X = \sum_{i=1}^{k} Z_i^2$$
-<p>follows the <strong>chi-square distribution with $k$ degrees of freedom</strong>, written $X \sim \chi^2(k)$. Its probability density function is</p>
-$$f(x;\,k) = \frac{x^{k/2 - 1}\,e^{-x/2}}{2^{k/2}\,\Gamma(k/2)}, \qquad x > 0,$$
-<p>where $\Gamma(\cdot)$ denotes the gamma function. The distribution has mean $\mathbb{E}[X] = k$ and variance $\operatorname{Var}(X) = 2k$. As $k$ increases, the distribution becomes increasingly symmetric and approaches a normal distribution by the central limit theorem.</p>
-<p><strong>Worked Example.</strong> Suppose a quality-control engineer measures the fill volume of beverage cans. Under the null hypothesis, fill volume is normally distributed with known mean $\mu_0 = 355\,\text{mL}$ and known standard deviation $\sigma = 2\,\text{mL}$. A sample of $k = 5$ cans yields standardised residuals $z_1 = 1.2,\; z_2 = -0.8,\; z_3 = 0.5,\; z_4 = -1.5,\; z_5 = 0.9$. The test statistic is</p>
-$$\chi^2 = (1.2)^2 + (-0.8)^2 + (0.5)^2 + (-1.5)^2 + (0.9)^2 = 1.44 + 0.64 + 0.25 + 2.25 + 0.81 = 5.39.$$
-<p>Comparing to the critical value $\chi^2_{0.05,\,5} \approx 11.07$, the engineer fails to reject the null hypothesis at the 5% significance level.</p>
-<p><strong>Key Theorem (Additivity).</strong> If $X_1 \sim \chi^2(k_1)$ and $X_2 \sim \chi^2(k_2)$ are independent, then</p>
-$$X_1 + X_2 \sim \chi^2(k_1 + k_2).$$
-<p><em>Proof sketch.</em> The moment-generating function of $\chi^2(k)$ is $M(t) = (1 - 2t)^{-k/2}$ for $t < \tfrac{1}{2}$. Independence gives $M_{X_1+X_2}(t) = M_{X_1}(t)\cdot M_{X_2}(t) = (1-2t)^{-(k_1+k_2)/2}$, which identifies the sum as $\chi^2(k_1+k_2)$. $\square$</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, exp, sqrt, pi, gamma, integrate, simplify, Rational
-
-x, k = symbols('x k', positive=True)
-
-# PDF for k=3 degrees of freedom
-k_val = 3
-pdf = x**(k_val/2 - 1) * exp(-x/2) / (2**(k_val/2) * gamma(Rational(k_val, 2)))
-
-# Verify normalisation
-norm = integrate(pdf, (x, 0, float('inf')))
-print("Integral of PDF (k=3):", simplify(norm))   # expects 1
-
-# Compute mean analytically
-mean = integrate(x * pdf, (x, 0, float('inf')))
-print("Mean (k=3):", simplify(mean))               # expects 3</code></pre>
+<p><strong>Definition.</strong> If $Z_1,\dots,Z_k$ are independent standard normal random variables, then</p>
+$$X=\sum_{i=1}^{k} Z_i^2 \sim \chi^2_k,$$
+<p>a <strong>chi-square distribution with $k$ degrees of freedom</strong>. Its density is</p>
+$$f(x)=\frac{x^{k/2-1}e^{-x/2}}{2^{k/2}\,\Gamma(k/2)},\qquad x>0.$$
+<p><strong>Theorem.</strong> $E[X]=k$ and $\operatorname{Var}(X)=2k$.</p>
+<p><em>Proof.</em> For a standard normal $Z$, $E[Z^2]=1$ and $E[Z^4]=3$, so $\operatorname{Var}(Z^2)=3-1^2=2$. Means add, and by independence variances add too, over all $k$ terms. $\blacksquare$</p>
+<p>The distribution is right-skewed because squares cannot be negative but can be very large. The skewness, $\sqrt{8/k}$, shrinks as $k$ grows, and the shape approaches a normal curve.</p>
+<p><strong>Worked example: is a die fair?</strong> In 60 rolls, faces 1–6 appear $5, 8, 9, 8, 10, 20$ times. A fair die has expected count $E_i=10$ per face. Pearson's statistic is</p>
+$$\chi^2=\sum_{i=1}^{6}\frac{(O_i-E_i)^2}{E_i}=\frac{25+4+1+4+0+100}{10}=13.4.$$
+<p>Under fairness, this statistic is approximately $\chi^2_5$ (the approximation is reasonable when expected counts are at least 5). There are $6-1=5$ degrees of freedom because the counts must total 60, so only five can vary freely. The 5% critical value is $11.07$. Since $13.4>11.07$, we reject the hypothesis that the die is fair.</p>
+<p><strong>Problem-solving application: checking consistency.</strong> A filling machine is designed to have variance $\sigma_0^2=4\text{ g}^2$. A random sample of $n=10$ packages gives $s^2=7.5\text{ g}^2$. Has the variability increased?</p>
+<li><strong>Hypotheses:</strong> $H_0:\sigma^2=4$ versus $H_a:\sigma^2>4$.</li>
+<li><strong>Model:</strong> If fill weights are normal and $H_0$ is true, then $(n-1)s^2/\sigma_0^2\sim\chi^2_{n-1}$.</li>
+<li><strong>Compute:</strong> $\chi^2=9(7.5)/4=16.875$.</li>
+<li><strong>Decide:</strong> The upper 5% critical value for $\chi^2_9$ is $16.919$. Since $16.875<16.919$, we fail to reject $H_0$.</li>
+<p>The sample variance is nearly double the target, yet the evidence falls just short of the 5% threshold. This does not show that the machine is on target; a small sample leaves considerable uncertainty. A sensible next step is to collect a new, larger sample. Also check normality, since this variance test is highly sensitive to departures from it.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch11: The Chi-Square Distribution (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

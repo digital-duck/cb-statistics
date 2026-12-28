@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Plot | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="box-plot">Box Plot</h2>
+<p><strong>定义</strong>：箱线图（box plot）是依据<strong>五数概括</strong>绘制的图形：最小值、第一四分位数 $Q_1$、中位数 $M$、第三四分位数 $Q_3$、最大值。箱子从 $Q_1$ 延伸到 $Q_3$，箱内的线表示 $M$，两侧的“须”在基本画法中伸向最小值和最大值。</p>
+<p>箱长称为<strong>四分位距</strong>：</p>
+$$\mathrm{IQR}=Q_3-Q_1$$
+<p>它衡量中间约 50% 数据的离散程度。常用的<strong>离群值</strong>判别准则是：小于 $Q_1-1.5\,\mathrm{IQR}$ 或大于 $Q_3+1.5\,\mathrm{IQR}$ 的数据视为离群值。在修正箱线图中，离群值单独标点，须只伸到界限内最远的数据。</p>
+<p><strong>例题</strong>：为下列已排序的数据作箱线图：</p>
+$$3,5,7,8,9,11,13,14,16,18,30$$
+<li>共 $n=11$ 个数据，中位数是第 6 个，即 $M=11$。</li>
+<li>除去中位数后，下半部分 $3,5,7,8,9$ 的中位数为 $Q_1=7$；上半部分 $13,14,16,18,30$ 的中位数为 $Q_3=16$。</li>
+<li>$\mathrm{IQR}=16-7=9$。</li>
+<li>下界为 $7-1.5(9)=-6.5$，上界为 $16+1.5(9)=29.5$。</li>
+<p>因此 $30$ 是离群值。修正箱线图的箱子从 7 到 16，中线在 11，左须伸到 3，右须伸到 18，并在 30 处单独标点。</p>
+<p>注意：不同教材和软件计算四分位数的约定可能不同，结果会略有差异。</p>
+<p><strong>解题应用</strong>：两个班的考试成绩如下，哪个班表现更稳定？哪个班达到 72 分的比例更高？</p>
+<p>| 班级 | 最小值 | $Q_1$ | $M$ | $Q_3$ | 最大值 | |---|---|---|---|---|---| | 甲 | 52 | 68 | 75 | 82 | 95 | | 乙 | 63 | 72 | 76 | 79 | 88 |</p>
+<p><strong>稳定性</strong>：甲班 $\mathrm{IQR}=14$，全距为 $43$；乙班 $\mathrm{IQR}=7$，全距为 $25$。两项指标都表明乙班成绩更集中。</p>
+<p><strong>达标比例</strong>：乙班的 $Q_1=72$，所以约 75% 或更多的学生不低于 72 分。甲班的 72 分介于 $Q_1$ 与 $M$ 之间，所以达标比例大约在 50% 到 75% 之间。可见乙班的达标比例更高（按四分位数的近似意义）。</p>
+<p><strong>常见误区</strong>：箱子或须的某一段越长，并不表示其中的数据越多，而是表示这部分数据<strong>分布得越分散</strong>。每一段大约都包含 25% 的数据。另外，仅凭箱线图无法得知样本量、平均数，也可能看不出分布是否有多个峰。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

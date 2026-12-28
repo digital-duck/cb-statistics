@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Representative Sample | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="representative-sample-代表性样本">Representative Sample（代表性样本）</h2>
+<p><strong>定义</strong>：<strong>代表性样本</strong>是总体的一个子集，其相关特征的分布与总体近似一致。设总体中第 $i$ 类（如年级、性别）的比例为 $p_i = N_i/N$，样本中对应比例为 $\hat p_i = n_i/n$。若对所有 $i$ 都有 $\hat p_i \approx p_i$，则称样本在该特征上具有代表性。</p>
+<p>代表性很重要，因为总体均值可分解为各层均值的加权和 $\mu=\sum_i p_i\mu_i$。若样本按 $\hat p_i$ 混合各层，且层内为随机抽样，则样本均值的期望为 $\sum_i \hat p_i\mu_i$，偏差为</p>
+$$\text{Bias}=\sum_i(\hat p_i-p_i)\mu_i$$
+<p>因此，当某些层被过度或不足抽取，<strong>且</strong>各层均值不同时，估计就会系统性偏离。单纯扩大样本量无法消除这种偏差。</p>
+<p>注意：简单随机抽样使每个个体入选机会相等，从而在<strong>期望上</strong>具有代表性，但某一次具体抽出的样本仍可能偶然失衡。<strong>分层抽样</strong>按比例分配 $n_i = n\,p_i$，可以保证分层变量上的比例匹配。</p>
+<p><strong>例题</strong>：某校有 1200 人：高一 480 人、高二 420 人、高三 300 人。要抽取 80 人的分层样本。</p>
+<p>各层比例为 $0.40,\ 0.35,\ 0.25$，所以应抽取</p>
+$$n_1=32,\quad n_2=28,\quad n_3=20$$
+<p>然后在每个年级内部随机抽取相应人数。</p>
+<p><strong>解题应用</strong>：同一学校调查每周平均学习时间。某同学在高三教学楼附近拦访，样本中高一、高二、高三分别占 $10\%, 20\%, 70\%$。假设三个年级的真实均值为 $10, 14, 20$ 小时。</p>
+<li>总体均值：$\mu = 0.40(10)+0.35(14)+0.25(20)=13.9$</li>
+<li>该样本均值的期望：$0.10(10)+0.20(14)+0.70(20)=17.8$</li>
+<li>偏差：$17.8-13.9=3.9$ 小时，明显高估。</li>
+<p><strong>补救方法（事后加权）</strong>：若样本已经收集完毕，可以先算出各年级的样本均值 $\bar x_i$，再用总体比例加权：</p>
+$$\bar x_w=\sum_i p_i\bar x_i$$
+<p>这能纠正年级构成的失衡，但无法纠正层内偏差。例如，在教学楼附近遇到的高一学生，可能本来就比一般高一学生更爱学习。</p>
+<p><strong>练习</strong>：某公司有 60% 的员工在生产部、40% 在办公室。一份 50 人的样本中有 40 人来自办公室，两组的平均满意度分别为：生产部 6 分，办公室 8 分。请计算直接平均值与加权平均值。（答案：$7.6$ 与 $6.8$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

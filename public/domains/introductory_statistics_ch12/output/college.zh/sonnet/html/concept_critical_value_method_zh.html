@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Value Method | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="临界值法">临界值法</h2>
+<p><strong>定义。</strong> 临界值法用于判断样本相关系数 $r$ 是否显著：把 $|r|$ 与统计表中的临界值 $r_{\text{crit}}$ 作比较。原假设为总体相关系数 $\rho=0$，备择假设为 $\rho\neq 0$。在 95% 置信水平（即显著性水平 $\alpha=0.05$，双侧检验）下，先计算自由度 $df=n-2$（$n$ 为数据对的个数），再查表：</p>
+<li>若 $|r|>r_{\text{crit}}$，则拒绝原假设，认为线性相关显著；</li>
+<li>若 $|r|\le r_{\text{crit}}$，则证据不足，不能拒绝原假设。</li>
+<p>| $df$ | 3 | 8 | 13 | 18 | 23 | 28 | |---|---|---|---|---|---|---| | $r_{\text{crit}}$ | 0.878 | 0.632 | 0.514 | 0.444 | 0.396 | 0.361 |</p>
+<p><strong>临界值从何而来。</strong> 当数据来自二元正态总体且 $\rho=0$ 时，统计量</p>
+$$t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}$$
+<p>服从自由度为 $n-2$ 的 $t$ 分布。从中解出 $r$，即得</p>
+$$r_{\text{crit}}=\frac{t_{\text{crit}}}{\sqrt{t_{\text{crit}}^2+df}}$$
+<p>因此，查 $r$ 表与做 $t$ 检验的结论完全一致。</p>
+<p><strong>例题。</strong> 某研究记录了 10 名学生的学习时间与考试成绩，算得 $r=0.70$。</p>
+<li>自由度：$df=10-2=8$。</li>
+<li>查表：$r_{\text{crit}}=0.632$。</li>
+<li>比较：$0.70>0.632$，故相关显著。</li>
+<p>可以验算：$df=8$ 时 $t_{\text{crit}}=2.306$，于是 $r_{\text{crit}}=2.306/\sqrt{2.306^2+8}\approx 0.632$。</p>
+<p><strong>解题应用。</strong></p>
+<p><em>问题一：</em> $n=15$，$r=-0.45$，是否显著？若 $n=25$ 呢？</p>
+<p>负号只表示相关方向，比较时应取绝对值。$n=15$ 时，$df=13$，$0.45<0.514$，不显著；$n=25$ 时，$df=23$，$0.45>0.396$，显著。可见同一个 $r$ 值，样本量越大，越容易达到显著。</p>
+<p><em>问题二：</em> 若预期 $r=0.45$，表中哪个自由度能使它显著？</p>
+<p>$df=18$ 时临界值为 0.444，略小于 0.45；而 $df=17$ 时临界值约为 0.456。因此至少需要 $n=18+2=20$ 对数据。注意，这只保证观测值恰为 0.45 时显著，并不保证新样本一定能得到这样的 $r$。</p>
+<p><strong>易错提醒。</strong> “显著”不等于“强相关”，更不代表因果关系。大样本中，很小的 $r$ 也可能显著。使用本方法前，还应画散点图，确认关系大致呈线性且没有严重的离群点。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

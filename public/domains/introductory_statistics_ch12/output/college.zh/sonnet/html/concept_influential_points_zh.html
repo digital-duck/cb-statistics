@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influential Points | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="influential-points">Influential Points</h2>
+<p><strong>定义</strong>：在回归分析中，如果删去某个观测点会使回归结果（尤其是斜率）发生显著变化，该点就称为<strong>强影响点</strong>（influential point）。在水平（$x$）方向远离其他数据的点具有<strong>高杠杆</strong>（high leverage），往往能把回归线"撬"向自己。</p>
+<p>简单线性回归中，第 $i$ 个点的杠杆值为</p>
+$$h_i=\frac1n+\frac{(x_i-\bar x)^2}{S_{xx}},\qquad S_{xx}=\sum_j (x_j-\bar x)^2$$
+<p>记 $b_1$ 为用全部数据拟合的斜率，$b_{1(i)}$ 为删去第 $i$ 点后的斜率，$e_i=y_i-\hat y_i$ 为全数据拟合的残差，则有恒等式（$h_i<1$）：</p>
+$$b_1-b_{1(i)}=\frac{(x_i-\bar x)\,e_i}{S_{xx}\,(1-h_i)}$$
+<p>可见，影响力取决于<strong>水平偏离</strong>与<strong>残差</strong>的共同作用。高杠杆只代表"有能力"影响斜率，不代表一定产生影响。</p>
+<p><strong>例题</strong>：数据为 $(1,2),(2,3),(3,4),(4,5),(10,3)$。判断 $(10,3)$ 是否为强影响点。</p>
+<p><strong>解</strong>：$\bar x=4$，$\bar y=3.4$，$S_{xx}=50$，$S_{xy}=2$，所以全数据回归线为</p>
+$$\hat y=3.24+0.04x$$
+<p>删去 $(10,3)$ 后，其余四点恰好落在 $\hat y=1+x$ 上。斜率从 $0.04$ 变为 $1$，因此它是强影响点。</p>
+<p>用公式验证：$h=\frac15+\frac{36}{50}=0.92$，$e=3-3.64=-0.64$，故</p>
+$$b_1-b_{1(i)}=\frac{6(-0.64)}{50(0.08)}=-0.96$$
+<p>注意：该点的残差绝对值仅为 $0.64$，而点 $(1,2)$ 的残差绝对值为 $1.28$。强影响点会把回归线拉向自己，<strong>所以只看残差图可能漏掉它</strong>。</p>
+<p><strong>解题应用</strong>：遇到可疑点时，可按三步排查：</p>
+<li><strong>看位置</strong>：计算 $h_i$。一个常用经验标准是 $h_i>4/n$ 即为高杠杆。</li>
+<li><strong>做对比</strong>：删去该点重新拟合，比较斜率、截距和 $r$。</li>
+<li><strong>查原因</strong>：核实是否为录入错误或来自不同总体。不能仅因它"不好看"就删除，应同时报告两种结果。</li>
+<p><strong>练习</strong>：在原来的四个点上分别添加 (a) $(10,11)$；(b) $(2.5,10)$。斜率如何变化？</p>
+<p><strong>答案</strong>：(a) 该点杠杆高，但正好落在 $y=1+x$ 上，$e_i=0$，斜率仍为 $1$。(b) 该点的 $x$ 等于新数据的 $\bar x=2.5$，因此尽管纵向偏离很大，斜率仍为 $1$；但截距从 $1$ 升至 $2.3$。可见，判断"影响"时还要说明是对哪个量的影响。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

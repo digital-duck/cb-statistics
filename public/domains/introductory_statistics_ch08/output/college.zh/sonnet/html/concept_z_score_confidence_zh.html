@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,43 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="z-score-confidence">Z Score Confidence</h2>
-<h3 id="定义">定义</h3>
-<p>设随机变量 $X$ 服从均值为 $\mu$、标准差为 $\sigma$ 的正态分布，即 $X \sim \mathcal{N}(\mu, \sigma^2)$。<strong>Z 分数</strong>（Z-score）将任意观测值 $x$ 标准化为：</p>
-$$z = \frac{x - \mu}{\sigma}$$
-<p>变换后的量 $Z \sim \mathcal{N}(0, 1)$，称为<strong>标准正态分布</strong>。在实际推断中，我们往往不知道总体参数 $\mu$，而是借助样本均值 $\bar{X}$ 进行估计。当样本量为 $n$ 时，由中心极限定理，</p>
-$$Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} \mathcal{N}(0,1)$$
-<p><strong>置信度</strong>（confidence level）$1 - \alpha$ 表示：若无限次重复抽样，所构造的区间中有比例为 $1-\alpha$ 的区间包含真实参数 $\mu$。对应的<strong>临界值</strong> $z_{\alpha/2}$ 满足 $P(-z_{\alpha/2} \leq Z \leq z_{\alpha/2}) = 1 - \alpha$。</p>
-<hr>
-<h3 id="计算示例">计算示例</h3>
-<p>某工厂生产的零件直径已知总体标准差 $\sigma = 0.5\,\text{mm}$，随机抽取 $n = 25$ 个零件，测得样本均值 $\bar{x} = 10.2\,\text{mm}$。求总体均值 $\mu$ 的 $95\%$ 置信区间。</p>
-<p>取置信度 $1 - \alpha = 0.95$，则 $\alpha/2 = 0.025$，查标准正态表得 $z_{0.025} = 1.96$。误差边界为：</p>
-$$E = z_{\alpha/2} \cdot \frac{\sigma}{\sqrt{n}} = 1.96 \times \frac{0.5}{\sqrt{25}} = 1.96 \times 0.1 = 0.196$$
-<p>因此 $95\%$ 置信区间为：</p>
-$$\mu \in [\,10.2 - 0.196,\; 10.2 + 0.196\,] = [10.004,\; 10.396]\,\text{mm}$$
-<hr>
-<h3 id="核心定理">核心定理</h3>
-<p><strong>定理（Z 置信区间）</strong>：设总体方差 $\sigma^2$ 已知，$\bar{X}$ 为容量 $n$ 的简单随机样本均值，则总体均值 $\mu$ 的 $1-\alpha$ 置信区间为：</p>
-$$\left(\bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}},\quad \bar{X} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\right)$$
-<p><strong>证明要点</strong>：由标准化变换，$P\!\left(|Z| \leq z_{\alpha/2}\right) = 1-\alpha$，将 $Z$ 展开并对 $\mu$ 求解不等式即得区间端点。$\square$</p>
-<hr>
-<h3 id="实验单元-sympy">实验单元（SymPy）</h3>
-<pre><code>from sympy import symbols, sqrt, Rational, N
-from sympy.stats import Normal, P, cdf
-
-# 参数设定
-x_bar, sigma, n = 10.2, 0.5, 25
-z_crit = 1.96                        # z_{0.025}
-
-E = z_crit * sigma / sqrt(n)
-lower, upper = x_bar - E, x_bar + E
-print(f"95% 置信区间: [{N(lower, 4)}, {N(upper, 4)}] mm")
-
-# 验证临界值
-Z = Normal('Z', 0, 1)
-prob = P((-z_crit &lt;= Z) &amp; (Z &lt;= z_crit))
-print(f"区间覆盖概率: {N(prob, 4)}")</code></pre>
+<p><strong>定义。</strong> 置信水平为 $C$ 时，令 $\alpha = 1-C$。<strong>临界值</strong> $z_{\alpha/2}$ 是使标准正态变量 $Z\sim N(0,1)$ 的中间区域面积恰为 $C$ 的正数：</p>
+$$P(-z_{\alpha/2}\le Z\le z_{\alpha/2})=C$$
+<p>由对称性，两侧尾部面积各为 $\alpha/2$，因此</p>
+$$\Phi(z_{\alpha/2}) = 1-\frac{\alpha}{2}=\frac{1+C}{2}$$
+<p>其中 $\Phi$ 是标准正态累积分布函数。常用值如下：</p>
+<p>| 置信水平 $C$ | 90% | 95% | 99% | |---|---|---|---| | $z_{\alpha/2}$ | 1.645 | 1.960 | 2.576 |</p>
+<p><strong>为什么能得到误差界？</strong> 若总体服从正态分布（或样本量 $n$ 足够大，可用中心极限定理近似），且总体标准差 $\sigma$ 已知，则 $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}$ 服从（或近似服从）$N(0,1)$。将它代入上面的概率式并解出 $\mu$，得到置信区间 $\bar x \pm E$，其中误差界为</p>
+$$E = z_{\alpha/2}\cdot\frac{\sigma}{\sqrt n}$$
+<p><strong>例题。</strong> 某考试成绩的 $\sigma=15$。随机抽取 $36$ 人，样本均值 $\bar x=68$。求总体均值 $\mu$ 的 90% 置信区间。</p>
+<li>查临界值：$\Phi(z)=0.95$，故 $z_{\alpha/2}=1.645$。</li>
+<li>计算误差界：$E=1.645\times\dfrac{15}{\sqrt{36}}\approx 4.11$。</li>
+<li>写出区间：$(63.89,\ 72.11)$。</li>
+<p>解释：按此方法反复抽样，所构造的区间中约有 90% 会包含 $\mu$。这并不表示 $\mu$ 有 90% 的概率落在这一个特定区间内。</p>
+<p><strong>解题应用一：确定样本量。</strong> 沿用 $\sigma=15$，若要求 95% 置信水平下误差界不超过 $3$ 分，需要多少人？由 $E\le 3$ 解得</p>
+$$n\ge\left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2=\left(\frac{1.96\times15}{3}\right)^2=96.04$$
+<p>样本量必须<strong>向上取整</strong>，故 $n=97$。注意 $E\propto 1/\sqrt n$：要使误差界减半，样本量约需增至四倍。</p>
+<p><strong>解题应用二：反推置信水平。</strong> 已知 $\sigma=20$、$n=100$，报告的误差界为 $3.29$。则 $z_{\alpha/2}=\dfrac{3.29}{20/10}=1.645$，对应置信水平 $C=2\Phi(1.645)-1\approx 90\%$。</p>
+<p><strong>易错提醒：</strong> 95% 置信水平应查累积面积 $0.975$，而不是 $0.95$。另外，在样本量和 $\sigma$ 不变时，置信水平越高，$z_{\alpha/2}$ 越大，区间也越宽：更高的把握是以更低的精确度换来的。</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

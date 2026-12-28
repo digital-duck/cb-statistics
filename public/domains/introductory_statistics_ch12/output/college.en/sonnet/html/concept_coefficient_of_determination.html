@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coefficient Of Determination | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coefficient-of-determination">Coefficient Of Determination</h2>
+<p>The <strong>coefficient of determination</strong>, $r^2$, is the proportion of the variation in $y$ explained by its least-squares regression line on $x$. It is often reported as a percent.</p>
+<p>Variation is measured with sums of squares, where $\hat{y}_i = a + bx_i$ is the predicted value:</p>
+$$SST=\sum (y_i-\bar{y})^2,\quad SSE=\sum (y_i-\hat{y}_i)^2,\quad SSR=\sum(\hat{y}_i-\bar{y})^2$$
+<p><strong>Theorem.</strong> For a least-squares line with an intercept, $r^2 = \dfrac{SSR}{SST} = 1-\dfrac{SSE}{SST}$.</p>
+<p><strong>Proof.</strong> Let $e_i=y_i-\hat{y}_i$. Least squares forces $\sum e_i=0$ and $\sum x_ie_i=0$. Since $\hat{y}_i-\bar{y}=b(x_i-\bar{x})$, the cross term $\sum e_i(\hat{y}_i-\bar{y})$ is zero, so $SST=SSR+SSE$. Using $b=S_{xy}/S_{xx}$,</p>
+$$\frac{SSR}{SST}=\frac{b^2S_{xx}}{S_{yy}}=\frac{S_{xy}^2}{S_{xx}S_{yy}}=r^2. \qquad \blacksquare$$
+<p>Here $S_{xx}=\sum(x_i-\bar{x})^2$, $S_{yy}=SST$, and $S_{xy}=\sum(x_i-\bar{x})(y_i-\bar{y})$. It follows that $0\le r^2\le 1$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Hours studied are $x = 1,2,3,4,5$, and quiz scores are $y=2,4,5,4,5$.</p>
+<li>The means are $\bar{x}=3$ and $\bar{y}=4$.</li>
+<li>The sums are $S_{xx}=10$, $S_{yy}=6$, and $S_{xy}=6$.</li>
+<li>Therefore $r^2 = 6^2/(10\cdot 6)=0.60$.</li>
+<p><strong>Check:</strong> The line is $\hat{y}=2.2+0.6x$. Its residuals are $-0.8, 0.6, 1.0, -0.6, -0.2$, giving $SSE=2.4$. Then $1-2.4/6=0.60$.</p>
+<p><strong>Interpretation:</strong> About 60% of the variation in quiz scores is explained by the linear relationship with hours studied. The other 40% is left in the residuals.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A regression of a car's resale value on its age has $r^2=0.81$ and a negative slope. Find $r$. Then predict the value, in standard units, of a car whose age is 2 standard deviations above average.</p>
+<p><strong>Solution.</strong> Since $r=\pm\sqrt{r^2}$ and $r$ has the same sign as the slope, $r=-0.9$. The regression line in standard units is $\hat{z}_y=rz_x$, so $\hat{z}_y=(-0.9)(2)=-1.8$. The predicted value is 1.8 standard deviations below average.</p>
+<p><strong>Avoid these errors:</strong></p>
+<li>$r^2=0.81$ does <em>not</em> mean that 81% of predictions are correct or that 81% of points lie on the line.</li>
+<li>A high $r^2$ does not establish causation.</li>
+<li>A high $r^2$ does not prove that a line is the right model. Always inspect the residual plot for curvature and outliers.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

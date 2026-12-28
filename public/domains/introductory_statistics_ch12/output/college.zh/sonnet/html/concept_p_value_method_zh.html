@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P Value Method | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="p-value-method">P Value Method</h2>
+<p><strong>P 值法</strong>用于判断样本相关系数 $r$ 是否显著，也就是判断样本中观察到的线性关系能否推广到总体（总体相关系数为 $\rho$）。双侧检验的假设为</p>
+$$H_0:\rho=0,\qquad H_1:\rho\neq 0$$
+<p><strong>定理</strong>：若数据是来自二元正态总体的独立随机样本，且 $H_0$ 成立，则</p>
+$$t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}\sim t_{n-2}$$
+<p>$p$ 值是在 $H_0$ 成立时，得到至少与当前结果同样极端的统计量的概率：</p>
+$$p=2\,P\big(T_{n-2}\ge |t|\big)$$
+<p>若 $p\le\alpha$，则拒绝 $H_0$，认为线性相关显著；否则不拒绝 $H_0$，即证据不足。使用前应检查散点图：关系应大致呈线性，且没有严重的离群点。</p>
+<h3 id="例题">例题</h3>
+<p>12 名学生的学习时间与考试成绩的相关系数为 $r=0.65$。在 $\alpha=0.05$ 下，相关性是否显著？</p>
+<li>计算统计量：</li>
+$$t=\frac{0.65\sqrt{10}}{\sqrt{1-0.65^2}}\approx 2.705$$
+<li>自由度 $df=12-2=10$，用计算器或软件求得 $p\approx 0.022$。</li>
+<li>因为 $0.022<0.05$，拒绝 $H_0$。学习时间与成绩存在显著的线性相关。</li>
+<p>注意：若改用 $\alpha=0.01$，结论就变为“不显著”。因此 $\alpha$ 必须在分析数据之前确定。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：相同的 $r$，结论一定相同吗？</strong> 设 $r=0.40$，$\alpha=0.05$。</p>
+<p>| $n$ | $t$ | $p$ | 结论 | |---|---|---|---| | 18 | 1.75 | 约 0.10 | 不显著 | | 52 | 3.09 | 约 0.003 | 显著 |</p>
+<p>样本量越大，同样的 $r$ 提供的证据越强。但两种情形都有 $r^2=0.16$，即线性模型只解释了 16% 的变异。可见“显著”不等于“关系很强”。</p>
+<p><strong>问题二：$n=12$ 时，$|r|$ 至少多大才显著？</strong> 查表得 $df=10$、$\alpha=0.05$ 的双侧临界值 $t^*=2.228$。由 $t$ 的公式反解 $r$：</p>
+$$|r|\ge\frac{t^*}{\sqrt{(t^*)^2+n-2}}=\frac{2.228}{\sqrt{2.228^2+10}}\approx 0.576$$
+<p>例题中的 $0.65>0.576$，两种判断方法结论一致。</p>
+<p><strong>常见误区</strong>：$p=0.022$ <strong>不</strong>表示“$H_0$ 为真的概率是 2.2%”；显著相关也<strong>不</strong>能证明因果关系。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

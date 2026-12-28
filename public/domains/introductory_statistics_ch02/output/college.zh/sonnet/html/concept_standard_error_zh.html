@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Error | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="standard-error">Standard Error</h2>
+<p><strong>标准误</strong>（standard error, SE）是样本均值 $\bar X$ 的抽样分布的标准差，衡量"换一批样本，均值会波动多大"。</p>
+<p><strong>定理</strong>：设 $X_1,\dots,X_n$ 独立同分布，方差 $\sigma^2$ 有限，则</p>
+$$\mathrm{SE}(\bar X)=\frac{\sigma}{\sqrt n}$$
+<p><strong>证明</strong>：由独立性，和的方差等于方差之和，故</p>
+$$\mathrm{Var}(\bar X)=\mathrm{Var}\Big(\frac1n\sum_{i=1}^n X_i\Big)=\frac{1}{n^2}\cdot n\sigma^2=\frac{\sigma^2}{n}$$
+<p>两边开平方即得结论。$\qquad\blacksquare$</p>
+<p>实际中 $\sigma$ 通常未知，需用样本标准差 $s$ 代替，得到估计标准误 $\widehat{\mathrm{SE}}=s/\sqrt n$。</p>
+<p>注意区分：$s$ 描述<strong>个体</strong>之间的离散程度；SE 描述<strong>样本均值</strong>的不确定性。增大 $n$ 时，$s$ 趋于稳定在 $\sigma$ 附近，而 SE 趋于 0。</p>
+<h3 id="例题">例题</h3>
+<p>随机调查 64 名学生的每晚睡眠时间，得 $\bar x=6.8$ 小时，$s=1.6$ 小时。求标准误，并估计总体均值 $\mu$ 的范围。</p>
+<p><strong>解</strong>：</p>
+$$\widehat{\mathrm{SE}}=\frac{1.6}{\sqrt{64}}=0.2\ \text{小时}$$
+<p>样本量较大时，由中心极限定理，$\bar X$ 近似服从正态分布，故 $\mu$ 的近似 95% 置信区间为</p>
+$$6.8\pm1.96\times0.2=(6.41,\ 7.19)$$
+<p>含义是：按这种方法反复抽样并构造区间，约 95% 的区间会包含 $\mu$。它并不表示 95% 的学生睡眠时间落在此范围内。</p>
+<h3 id="解题应用-需要多大样本">解题应用：需要多大样本？</h3>
+<p><strong>问题</strong>：沿用上述研究，希望 95% 置信区间的误差幅度不超过 0.1 小时，至少需要调查多少人？</p>
+<p><strong>思路</strong>：以 $s=1.6$ 作为 $\sigma$ 的预估值，要求</p>
+$$1.96\times\frac{1.6}{\sqrt n}\le 0.1$$
+<p>解得</p>
+$$n\ge\left(\frac{1.96\times1.6}{0.1}\right)^2\approx 983.4$$
+<p>因此至少需要 <strong>984 人</strong>（样本量必须向上取整）。</p>
+<p>原研究的误差幅度约为 $0.39$ 小时。要缩小到约四分之一，样本量须扩大到约 16 倍。这就是<strong>平方根法则</strong>：SE 与 $1/\sqrt n$ 成正比，精度提高 $k$ 倍需要 $k^2$ 倍的数据。</p>
+<p><strong>使用前提</strong>：公式依赖观测的独立性。若从容量为 $N$ 的有限总体中不放回抽样，且 $n/N>10\%$，应乘以有限总体修正因子 $\sqrt{(N-n)/(N-1)}$。另外，扩大样本量只能减小随机波动，无法消除抽样偏差。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quartile | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quartile">Quartile</h2>
+<p><strong>Quartiles</strong> are three values, $Q_1$, $Q_2$, and $Q_3$, that divide ordered data into four parts containing (approximately) equal numbers of observations. To find them:</p>
+<li>Sort the data from smallest to largest.</li>
+<li>Find $Q_2$, the median of the whole data set.</li>
+<li>Find $Q_1$, the median of the lower half, and $Q_3$, the median of the upper half. If the number of observations $n$ is odd, leave the overall median out of both halves.</li>
+<p>Roughly 25% of the data lie below $Q_1$, 50% below $Q_2$, and 75% below $Q_3$. Calculators and software sometimes use other quartile conventions, so their answers may differ slightly from hand calculations.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Eleven exam scores, already sorted, are:</p>
+$$55,\ 64,\ 69,\ 72,\ 74,\ \mathbf{78},\ 81,\ 85,\ 88,\ 90,\ 95$$
+<p>The median is the 6th value, so $Q_2 = 78$. Excluding it leaves five values on each side:</p>
+<li>Lower half: $55, 64, \mathbf{69}, 72, 74$, so $Q_1 = 69$.</li>
+<li>Upper half: $81, 85, \mathbf{88}, 90, 95$, so $Q_3 = 88$.</li>
+<p>Thus the middle half of the scores lies roughly between 69 and 88. A student who scored 90 is above $Q_3$, placing that score in the top quarter of the class.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A restaurant records 12 delivery times in minutes:</p>
+$$18, 21, 22, 24, 25, 27, 28, 30, 31, 33, 36, 58$$
+<p><strong>The restaurant wants to advertise a time that about 75% of deliveries beat. What time should it use?</strong></p>
+<p>"Beating" a time means delivering in fewer minutes, so we need the value with about 75% of the data below it: $Q_3$.</p>
+<p>Since $n$ is even, the data split into two halves of six. The quartiles are:</p>
+$$Q_2 = \frac{27+28}{2} = 27.5,\quad Q_1 = \frac{22+24}{2} = 23,\quad Q_3 = \frac{31+33}{2} = 32$$
+<p>The restaurant should use <strong>32 minutes</strong>. Checking against the data, 9 of the 12 deliveries took less than 32 minutes, which is exactly 75% of this sample.</p>
+<p>Notice that if the slowest delivery had taken 80 minutes instead of 58, all three quartiles would stay the same, while the mean would increase. The advertised time would therefore not change just because one very slow delivery became even slower.</p>
+<p><strong>Your turn:</strong> The manager wants to reward drivers for deliveries in the fastest quarter. What cutoff should the manager use, and which recorded times qualify?</p>
+<p><em>Answer:</em> Use $Q_1 = 23$ minutes. The times below this cutoff are 18, 21, and 22 minutes, which make up 3 of the 12 deliveries, or 25%.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,38 +43,33 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="exponential-distribution">Exponential Distribution</h2>
-<p><strong>Definition.</strong> Let $X$ be a continuous random variable representing the waiting time between successive events in a Poisson process with constant rate $\lambda > 0$. We say $X$ follows an <em>exponential distribution</em>, written $X \sim \text{Exp}(\lambda)$, if its probability density function (pdf) is</p>
-$$f(x;\lambda) = \lambda e^{-\lambda x}, \quad x \geq 0,$$
-<p>and $f(x;\lambda) = 0$ for $x < 0$. The corresponding cumulative distribution function (cdf) is</p>
-$$F(x;\lambda) = 1 - e^{-\lambda x}, \quad x \geq 0.$$
-<p>The mean and variance are $\mathbb{E}[X] = 1/\lambda$ and $\operatorname{Var}(X) = 1/\lambda^2$, respectively.</p>
-<p><strong>Worked Example.</strong> A customer service center receives calls at an average rate of $\lambda = 4$ calls per hour. Assuming call arrivals follow a Poisson process, the inter-arrival time $X \sim \text{Exp}(4)$ is measured in hours. The probability that fewer than 20 minutes (i.e., $1/3$ hour) elapse between consecutive calls is</p>
-$$P\!\left(X < \tfrac{1}{3}\right) = 1 - e^{-4 \cdot (1/3)} = 1 - e^{-4/3} \approx 1 - 0.2636 = 0.7364.$$
-<p>Thus there is approximately a 73.6% chance the next call arrives within 20 minutes.</p>
-<p><strong>Key Theorem (Memoryless Property).</strong> The exponential distribution is the unique continuous distribution satisfying the memoryless property: for all $s, t \geq 0$,</p>
-$$P(X > s + t \mid X > s) = P(X > t).$$
-<p><em>Proof sketch.</em> Using the survival function $S(x) = e^{-\lambda x}$, one computes</p>
-$$P(X > s + t \mid X > s) = \frac{S(s+t)}{S(s)} = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(X > t). \quad \square$$
-<p>This property implies that the distribution has no aging: the system probabilistically "forgets" how long it has already waited.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>import sympy as sp
-
-x, lam = sp.symbols('x lambda', positive=True)
-
-pdf = lam * sp.exp(-lam * x)
-cdf = sp.integrate(pdf, (x, 0, x))
-mean = sp.integrate(x * pdf, (x, 0, sp.oo))
-variance = sp.integrate(x**2 * pdf, (x, 0, sp.oo)) - mean**2
-
-print("CDF    :", sp.simplify(cdf))
-print("Mean   :", mean)          # 1/lambda
-print("Variance:", sp.simplify(variance))  # 1/lambda**2
-
-# Numerical example: lambda = 4, P(X &lt; 1/3)
-prob = cdf.subs([(lam, 4), (x, sp.Rational(1, 3))])
-print("P(X &lt; 1/3):", float(prob.evalf()))</code></pre>
+<p>A continuous random variable $X \sim \text{Exp}(m)$ models the waiting time until an event occurs, when events happen independently at a constant average rate $m>0$. Its density is</p>
+$$f(x) = me^{-mx}, \quad x \ge 0$$
+<p>and $f(x)=0$ for $x<0$. Integrating the density gives the cumulative distribution function and the more convenient <strong>survival function</strong>:</p>
+$$F(x)=P(X\le x)=\int_0^x me^{-mt}\,dt = 1-e^{-mx}, \qquad P(X>x)=e^{-mx}$$
+<p>Integration by parts shows that $E[X]=1/m$ and $\text{Var}(X)=1/m^2$. Note that $m$ is a <em>rate</em> (events per unit time), while $1/m$ is the <em>mean waiting time</em>.</p>
+<p><strong>Theorem (memorylessness).</strong> For all $s,t\ge 0$, $P(X>s+t \mid X>s)=P(X>t)$.</p>
+<p><strong>Proof.</strong> The event $X>s+t$ is contained in the event $X>s$, so</p>
+$$P(X>s+t\mid X>s)=\frac{e^{-m(s+t)}}{e^{-ms}}=e^{-mt}=P(X>t). \qquad \blacksquare$$
+<p>Having already waited $s$ units does not change the distribution of the remaining wait.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Calls reach a help desk with a mean wait of 4 minutes between calls, so $m = 1/4 = 0.25$ per minute.</p>
+<li>Next call within 3 minutes: $P(X\le 3)=1-e^{-0.75}\approx 0.528$.</li>
+<li>No call for more than 6 minutes: $P(X>6)=e^{-1.5}\approx 0.223$.</li>
+<li>Median wait: solve $e^{-0.25x}=0.5$, giving $x=4\ln 2\approx 2.77$ minutes.</li>
+<li>No call for 10 minutes, given none in the first 4: by memorylessness, this is $P(X>6)\approx 0.223$.</li>
+<p>The median is less than the mean because the distribution is right-skewed.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A device fails as soon as either of two independent parts fails. Their lifetimes are exponential with means 1000 and 500 hours. What is the longest warranty period for which at most 10% of devices fail under warranty?</p>
+<p><strong>Model.</strong> The device lifetime is $T=\min(X_1,X_2)$. It survives past $t$ only if both parts do:</p>
+$$P(T>t)=e^{-m_1t}\,e^{-m_2t}=e^{-(m_1+m_2)t}$$
+<p>Thus $T$ is also exponential, and its rate is the <em>sum</em> of the rates:</p>
+$$m = 0.001+0.002=0.003 \text{ per hour}$$
+<p><strong>Solve.</strong> We need $P(T\le t)\le 0.10$, or $e^{-0.003t}\ge 0.90$. Therefore</p>
+$$t\le \frac{-\ln 0.90}{0.003}\approx 35.1 \text{ hours}$$
+<p><strong>Interpret.</strong> The mean device lifetime is $1/0.003\approx 333$ hours, yet the warranty can be only about 35 hours, because many failures occur early. Before using this model, check the constant-rate assumption: parts that wear out with age are <em>not</em> memoryless and need a different distribution.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

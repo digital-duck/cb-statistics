@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central Limit Theorem Sums | Introductory Statistics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="central-limit-theorem-sums">Central Limit Theorem Sums</h2>
+<p><strong>Definition.</strong> Let $X_1, X_2, \dots, X_n$ be independent draws from the same population with mean $\mu$ and finite standard deviation $\sigma > 0$, and let $S_n = \sum X_i$. The <strong>Central Limit Theorem (CLT) for sums</strong> states that</p>
+$$Z_n = \frac{S_n - n\mu}{\sigma\sqrt{n}} \xrightarrow{d} N(0,1) \quad \text{as } n \to \infty.$$
+<p>So for large $n$, $S_n$ is approximately $N(n\mu,\ \sigma\sqrt{n})$, where the second parameter is the standard deviation. The population need not be normal. A common guideline is $n \ge 30$, though strongly skewed populations may need more. If the population is already normal, $S_n$ is exactly normal for every $n$.</p>
+<p>Note the scaling: means add, giving $n\mu$, and <em>variances</em> add, giving $n\sigma^2$. The spread therefore grows like $\sqrt{n}$, not $n$.</p>
+<p><strong>Why it works (proof sketch).</strong> Assume the moment generating function exists near 0, and let $Y_i = (X_i-\mu)/\sigma$. Then $M_Y(t) = 1 + t^2/2 + o(t^2)$. By independence,</p>
+$$M_{Z_n}(t) = \left[M_Y\!\left(\tfrac{t}{\sqrt n}\right)\right]^n = \left[1 + \frac{t^2}{2n} + o\!\left(\tfrac1n\right)\right]^n \to e^{t^2/2},$$
+<p>which is the MGF of $N(0,1)$. The general proof replaces MGFs with characteristic functions.</p>
+<p><strong>Worked example.</strong> Adult passenger weights have $\mu = 170$ lb and $\sigma = 30$ lb. An elevator carries 36 randomly selected adults and is rated for 6400 lb. What is the probability of overload?</p>
+<li>Mean of the sum: $n\mu = 36(170) = 6120$.</li>
+<li>Standard deviation of the sum: $\sigma\sqrt{n} = 30(6) = 180$.</li>
+<li>Standardize: $z = (6400 - 6120)/180 \approx 1.56$.</li>
+<li>$P(S_{36} > 6400) \approx P(Z > 1.56) \approx 0.059$.</li>
+<p>There is about a 6% chance of overload.</p>
+<p><strong>Problem-solving application.</strong> Now reverse the question: what is the largest number of passengers that keeps the overload risk at or below 1%?</p>
+<p>Since $P(Z > 2.326) \approx 0.01$, we need</p>
+$$170n + 2.326(30)\sqrt{n} \le 6400.$$
+<p>This is a quadratic in $u = \sqrt{n}$: $170u^2 + 69.78u - 6400 \le 0$. The positive root is $u \approx 5.93$, so $n \le 35.2$. The limit is <strong>35 passengers</strong>.</p>
+<p>Check: for $n = 35$, $z = (6400-5950)/(30\sqrt{35}) \approx 2.54$, giving a risk of about 0.6%. Removing just one passenger from 36 cuts the risk roughly tenfold.</p>
+<p>Before applying this method, check independence. A sports team boarding together is not a random sample: the weights may be related and have a different mean, so this calculation could badly understate the risk.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

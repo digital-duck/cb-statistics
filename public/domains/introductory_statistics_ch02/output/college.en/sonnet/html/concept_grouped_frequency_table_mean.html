@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grouped Frequency Table Mean | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="grouped-frequency-table-mean">Grouped Frequency Table Mean</h2>
+<p><strong>Definition.</strong> When data are summarized into class intervals, the individual values are lost, so the exact mean cannot be computed. We estimate it by treating every observation in an interval as if it sat at the interval's <strong>midpoint</strong> $m_i$. For $k$ intervals with frequencies $f_i$,</p>
+$$\bar{x} \approx \frac{\sum_{i=1}^{k} f_i m_i}{\sum_{i=1}^{k} f_i}, \qquad m_i = \frac{L_i + U_i}{2},$$
+<p>where $L_i$ and $U_i$ are the lower and upper class boundaries.</p>
+<p><strong>How accurate is it?</strong> Let $w$ be the largest class width. Every value $x$ in class $i$ satisfies $|x - m_i| \le w/2$. Summing over all $n = \sum f_i$ observations and applying the triangle inequality gives</p>
+$$\left|\bar{x}_{\text{true}} - \bar{x}_{\text{est}}\right| = \frac{1}{n}\left|\sum_{\text{all } x} (x - m_{i(x)})\right| \le \frac{w}{2},$$
+<p>where $m_{i(x)}$ is the midpoint of the class containing $x$. Narrower classes therefore guarantee a tighter estimate.</p>
+<p><strong>Worked example.</strong> The commute times of 40 students are grouped below.</p>
+<p>| Time (min) | $f_i$ | $m_i$ | $f_i m_i$ | |---|---|---|---| | $0 \le t < 10$ | 8 | 5 | 40 | | $10 \le t < 20$ | 14 | 15 | 210 | | $20 \le t < 30$ | 12 | 25 | 300 | | $30 \le t < 50$ | 6 | 40 | 240 | | <strong>Total</strong> | <strong>40</strong> | | <strong>790</strong> |</p>
+$$\bar{x} \approx \frac{790}{40} = 19.75 \text{ minutes}$$
+<p>The last class is twice as wide as the others, which changes its midpoint but not the method. Here $w = 20$, so the true mean is guaranteed to be within 10 minutes of the estimate. It is usually much closer, because errors above and below the midpoints tend to cancel.</p>
+<p><strong>Problem-solving application: finding a missing frequency.</strong> A table of test scores has classes $40$–$60$, $60$–$80$, and $80$–$100$ with frequencies $5$, $p$, and $10$. The estimated mean is $74$. Find $p$.</p>
+<p>The midpoints are $50, 70, 90$, so</p>
+$$\frac{5(50) + 70p + 10(90)}{15 + p} = 74.$$
+<p>Then $1150 + 70p = 1110 + 74p$, which gives $p = 10$.</p>
+<p><strong>Check:</strong> $(250 + 700 + 900)/25 = 74$. ✓</p>
+<p><strong>Your turn.</strong> In the commute example, suppose all 6 students in the last class actually took 30 to 35 minutes. Should the estimate rise or fall? Replacing that class's midpoint with $32.5$ gives $745/40 = 18.625$ minutes, so it falls. This shows how strongly a wide class depends on the midpoint assumption.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

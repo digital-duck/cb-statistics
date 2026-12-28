@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,73 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="data">Data</h2>
-<p>Data are the actual values recorded for a variable when you observe a population or sample. If a variable is the question — "how tall is this plant?" — the data are the answers: $62$ inches, $58$ inches, $71$ inches, and so on. Data can be numerical (heights in centimeters, exam scores, temperatures) or categorical (eye color, blood type, brand preference). What makes a collection of values "data" rather than just numbers is that they were gathered through some deliberate process of observation, measurement, or survey, and they are tied to specific individuals or units in the population or sample.</p>
-<p><strong>Worked example.</strong> A city health department wants to understand commuting habits. They survey 10 residents and record two things for each: mode of transport (categorical) and commute time in minutes (numerical).</p>
-<table style="border-collapse: collapse; border: 1px solid #333;">
-  <thead>
-    <tr>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Resident</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Mode</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">Time (min)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Car</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">25</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Bus</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Bike</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">15</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Car</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Walk</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Car</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">28</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">7</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Bus</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">45</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Bike</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">18</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">9</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Car</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">22</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">Walk</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">12</td>
-    </tr>
-  </tbody>
-</table>
-<p>The "Mode" column is categorical data — each value is a label, not a quantity. The "Time" column is numerical data — each value can be added, averaged, or compared arithmetically. Notice that raw data, by itself, does not tell a story: you have to organize it before it becomes useful information — for example, by counting how often each mode appears.</p>
-<p><strong>Problem-solving application.</strong> Suppose you're asked to estimate the average commute time and the most common mode of transport from this dataset. For the numerical data, you sum the ten time values ($245$ minutes total) and divide by $10$, giving a mean of $24.5$ minutes. For the categorical data, you tally how often each label appears: Car shows up 4 times, Bus 2 times, Bike 2 times, Walk 2 times — so Car is the most common mode. This illustrates a core skill in working with data: recognizing whether a variable is numerical or categorical <em>before</em> deciding how to summarize it, since a mean makes sense for commute times but not for transport modes. Misidentifying data type is one of the most common early mistakes in statistical analysis, and it cascades into choosing the wrong summary or the wrong graph.</p>
+<p><strong>Data</strong> are recorded observations or pieces of evidence that can be analyzed to produce a higher-level insight. A temperature reading, a survey answer, a photograph, and a server log entry can all be data when they are used to answer a question.</p>
+<p>A dataset of $n$ observations of one variable can be written as $x_1, x_2, \ldots, x_n$. An analysis applies a function to these values to produce a summary, called a <strong>statistic</strong>:</p>
+$$T = f(x_1, x_2, \ldots, x_n)$$
+<p>Two common statistics describe a typical value. The <strong>mean</strong> is $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$. The <strong>median</strong> is the middle value of the sorted data (or the average of the two middle values when $n$ is even).</p>
+<p>Data may be <strong>quantitative</strong> (numerical measurements, such as minutes) or <strong>categorical</strong> (labels, such as "bus" or "train"). The type determines which operations make sense: you can average travel times, but not transportation labels.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A student records five commute times, in minutes, on Route A:</p>
+$$22,\ 25,\ 24,\ 23,\ 41$$
+<p>The mean is</p>
+$$\bar{x} = \frac{22+25+24+23+41}{5} = \frac{135}{5} = 27$$
+<p>Sorting gives $22, 23, 24, 25, 41$, so the median is $24$.</p>
+<p>The insight is that a typical trip takes about 24 minutes, but an occasional long delay pulls the mean up to 27. The unusual value, 41, is an <strong>outlier</strong>. It should be investigated, not automatically deleted, because it may reflect a real risk such as traffic.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Route B produced the times $28, 29, 27, 30, 29$. The student has 30 minutes to get to class. Which route should they choose?</p>
+<p><strong>Step 1: Match the statistic to the question.</strong> The goal is not the shortest typical trip but the best chance of arriving on time. The relevant statistic is the proportion of trips taking at most 30 minutes:</p>
+$$\hat{p} = \frac{\text{number of trips with } x_i \le 30}{n}$$
+<p><strong>Step 2: Compute it.</strong></p>
+$$\hat{p}_A = \frac{4}{5} = 0.80, \qquad \hat{p}_B = \frac{5}{5} = 1.00$$
+<p><strong>Step 3: Interpret.</strong> Route A has the lower mean ($27$ versus $28.6$), yet Route B was more reliable in this sample. Choose Route B.</p>
+<p><strong>Step 4: State the limits.</strong> Five trips per route is very little evidence, and $\hat{p}_B = 1.00$ does not guarantee that Route B is never late. If the routes were measured on different days or at different hours, weather or traffic could explain the difference. Collecting more observations under comparable conditions would support a stronger conclusion.</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

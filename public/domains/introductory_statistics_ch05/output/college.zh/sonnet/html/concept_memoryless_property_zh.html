@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoryless Property | Introductory Statistics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="memoryless-property">Memoryless Property</h2>
+<p><strong>定义。</strong> 设非负随机变量 $X$ 表示等待时间或寿命。若对所有 $r,t\ge 0$（且 $P(X>r)>0$）都有</p>
+$$P(X>r+t \mid X>r)=P(X>t),$$
+<p>则称 $X$ 具有<strong>无记忆性</strong>：已经等了 $r$ 这么久，剩余等待时间的分布仍与刚开始时完全相同。</p>
+<p><strong>定理。</strong> 在取正值的连续型随机变量中，指数分布是唯一具有无记忆性的分布。</p>
+<p><strong>证明。</strong> 若 $X\sim\text{Exp}(\lambda)$，则 $S(x)=P(X>x)=e^{-\lambda x}$，故</p>
+$$P(X>r+t\mid X>r)=\frac{e^{-\lambda(r+t)}}{e^{-\lambda r}}=e^{-\lambda t}=S(t).$$
+<p>反之，无记忆性意味着 $S(r+t)=S(r)S(t)$。由此对任意正有理数 $q$ 有 $S(q)=S(1)^q$，且 $0<S(1)<1$。再由 $S$ 单调不增且右连续，可推广到所有 $x\ge0$。令 $\lambda=-\ln S(1)>0$，即得 $S(x)=e^{-\lambda x}$。$\qquad\blacksquare$</p>
+<p>（在离散情形下，几何分布具有相应的无记忆性。）</p>
+<p><strong>例题。</strong> 某元件寿命服从均值 1000 小时的指数分布，现已工作 500 小时。求它还能再工作超过 1000 小时的概率。</p>
+<p><strong>解：</strong> $\lambda=1/1000$。由无记忆性，</p>
+$$P(X>1500\mid X>500)=P(X>1000)=e^{-1}\approx 0.368.$$
+<p>已用的 500 小时不影响结果，期望剩余寿命仍是 1000 小时。注意：会磨损老化的部件通常<strong>不</strong>满足这一性质，不宜用指数模型。</p>
+<p><strong>解题应用。</strong> 银行有两个窗口，服务时间相互独立，且都服从 $\text{Exp}(\lambda)$。顾客甲、乙正在办理业务，丙排在后面，哪个窗口先空出就去哪个。求丙是三人中最后离开的概率。</p>
+<p><strong>分析：</strong> 直接积分较繁琐，可利用无记忆性。</p>
+<li>设甲先办完（乙先办完时同理），丙随即开始办理。</li>
+<li>此刻乙虽已办理了一段时间，其<strong>剩余时间</strong>仍服从 $\text{Exp}(\lambda)$。</li>
+<li>丙的服务时间也服从 $\text{Exp}(\lambda)$，且与乙的剩余时间独立。</li>
+<li>两者处于对称地位，因此丙最后离开的概率为 $\dfrac12$。</li>
+<p><strong>解题要诀：</strong> 遇到指数型等待问题，可在某个事件发生的瞬间“重新计时”，把所有尚未结束的过程视为刚刚开始，再利用独立性与对称性求解。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

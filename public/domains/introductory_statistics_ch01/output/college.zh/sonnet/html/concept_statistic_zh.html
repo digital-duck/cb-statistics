@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Statistic | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="statistic-统计量">Statistic（统计量）</h2>
+<p><strong>定义</strong> 设 $X_1, X_2, \dots, X_n$ 是来自总体的样本，<strong>统计量</strong>是只依赖样本数据、不含任何未知参数的函数：</p>
+$$T = g(X_1, X_2, \dots, X_n)$$
+<p>它刻画样本的某种性质，常用来估计相应的总体<strong>参数</strong>。参数（如总体均值 $\mu$）是固定但通常未知的常数；统计量随抽到的样本而变，因此是<strong>随机变量</strong>，它的概率分布称为<strong>抽样分布</strong>。</p>
+<p>常见的统计量有：</p>
+<li>样本均值 $\bar X = \frac{1}{n}\sum_{i=1}^n X_i$，估计 $\mu$</li>
+<li>样本方差 $S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i-\bar X)^2$，估计 $\sigma^2$</li>
+<li>样本比例 $\hat p$，估计总体比例 $p$</li>
+<p>注意：$\bar X - \mu$ 在 $\mu$ 未知时<strong>不是</strong>统计量。</p>
+<p><strong>关键性质</strong> 若 $X_i$ 独立同分布，均值为 $\mu$，方差为 $\sigma^2$，则</p>
+$$E[\bar X]=\mu,\qquad \mathrm{Var}(\bar X)=\frac{\sigma^2}{n}$$
+<p><strong>证明：</strong> 由期望的线性性，$E[\bar X]=\frac1n\sum E[X_i]=\mu$。由独立性，$\mathrm{Var}(\bar X)=\frac1{n^2}\sum \mathrm{Var}(X_i)=\frac{\sigma^2}{n}$。$\blacksquare$</p>
+<p>第一式说明 $\bar X$ 是 $\mu$ 的<strong>无偏估计量</strong>；第二式说明样本越大，估计值波动越小。</p>
+<p><strong>例题</strong> 随机抽取 5 名学生，记录每晚睡眠时间（小时）：6, 7, 8, 5, 9。</p>
+<p>样本均值：$\bar x = 35/5 = 7$。</p>
+<p>样本方差：$s^2 = \dfrac{1+0+1+4+4}{5-1} = 2.5$。</p>
+<p>这里的 7 和 2.5 是统计量的<strong>观测值</strong>，分别作为全校学生睡眠时间均值和方差的估计。换一批学生，数值通常会改变。</p>
+<p><strong>解题应用</strong> 某工厂灯泡寿命的标准差已知为 $\sigma = 100$ 小时。要使样本均值的标准误差不超过 10 小时，至少应独立抽测多少个灯泡？</p>
+<li><strong>确定统计量：</strong> 用 $\bar X$ 估计平均寿命 $\mu$。</li>
+<li><strong>写出标准误差：</strong> $\mathrm{SE}(\bar X)=\sigma/\sqrt{n}$。</li>
+<li><strong>列式求解：</strong> $100/\sqrt{n}\le 10$，得 $n\ge 100$。</li>
+<p>因此至少需抽测 100 个。若要把标准误差再减半至 5 小时，则需 $n\ge 400$：<strong>精度提高一倍，样本量要增至四倍</strong>。</p>
+<p><strong>练习</strong> 从总体中随机抽取 200 人，其中 58 人支持某方案。样本比例是多少？它估计什么？（答案：$\hat p=0.29$，估计总体支持率 $p$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coefficient Of Determination | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coefficient-of-determination">Coefficient Of Determination</h2>
+<p><strong>定义。</strong> 决定系数（coefficient of determination）记作 $r^2$（或 $R^2$），表示 $y$ 的总变异中，能由 $y$ 对 $x$ 的最小二乘回归直线 $\hat y=a+bx$ 解释的比例，通常写成百分数。定义三个平方和：</p>
+$$SST=\sum(y_i-\bar y)^2,\quad SSR=\sum(\hat y_i-\bar y)^2,\quad SSE=\sum(y_i-\hat y_i)^2$$
+<p>对带截距的最小二乘直线，有 $SST=SSR+SSE$，因此</p>
+$$R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST},\qquad 0\le R^2\le 1\quad(SST>0)$$
+<p><strong>定理。</strong> 在一元线性回归中，$R^2=r^2$，其中 $r$ 是相关系数。</p>
+<p><strong>证明。</strong> 记 $S_{xx}=\sum(x_i-\bar x)^2$，$S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)$。由 $b=S_{xy}/S_{xx}$ 和 $a=\bar y-b\bar x$，得 $\hat y_i-\bar y=b(x_i-\bar x)$。于是</p>
+$$\frac{SSR}{SST}=\frac{b^2S_{xx}}{SST}=\frac{S_{xy}^2}{S_{xx}\,SST}=r^2\qquad\blacksquare$$
+<p><strong>例题。</strong> 数据点为 $(1,2),(2,4),(3,5),(4,4),(5,5)$。</p>
+<li>均值：$\bar x=3$，$\bar y=4$。</li>
+<li>$S_{xx}=10$，$S_{xy}=6$，$SST=6$。</li>
+<li>回归直线：$\hat y=2.2+0.6x$。</li>
+<li>残差为 $-0.8,\ 0.6,\ 1,\ -0.6,\ -0.2$，故 $SSE=2.4$。</li>
+<li>$R^2=1-\dfrac{2.4}{6}=0.60$。</li>
+<p>结论：$y$ 的变异中有 $60\%$ 可由它与 $x$ 的线性关系解释，其余 $40\%$ 留在残差中。</p>
+<p><strong>解题应用。</strong> 某研究建立了用车龄预测二手车售价的回归模型，斜率为负，$R^2=0.81$。求 $r$，并解释结果。</p>
+<li><strong>求 $r$：</strong> $r=\pm\sqrt{0.81}$。$r$ 与斜率同号，所以 $r=-0.9$。</li>
+<li><strong>解释：</strong> 售价变异的 $81\%$ 可由售价与车龄的线性回归解释。</li>
+<p>解题时要避开以下误区：</p>
+<li>$R^2=0.81$ <strong>不</strong>表示 $81\%$ 的数据点落在直线上，也不表示预测的准确率为 $81\%$。</li>
+<li>$R^2$ 高不代表线性模型合适。弯曲的数据也可能有很高的 $R^2$，应检查残差图。</li>
+<li>$R^2$ 高不能证明因果关系。</li>
+<li>$r=0.5$ 时，$r^2$ 只有 $25\%$，而不是 $50\%$。</li>
+<p><strong>练习：</strong> 若 $SST=200$，$SSE=72$，且斜率为正，求 $R^2$ 和 $r$。（答案：$R^2=0.64$，$r=0.8$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

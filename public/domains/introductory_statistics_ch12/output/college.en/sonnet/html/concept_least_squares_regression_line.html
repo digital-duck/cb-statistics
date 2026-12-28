@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,35 +43,29 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="least-squares-regression-line">Least Squares Regression Line</h2>
-<p><strong>Definition.</strong> Given a dataset of $n$ paired observations $\{(x_1, y_1), (x_2, y_2), \ldots, (x_n, y_n)\}$, the <em>least squares regression line</em> is the linear function $\hat{y} = \beta_0 + \beta_1 x$ that minimizes the <em>residual sum of squares</em></p>
-$$S(\beta_0, \beta_1) = \sum_{i=1}^{n} \bigl(y_i - \beta_0 - \beta_1 x_i\bigr)^2.$$
-<p>The quantities $e_i = y_i - \hat{y}_i$ are called <em>residuals</em>; minimizing $S$ makes the total squared vertical deviation between observed values and the fitted line as small as possible.</p>
-<p><strong>Worked Example.</strong> Consider four data points: $(1, 2)$, $(2, 3)$, $(3, 5)$, $(4, 4)$. Compute the sample means $\bar{x} = 2.5$ and $\bar{y} = 3.5$. The slope estimator is</p>
-$$\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2} = \frac{(-1.5)(-1.5)+(-0.5)(-0.5)+(0.5)(1.5)+(1.5)(0.5)}{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2} = \frac{4}{5} = 0.8,$$
-<p>and the intercept is $\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x} = 3.5 - 0.8(2.5) = 1.5$. The fitted line is therefore $\hat{y} = 1.5 + 0.8x$.</p>
-<p><strong>Key Theorem (Normal Equations).</strong> Setting $\partial S/\partial \beta_0 = 0$ and $\partial S/\partial \beta_1 = 0$ yields the <em>normal equations</em></p>
-$$\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x},$$
-<p>where $S_{xy} = \sum(x_i - \bar{x})(y_i - \bar{y})$ and $S_{xx} = \sum(x_i - \bar{x})^2$. By the second-derivative test the Hessian of $S$ is positive definite, confirming a global minimum.</p>
-<p><strong>Lab Cell (SymPy).</strong></p>
-<pre><code>from sympy import symbols, Rational, simplify
-
-x_data = [1, 2, 3, 4]
-y_data = [2, 3, 5, 4]
-n = len(x_data)
-
-x_bar = Rational(sum(x_data), n)
-y_bar = Rational(sum(y_data), n)
-
-S_xy = sum((xi - x_bar)*(yi - y_bar) for xi, yi in zip(x_data, y_data))
-S_xx = sum((xi - x_bar)**2 for xi in x_data)
-
-beta1 = simplify(S_xy / S_xx)
-beta0 = simplify(y_bar - beta1 * x_bar)
-
-print(f"Slope: {beta1},  Intercept: {beta0}")
-# Output: Slope: 4/5,  Intercept: 3/2</code></pre>
+<p><strong>Definition.</strong> For data points $(x_1,y_1),\dots,(x_n,y_n)$, the <strong>least squares regression line</strong> $\hat{y}=a+bx$ is the line that minimizes the sum of squared errors</p>
+$$\text{SSE}(a,b)=\sum_{i=1}^{n}(y_i-a-bx_i)^2 .$$
+<p>Each term is a squared <strong>residual</strong> $e_i=y_i-\hat{y}_i$, the vertical gap between a point and the line.</p>
+<p><strong>Theorem.</strong> Let $S_{xx}=\sum(x_i-\bar{x})^2$ and $S_{xy}=\sum(x_i-\bar{x})(y_i-\bar{y})$. If the $x_i$ are not all equal, SSE has a unique minimizer:</p>
+$$b=\frac{S_{xy}}{S_{xx}},\qquad a=\bar{y}-b\bar{x}.$$
+<p><strong>Proof.</strong> Set $u_i=x_i-\bar{x}$, $v_i=y_i-\bar{y}$, and $c=a-\bar{y}+b\bar{x}$. Each residual equals $v_i-bu_i-c$. Because $\sum u_i=\sum v_i=0$, the cross terms with $c$ vanish. Completing the square then gives</p>
+$$\text{SSE}=S_{xx}\left(b-\frac{S_{xy}}{S_{xx}}\right)^2+nc^2+\left(S_{yy}-\frac{S_{xy}^2}{S_{xx}}\right),$$
+<p>where $S_{yy}=\sum v_i^2$. The last term does not depend on $a$ or $b$, so the minimum occurs exactly when both squares are zero. $\blacksquare$</p>
+<p><strong>Worked example.</strong> Fit a line to $(1,2),(2,4),(3,5),(4,4),(5,5)$.</p>
+<li>The means are $\bar{x}=3$ and $\bar{y}=4$.</li>
+<li>The sums are $S_{xx}=10$ and $S_{xy}=6$.</li>
+<li>So $b=0.6$ and $a=4-0.6(3)=2.2$, giving $\hat{y}=2.2+0.6x$.</li>
+<p>The residuals are $-0.8,\ 0.6,\ 1,\ -0.6,\ -0.2$. They sum to zero, a useful arithmetic check, and $\text{SSE}=2.4$.</p>
+<p><strong>Problem-solving application.</strong> Often you have only summary statistics. In that case, use $b=r\,\dfrac{s_y}{s_x}$, where $r$ is the correlation and $s_x, s_y$ are standard deviations.</p>
+<p>Suppose study hours have $\bar{x}=5$ and $s_x=2$, exam scores have $\bar{y}=70$ and $s_y=10$, and $r=0.8$.</p>
+<li><strong>Build the model:</strong> $b=0.8(10/2)=4$ and $a=70-4(5)=50$, so $\hat{y}=50+4x$.</li>
+<li><strong>Interpret:</strong> each additional hour is associated with a predicted increase of 4 points. This does not by itself show that studying causes the increase.</li>
+<li><strong>Predict:</strong> at $x=7$, $\hat{y}=78$.</li>
+<li><strong>Evaluate:</strong> a student who studied 7 hours and scored 74 has residual $74-78=-4$, so the model overpredicted.</li>
+<li><strong>Check limits:</strong> at $x=20$, the model predicts 130, which is impossible on a 100-point exam. Avoid <strong>extrapolating</strong> far beyond the observed data.</li>
+<p><strong>Try it:</strong> Using this model, how many hours correspond to a predicted score of 86? (Answer: 9.) Before trusting that prediction, check that 9 hours lies within the observed range.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

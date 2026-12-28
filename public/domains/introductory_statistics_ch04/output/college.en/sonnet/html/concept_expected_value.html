@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,31 +43,26 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="expected-value">Expected Value</h2>
-<p><strong>Definition.</strong> Let $X$ be a discrete random variable taking values $x_1, x_2, \ldots, x_n$ with corresponding probabilities $p_1, p_2, \ldots, p_n$, where $\sum_{i=1}^n p_i = 1$. The <em>expected value</em> (or <em>expectation</em>) of $X$ is defined as</p>
-$$E[X] = \sum_{i=1}^{n} x_i \, p_i.$$
-<p>For a continuous random variable with probability density function $f(x)$, the definition extends to</p>
-$$E[X] = \int_{-\infty}^{\infty} x \, f(x) \, dx,$$
-<p>provided this integral converges absolutely. Intuitively, $E[X]$ is a probability-weighted average: outcomes that occur more frequently exert greater influence on the result. Note that $E[X]$ need not itself be a value that $X$ can attain.</p>
-<p><strong>Worked Example.</strong> A fair six-sided die produces each face $\{1, 2, 3, 4, 5, 6\}$ with probability $\tfrac{1}{6}$. The expected value of a single roll is</p>
-$$E[X] = \frac{1}{6}(1 + 2 + 3 + 4 + 5 + 6) = \frac{21}{6} = 3.5.$$
-<p>Although 3.5 is never an observable outcome, it is the long-run average score per roll. If you rolled the die 600 times, the total score would be close to $600 \times 3.5 = 2100$; this is the predictive power of the expectation.</p>
-<p><strong>Theorem (Linearity of Expectation).</strong> For any random variables $X$ and $Y$ defined on the same probability space and any constants $a, b \in \mathbb{R}$,</p>
-$$E[aX + bY] = a\,E[X] + b\,E[Y].$$
-<p><em>Proof sketch.</em> Substituting the definition and rearranging the finite sum (or integral) shows that the weighted-average operation distributes over addition and pulls constants outside the sum. Crucially, linearity holds even when $X$ and $Y$ are <em>dependent</em>, making it one of the most broadly applicable tools in probability theory.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, Rational, summation
-
-i = symbols('i')
-# Expected value of a fair six-sided die
-E_die = summation(i * Rational(1, 6), (i, 1, 6))
-print("E[X] =", E_die)   # 7/2
-
-# Linearity check: E[2X + 3] where X ~ die
-E_linear = 2 * E_die + 3
-print("E[2X + 3] =", E_linear)  # 10</code></pre>
-<p>Running this cell confirms $E[X] = \tfrac{7}{2}$ and demonstrates linearity: $E[2X + 3] = 2 \cdot \tfrac{7}{2} + 3 = 10$.</p>
+<p><strong>Definition.</strong> Let $X$ be a discrete random variable taking values $x_1, x_2, \dots$ with probabilities $P(X=x_i)=p_i$. Its <strong>expected value</strong>, or mean, is</p>
+$$\mu = E[X] = \sum_i x_i\,p_i,$$
+<p>provided that $\sum_i |x_i|\,p_i$ is finite. It is a probability-weighted average: by the Law of Large Numbers, the average of many independent observations of $X$ approaches $\mu$. It need not be a value $X$ can actually take; a fair die has $E[X]=3.5$.</p>
+<p><strong>Worked example.</strong> A game costs \$3 to play. You roll a fair die and receive \$12 for a 6, \$4 for a 4 or 5, and nothing otherwise. Let $X$ be your <em>net</em> gain.</p>
+<p>| Roll | $x$ | $P(X=x)$ | $x \cdot P(X=x)$ | |---|---|---|---| | 6 | $9$ | $1/6$ | $9/6$ | | 4 or 5 | $1$ | $2/6$ | $2/6$ | | 1, 2, or 3 | $-3$ | $3/6$ | $-9/6$ |</p>
+<p>Summing the last column gives $E[X] = 2/6 \approx \$0.33$. You can lose on any single play, and will half the time, but over many plays you gain about 33 cents per game. A <em>fair</em> price would make $E[X]=0$, so it would be about \$3.33.</p>
+<p><strong>Theorem (linearity).</strong> For random variables $X$ and $Y$ with finite expectations and constants $a, b$:</p>
+$$E[aX+bY] = aE[X]+bE[Y].$$
+<p><em>Proof</em> (countable sample space $S$). Writing expectation as a sum over outcomes $s$,</p>
+$$E[aX+bY]=\sum_{s\in S}\big(aX(s)+bY(s)\big)P(s) = a\sum_{s}X(s)P(s)+b\sum_{s}Y(s)P(s). \qquad \blacksquare$$
+<p>Independence is <strong>not</strong> required.</p>
+<p><strong>Problem-solving application.</strong> Suppose $n$ people toss their hats into a pile, and the hats are returned uniformly at random. How many people, on average, get their own hat?</p>
+<p>Finding the full distribution of the number of matches $M$ is messy. Instead, break $M$ into <strong>indicator variables</strong>: let $I_k=1$ if person $k$ gets their own hat and $0$ otherwise. Then $M=I_1+\cdots+I_n$, and</p>
+$$E[I_k] = 1\cdot\tfrac{1}{n} + 0\cdot\left(1-\tfrac{1}{n}\right)=\tfrac{1}{n}.$$
+<p>By linearity,</p>
+$$E[M]=\sum_{k=1}^{n}E[I_k]=n\cdot\tfrac1n = 1.$$
+<p>On average, exactly one person gets their own hat, whether there are 5 people or 5 million, even though the indicators are dependent.</p>
+<p><strong>Strategy:</strong> when a problem asks for an expected <em>count</em>, write the count as a sum of indicators, find each event's probability, and add.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch4: Discrete Random Variables (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

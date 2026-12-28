@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parameter | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="parameter">Parameter</h2>
+<p><strong>定义。</strong> <strong>参数</strong>（parameter）是描述<strong>总体</strong>某一特征的数值，例如总体均值 $\mu$、总体比例 $p$、总体方差 $\sigma^2$。由<strong>样本</strong>计算出的量称为<strong>统计量</strong>（statistic），例如 $\bar{x}$、$\hat{p}$、$s^2$。</p>
+<p>对给定的总体，参数是一个固定的常数，但通常未知；统计量则随抽到的样本而变化。统计推断的核心，就是用已知的统计量估计未知的参数。若统计量 $\hat{\theta}$ 满足 $E(\hat{\theta})=\theta$，则称它是参数 $\theta$ 的<strong>无偏估计量</strong>。</p>
+<p><strong>例题。</strong> 设总体为五个数 $\{2,4,6,8,10\}$。其参数为</p>
+$$\mu=\frac{2+4+6+8+10}{5}=6,\qquad \sigma^2=\frac{1}{5}\sum_{i=1}^{5}(x_i-\mu)^2=8$$
+<p>现在不放回地随机抽取 2 个数。若抽到 $\{4,10\}$，则 $\bar{x}=7$；若抽到 $\{2,6\}$，则 $\bar{x}=4$。统计量在变，而 $\mu=6$ 始终不变。</p>
+<p>全部 $\binom{5}{2}=10$ 个等可能样本的均值依次为 $3,4,5,6,5,6,7,7,8,9$，所以</p>
+$$E(\bar{X})=\frac{60}{10}=6=\mu$$
+<p>这验证了在本例中 $\bar{X}$ 是 $\mu$ 的无偏估计量：单次估计可能偏高或偏低，但长期平均正好命中参数。</p>
+<p><strong>解题应用。</strong> 某工厂从一大批零件中随机抽取 400 个，发现 20 个次品。厂方声称整批次品率低于 $8\%$，数据是否支持这一说法？</p>
+<li><strong>确定参数：</strong> $p$ 为整批零件的次品率（未知）。</li>
+<li><strong>计算统计量：</strong> $\hat{p}=20/400=0.05$。</li>
+<li><strong>检查条件：</strong> 样本是随机抽取的；批量很大（假定至少为样本量的 10 倍）；次品数 20 与合格品数 380 均不少于 10，可用正态近似。</li>
+<li><strong>量化不确定性：</strong> $p$ 的近似 $95\%$ 置信区间为</li>
+$$\hat{p}\pm1.96\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}=0.05\pm0.021$$
+<p>即约 $(0.029,\ 0.071)$。</p>
+<li><strong>下结论：</strong> 整个区间低于 $0.08$，因此数据支持厂方的说法。</li>
+<p>注意，这并不表示 $p$ 恰好等于 $0.05$，也不表示 $p$ 有 $95\%$ 的概率落在这个特定区间内。$95\%$ 指的是方法的可靠性：反复抽样并按同样方法构造区间，约有 $95\%$ 的区间会包含真实参数。</p>
+<p><strong>解题提示：</strong> 遇到统计问题，先问“这个数描述的是全体还是样本？”描述全体的是参数，描述样本的是统计量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

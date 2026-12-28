@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling With Replacement | Introductory Statistics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sampling-with-replacement">Sampling With Replacement</h2>
+<p><strong>Sampling with replacement</strong> means drawing from a population, recording the result, and returning the selected member before the next draw. The population is therefore identical on every draw, so a member can be chosen more than once.</p>
+<p>For a population of $N$ members and a sample of size $n$, each draw selects any particular member with probability $1/N$, and the draws are <strong>independent</strong>. Every ordered sample $(x_1, \dots, x_n)$ then has the same probability:</p>
+$$P(x_1, \dots, x_n) = \prod_{i=1}^{n} \frac{1}{N} = \frac{1}{N^n}$$
+<p>If a fraction $p$ of the population has some property ("success"), the number of successes $X$ in the sample follows a <strong>binomial distribution</strong>:</p>
+$$P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \qquad E[X] = np, \qquad \operatorname{Var}(X) = np(1-p)$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A bag holds 3 red and 7 blue marbles. You draw 4 times with replacement. What is the probability of exactly 2 reds?</p>
+<p>Replacement keeps $p = 0.3$ on every draw, so the binomial formula applies:</p>
+$$P(X = 2) = \binom{4}{2}(0.3)^2(0.7)^2 = 6(0.09)(0.49) = 0.2646$$
+<p>The factor $\binom{4}{2} = 6$ counts the positions the two reds can occupy. Without replacement, the composition of the bag would change after each draw, and this formula would not apply.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A <em>bootstrap sample</em> draws $n = 10$ values with replacement from a dataset of $N = 10$ distinct observations. How many different observations should you expect it to contain?</p>
+<p><strong>Strategy.</strong> Counting all $10^{10}$ samples directly is impractical. Instead, define an indicator $I_j$ that equals 1 if observation $j$ appears at least once.</p>
+<p><strong>Step 1: Use the complement.</strong> Observation $j$ is missed on one draw with probability $1 - 1/N$. By independence,</p>
+$$P(I_j = 1) = 1 - \left(1 - \tfrac{1}{N}\right)^n$$
+<p><strong>Step 2: Add the indicators.</strong> Linearity of expectation holds even though the $I_j$ are dependent:</p>
+$$E[\text{distinct}] = \sum_{j=1}^{N} E[I_j] = N\left[1 - \left(1 - \tfrac{1}{N}\right)^n\right]$$
+<p><strong>Step 3: Evaluate.</strong></p>
+$$E[\text{distinct}] = 10\left[1 - (0.9)^{10}\right] \approx 6.51$$
+<p><strong>Interpretation.</strong> A typical bootstrap sample omits about 35% of the original observations and fills those places with repeats. As $n = N \to \infty$, the expected fraction included approaches $1 - e^{-1} \approx 0.632$.</p>
+<p><strong>Your turn.</strong> An app picks 5 songs with replacement from a 50-song playlist. Find the probability of at least one repeat. <em>Hint:</em> compute the probability that all five differ, then take the complement. (Answer: about $0.186$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Of Test | Introductory Statistics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="power-of-test">Power Of Test</h2>
+<p><strong>定义。</strong> 检验功效（power）是指当原假设 $H_0$ 为假时，检验正确拒绝它的概率：</p>
+$$\text{Power}=P(\text{拒绝 }H_0\mid H_1\text{ 为真})=1-\beta$$
+<p>其中 $\beta$ 是第二类错误（该拒绝却没有拒绝）的概率。功效依赖于参数的<strong>具体真实值</strong>，因此计算时必须先指定一个备择值。</p>
+<p><strong>公式推导。</strong> 考虑总体标准差 $\sigma$ 已知的右侧 $z$ 检验：$H_0:\mu=\mu_0$，$H_1:\mu>\mu_0$。样本来自正态总体（或样本量足够大）。当 $\bar X>c=\mu_0+z_{1-\alpha}\,\sigma/\sqrt{n}$ 时拒绝 $H_0$。若真实均值为 $\mu_1$，令 $\delta=\mu_1-\mu_0$，将 $\bar X$ 按 $\mu_1$ 标准化可得</p>
+$$\text{Power}=P(\bar X>c\mid\mu=\mu_1)=\Phi\!\left(\frac{\delta\sqrt{n}}{\sigma}-z_{1-\alpha}\right)$$
+<p>这里 $\Phi$ 是标准正态分布函数。由此可见，在其他条件不变时，以下变化都会提高功效：</p>
+<li>效应量 $\delta$ 增大；</li>
+<li>样本量 $n$ 增大；</li>
+<li>标准差 $\sigma$ 减小；</li>
+<li>显著性水平 $\alpha$ 增大（代价是第一类错误风险上升）。</li>
+<p><strong>例题。</strong> 某课程的历史平均分为 100，$\sigma=15$。研究者想检验新教学法能否提高成绩，取 $n=36$，$\alpha=0.05$。若新方法的真实均值为 106，功效是多少？</p>
+<li>标准误：$15/\sqrt{36}=2.5$。</li>
+<li>拒绝临界值：$c=100+1.645\times 2.5\approx 104.11$。</li>
+<li>在 $\mu=106$ 下：$\text{Power}=P\!\left(Z>\dfrac{104.11-106}{2.5}\right)=P(Z>-0.755)\approx 0.775$。</li>
+<p>因此，检验约有 77.5% 的概率发现这一提升，漏检概率 $\beta\approx 0.225$。</p>
+<p><strong>解题应用：确定样本量。</strong> 若要求功效至少为 0.90，需要多少名学生？令</p>
+$$\frac{\delta\sqrt{n}}{\sigma}-z_{1-\alpha}\ge z_{1-\beta}$$
+<p>解得</p>
+$$n\ge\left(\frac{(z_{1-\alpha}+z_{1-\beta})\,\sigma}{\delta}\right)^2=\left(\frac{(1.645+1.282)\times 15}{6}\right)^2\approx 53.5$$
+<p>样本量必须向上取整，故至少需要 <strong>54</strong> 名学生。</p>
+<p>注意：若研究者只关心至少 3 分的提升，$\delta$ 减半，所需样本量约变为原来的 4 倍（$n=215$）。所以应在收集数据<strong>之前</strong>，根据有实际意义的最小效应量做功效分析。功效低的研究即使未能拒绝 $H_0$，也不能说明效应不存在。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch9: Hypothesis Testing with One Sample (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,71 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="correlation">Correlation</h2>
-<p><strong>Definition.</strong> Given two random variables $X$ and $Y$ with finite variances, the <em>Pearson correlation coefficient</em> is</p>
-$$\rho(X, Y) = \frac{\operatorname{Cov}(X, Y)}{\sigma_X \, \sigma_Y} = \frac{E[(X - \mu_X)(Y - \mu_Y)]}{\sqrt{E[(X-\mu_X)^2]}\,\sqrt{E[(Y-\mu_Y)^2]}},$$
-<p>where $\mu_X = E[X]$, $\mu_Y = E[Y]$, and $\sigma_X, \sigma_Y > 0$ are the respective standard deviations. For a finite sample of $n$ paired observations $\{(x_i, y_i)\}_{i=1}^n$, the sample correlation is</p>
-$$r = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^n (x_i - \bar{x})^2}\,\sqrt{\sum_{i=1}^n (y_i - \bar{y})^2}}.$$
-<p>The coefficient $r$ (or $\rho$) measures the strength and direction of the <em>linear</em> relationship between two variables; it carries no units and always satisfies $-1 \le r \le 1$.</p>
-<p><strong>Worked Example.</strong> Suppose a student records hours studied $x$ and exam score $y$ for five peers:</p>
-<table style="border-collapse: collapse; border: 1px solid #333;">
-  <thead>
-    <tr>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$y_i$</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">55</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">65</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">70</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">90</td>
-    </tr>
-  </tbody>
-</table>
-<p>We compute $\bar{x} = 6$, $\bar{y} = 72$. The numerator is $\sum(x_i - 6)(y_i - 72) = (-4)(-17)+(-2)(-7)+(0)(-2)+(2)(8)+(4)(18) = 68+14+0+16+72 = 170$. The denominator is $\sqrt{(16+4+0+4+16)}\cdot\sqrt{(289+49+4+64+324)} = \sqrt{40}\cdot\sqrt{730} \approx 6.32 \times 27.02 \approx 170.8$. Thus $r \approx 170/170.8 \approx 0.995$, indicating a very strong positive linear relationship.</p>
-<p><strong>Key Theorem (Cauchy–Schwarz Bound).</strong> For any two random variables $X$ and $Y$ with finite second moments, $|\rho(X,Y)| \le 1$. Equality holds if and only if $Y = aX + b$ almost surely for some constants $a \neq 0$ and $b$. This result follows directly from the Cauchy–Schwarz inequality applied to the inner product $\langle f, g \rangle = E[fg]$.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy.stats import Normal, correlation, E
-import sympy as sp
-
-x_data = [2, 4, 6, 8, 10]
-y_data = [55, 65, 70, 80, 90]
-n = len(x_data)
-
-x_bar = sp.Rational(sum(x_data), n)
-y_bar = sp.Rational(sum(y_data), n)
-
-num   = sum((xi - x_bar)*(yi - y_bar) for xi, yi in zip(x_data, y_data))
-den_x = sum((xi - x_bar)**2 for xi in x_data)
-den_y = sum((yi - y_bar)**2 for yi in y_data)
-
-r = num / sp.sqrt(den_x * den_y)
-print("r =", sp.simplify(r))   # exact symbolic value
-print("r ≈", float(r))</code></pre>
-<p>Running this cell yields the exact rational form of $r$ and confirms $r \approx 0.995$.</p>
+<p><strong>Correlation</strong> measures the direction and strength of the <em>linear</em> relationship between two quantitative variables. On a scatter plot, a positive correlation appears as points trending upward, a negative correlation as points trending downward, and zero correlation as no linear trend. For paired data $(x_i, y_i)$, $i = 1, \dots, n$, with both variables non-constant, the <strong>Pearson correlation coefficient</strong> is</p>
+$$r = \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}}, \qquad S_{xy} = \sum_{i=1}^{n} (x_i-\bar{x})(y_i-\bar{y}),$$
+<p>where $S_{xx}$ and $S_{yy}$ are the corresponding sums of squared deviations.</p>
+<p><strong>Theorem.</strong> $-1 \le r \le 1$, with $|r| = 1$ exactly when all points lie on a non-horizontal line.</p>
+<p><strong>Proof.</strong> Let $u_i = x_i - \bar{x}$ and $v_i = y_i - \bar{y}$. The Cauchy–Schwarz inequality gives $\left(\sum u_i v_i\right)^2 \le \left(\sum u_i^2\right)\left(\sum v_i^2\right)$, so $r^2 \le 1$. Equality holds exactly when $v_i = k u_i$ for every $i$, where $k \neq 0$ because $y$ is not constant. $\blacksquare$</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Five students report hours studied $x = (1,2,3,4,5)$ and earn scores $y = (52,55,61,64,68)$.</p>
+<li>The means are $\bar{x} = 3$ and $\bar{y} = 60$.</li>
+<li>The deviations are $u = (-2,-1,0,1,2)$ and $v = (-8,-5,1,4,8)$.</li>
+<li>Then $S_{xy} = 41$, $S_{xx} = 10$, and $S_{yy} = 170$.</li>
+<li>Therefore $r = 41/\sqrt{(10)(170)} \approx 0.994$.</li>
+<p>This is a very strong positive linear association. It does not by itself show that studying <em>caused</em> the higher scores, since a third variable, such as prior preparation, could influence both.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem 1.</strong> A sixth student studies 10 hours but, having been ill, scores 40. How does $r$ change?</p>
+<p>Recomputing with all six points gives $S_{xy} \approx -75.67$, $S_{xx} \approx 50.83$, and $S_{yy} \approx 503.33$, so $r \approx -0.47$. One outlier reversed the sign. Always plot the data, investigate unusual points, and report why any point is excluded.</p>
+<p><strong>Problem 2.</strong> Find $r$ for $x = (-2,-1,0,1,2)$ with $y = x^2$.</p>
+<p>Here $\bar{x} = 0$ and $\bar{y} = 2$, so</p>
+$$S_{xy} = \sum x_i(y_i - 2) = -4 + 1 + 0 - 1 + 4 = 0.$$
+<p>Thus $r = 0$, even though $y$ is completely determined by $x$. Zero correlation rules out a linear trend, <strong>not</strong> every relationship.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

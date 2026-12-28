@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decay Parameter | Introductory Statistics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="decay-parameter">Decay Parameter</h2>
+<p><strong>定义。</strong> 设连续随机变量 $X$ 表示“等待某事件发生所需的时间”，且服从指数分布，其概率密度函数为</p>
+$$f(x)=me^{-mx},\quad x\ge 0$$
+<p>其中常数 $m>0$ 称为<strong>衰减参数</strong>（decay parameter）。它与均值 $\mu$ 的关系是</p>
+$$m=\frac{1}{\mu}$$
+<p><strong>为什么是倒数？</strong> 由分部积分可得</p>
+$$\mu=\int_0^\infty x\,me^{-mx}\,dx=\Big[-xe^{-mx}\Big]_0^\infty+\int_0^\infty e^{-mx}\,dx=\frac{1}{m}$$
+<p>因此，若 $\mu$ 的单位是“分钟”，则 $m$ 的单位是“每分钟”。$m$ 越大，密度曲线下降越快，平均等待时间越短。对密度函数积分，还能得到解题最常用的公式：</p>
+$$P(X\le x)=1-e^{-mx},\qquad P(X>x)=e^{-mx}$$
+<p><strong>例题。</strong> 某柜台每位顾客的服务时间服从指数分布，平均为 4 分钟。求服务时间不超过 5 分钟的概率，以及中位数。</p>
+<p>先求参数：$m=1/4=0.25$（每分钟）。于是</p>
+$$P(X\le 5)=1-e^{-0.25\times 5}=1-e^{-1.25}\approx 0.713$$
+<p>中位数 $k$ 满足 $1-e^{-0.25k}=0.5$，解得</p>
+$$k=\frac{\ln 2}{0.25}\approx 2.77\text{ 分钟}$$
+<p>中位数小于均值 4 分钟，这是因为指数分布向右偏斜：少数很长的服务时间拉高了平均值。</p>
+<p><strong>解题应用：由数据反推 $m$。</strong> 某种电子元件的寿命服从指数分布，已知有 10% 在 2 年内失效。厂家希望保修期内的失效比例不超过 5%，保修期最长可定为多久？</p>
+<p><strong>第一步</strong>，利用已知概率求 $m$：</p>
+$$1-e^{-2m}=0.10\;\Rightarrow\; m=-\frac{\ln 0.90}{2}\approx 0.0527\text{（每年）}$$
+<p>平均寿命为 $\mu=1/m\approx 19.0$ 年。</p>
+<p><strong>第二步</strong>，设保修期为 $t$ 年，令失效概率等于上限：</p>
+$$1-e^{-mt}=0.05\;\Rightarrow\; t=-\frac{\ln 0.95}{m}\approx 0.97\text{ 年}$$
+<p>所以保修期最长约为 0.97 年。平均寿命长达 19 年，并不意味着早期失效可以忽略。</p>
+<p><strong>易错提醒：</strong> 题目给出“平均每次等待 4 分钟”时，$m=0.25$，而不是 4；若给出“平均每分钟发生 3 次”，且事件服从泊松过程，则这个速率本身就是 $m=3$，平均间隔为 $1/3$ 分钟。代入公式前，务必确认 $m$ 与 $x$ 使用相同的时间单位。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

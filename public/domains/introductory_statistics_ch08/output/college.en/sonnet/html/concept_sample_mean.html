@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,31 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="sample-mean">Sample Mean</h2>
-<p><strong>Definition.</strong> Let $x_1, x_2, \dots, x_n$ be a finite collection of $n$ real-valued observations drawn from a population. The <em>sample mean</em> is the arithmetic average of these observations, defined by</p>
-$$\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i.$$
-<p>The sample mean $\bar{x}$ is a <em>statistic</em> — a function of the observed data alone — and serves as the canonical point estimator for the unknown population mean $\mu$. Unlike $\mu$, which is a fixed but typically unknowable parameter, $\bar{x}$ varies from sample to sample and is itself a random variable when regarded before data collection.</p>
-<p><strong>Worked Example.</strong> A laboratory records the resting heart rates (beats per minute) of five volunteers: $62, 75, 81, 68, 74$. Compute the sample mean.</p>
-$$\bar{x} = \frac{62 + 75 + 81 + 68 + 74}{5} = \frac{360}{5} = 72.$$
-<p>The sample mean is $72$ bpm. Note that no individual observation equals $72$; the sample mean characterises the <em>centre of mass</em> of the dataset, not a value that must appear in it.</p>
-<p><strong>Key Theorem (Unbiasedness and Variance of $\bar{X}$).</strong> Suppose $X_1, \dots, X_n$ are independent and identically distributed random variables, each with mean $\mu$ and variance $\sigma^2 < \infty$. Then</p>
-$$\mathbb{E}[\bar{X}] = \mu \qquad \text{and} \qquad \operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n}.$$
-<p><em>Proof sketch.</em> By linearity of expectation, $\mathbb{E}[\bar{X}] = \frac{1}{n}\sum_{i=1}^n \mathbb{E}[X_i] = \mu$. Independence yields $\operatorname{Var}(\bar{X}) = \frac{1}{n^2}\sum_{i=1}^n \operatorname{Var}(X_i) = \sigma^2/n$. $\square$</p>
-<p>The factor $1/n$ in the variance is fundamental: collecting more data shrinks the spread of $\bar{X}$ around $\mu$, which is the quantitative content of the Law of Large Numbers.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, Rational, summation, simplify
-
-# Symbolic sample mean for n observations
-n, i = symbols('n i', positive=True, integer=True)
-x = symbols('x')
-
-# Concrete verification
-data = [62, 75, 81, 68, 74]
-xbar = Rational(sum(data), len(data))
-print("Sample mean:", xbar)          # 72
-print("Unbiasedness holds by linearity of E[·]")</code></pre>
-<p>Running this cell confirms $\bar{x} = 72$ exactly, with no floating-point rounding, and reinforces that the computation reduces to a single rational arithmetic step.</p>
+<p><strong>Definition.</strong> Given sample values $x_1, x_2, \ldots, x_n$, the <strong>sample mean</strong> is</p>
+$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$$
+<p>It serves as a <strong>point estimate</strong> of the population mean $\mu$: a single number that is our best guess for an unknown quantity. Note the distinction: $\mu$ is a fixed <em>parameter</em>, while $\bar{x}$ is a <em>statistic</em> that changes from sample to sample.</p>
+<p>Before the data are collected, the sample mean is therefore a random variable, $\bar{X} = \frac{1}{n}\sum X_i$.</p>
+<p><strong>Theorem.</strong> If $X_1, \ldots, X_n$ are independent draws from a population with mean $\mu$ and finite variance $\sigma^2$, then $E[\bar{X}] = \mu$ and $\operatorname{Var}(\bar{X}) = \sigma^2/n$.</p>
+<p><strong>Proof.</strong> By linearity of expectation,</p>
+$$E[\bar{X}] = \frac{1}{n}\sum_{i=1}^{n} E[X_i] = \frac{n\mu}{n} = \mu$$
+<p>Because the draws are independent, their variances add:</p>
+$$\operatorname{Var}(\bar{X}) = \frac{1}{n^2}\sum_{i=1}^{n} \operatorname{Var}(X_i) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n} \qquad \blacksquare$$
+<p>The first result says $\bar{X}$ is <strong>unbiased</strong>: it does not systematically overshoot or undershoot $\mu$. The second says its typical spread, the <strong>standard error</strong> $\sigma/\sqrt{n}$, shrinks as the sample grows.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Six randomly chosen students report commute times (in minutes): $22, 31, 18, 27, 45, 25$.</p>
+$$\bar{x} = \frac{22+31+18+27+45+25}{6} = \frac{168}{6} = 28$$
+<p>We estimate the mean commute of all students to be 28 minutes. Notice that without the value $45$, the mean would be $123/5 = 24.6$. The sample mean is sensitive to extreme values, so inspect your data for outliers or strong skew.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Suppose commute times have $\sigma = 12$ minutes. How many students must you sample so that the standard error is at most 2 minutes?</p>
+<p><strong>Solution.</strong> Require</p>
+$$\frac{12}{\sqrt{n}} \le 2 \;\Longrightarrow\; \sqrt{n} \ge 6 \;\Longrightarrow\; n \ge 36$$
+<p>You need at least 36 students. To cut the standard error in half again, to 1 minute, you would need $n \ge 144$. <strong>Halving the standard error requires quadrupling the sample size.</strong></p>
+<p>A larger sample does not repair a biased sampling method, however. Surveying 1,000 students in the campus parking lot would precisely estimate the mean commute of students who drive and park there, which may differ greatly from $\mu$ for all students.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch8: Confidence Intervals (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

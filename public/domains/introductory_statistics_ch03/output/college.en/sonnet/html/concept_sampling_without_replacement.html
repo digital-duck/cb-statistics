@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling Without Replacement | Introductory Statistics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sampling-without-replacement">Sampling Without Replacement</h2>
+<p><strong>Sampling without replacement</strong> selects $n$ members from a population of size $N$ so that no member can be chosen twice. Each pick changes what remains, so successive draws are <strong>dependent</strong>. In a <em>simple random sample</em>, every subset of size $n$ is equally likely, with probability $1/\binom{N}{n}$.</p>
+<p>Suppose $K$ members are "successes" and $X$ counts the successes in the sample. Then $X$ follows the <strong>hypergeometric distribution</strong>:</p>
+$$P(X=k)=\frac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}$$
+<p>The numerator counts the ways to choose $k$ successes <em>and</em> $n-k$ failures. With $p=K/N$,</p>
+$$E[X]=np, \qquad \operatorname{Var}(X)=np(1-p)\,\frac{N-n}{N-1}.$$
+<p><strong>Why the mean is $np$:</strong> Let $I_i=1$ if draw $i$ is a success and $0$ otherwise. By symmetry, any particular member is equally likely to occupy position $i$, so $P(I_i=1)=p$. Linearity of expectation gives $E[X]=\sum_{i=1}^n E[I_i]=np$, even though the $I_i$ are dependent.</p>
+<p>The variance does feel the dependence. The <strong>finite population correction</strong> $\frac{N-n}{N-1}$ shrinks it, reaching zero when $n=N$ because a census leaves no uncertainty.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A box holds 20 chips, 4 of them defective. You draw 3. What is the probability that none is defective?</p>
+<p>Multiply conditional probabilities, updating the box after each draw:</p>
+$$P(X=0)=\frac{16}{20}\cdot\frac{15}{19}\cdot\frac{14}{18}=\frac{28}{57}\approx 0.491$$
+<p>With replacement, the answer would be $(0.8)^3=0.512$. Removing a good chip makes the next good chip slightly less likely.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>An inspector receives 50 parts, 5 of which are defective. What is the smallest sample giving at least a 50% chance of finding a defect?</p>
+<p><strong>Strategy:</strong> use the complement. We need the probability of missing every defect to be at most $0.5$:</p>
+$$P(X=0)=\prod_{i=0}^{n-1}\frac{45-i}{50-i}\le 0.5$$
+<p>Each new factor updates the previous result:</p>
+<p>| $n$ | 5 | 6 | 7 | |---|---|---|---| | $P(X=0)$ | 0.577 | 0.513 | 0.454 |</p>
+<p>The inspector needs $n=7$ parts, which gives a detection probability of about $0.546$.</p>
+<p><strong>Your turn:</strong> In the 20-chip box, find $P(X=1)$ for three draws. Check that you get $8/19\approx 0.421$. Then compute $\operatorname{Var}(X)$ and compare it with the with-replacement value, $np(1-p)=0.48$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

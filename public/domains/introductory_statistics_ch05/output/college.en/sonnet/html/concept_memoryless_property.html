@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoryless Property | Introductory Statistics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="memoryless-property">Memoryless Property</h2>
+<p><strong>Definition.</strong> A nonnegative random variable $X$ is <strong>memoryless</strong> if, for all $r, t \ge 0$,</p>
+$$P(X > r + t \mid X > r) = P(X > t).$$
+<p>If $X$ is a waiting time and you have already waited $r$ units, the chance of waiting at least $t$ more is the same as if you had just started.</p>
+<p><strong>Theorem.</strong> If $X \sim \text{Exponential}(\lambda)$, then $X$ is memoryless.</p>
+<p><strong>Proof.</strong> The survival function is $P(X > x) = e^{-\lambda x}$ for $x \ge 0$. The event $\{X > r+t\}$ is contained in $\{X > r\}$, so</p>
+$$P(X > r+t \mid X > r) = \frac{P(X > r+t)}{P(X > r)} = \frac{e^{-\lambda(r+t)}}{e^{-\lambda r}} = e^{-\lambda t} = P(X > t). \qquad \blacksquare$$
+<p>The converse also holds. Writing $S(x) = P(X > x)$, memorylessness says $S(r+t) = S(r)S(t)$. The only nonzero survival functions satisfying this equation are $S(x) = e^{-\lambda x}$ with $\lambda > 0$. Thus the exponential is the <em>only</em> continuous memoryless distribution on $[0, \infty)$. Among discrete distributions, the geometric has the analogous property.</p>
+<p><strong>Worked example.</strong> A component's lifetime is exponential with mean 5 years, so $\lambda = 0.2$ per year. It has already worked for 3 years. What is the probability it lasts at least 4 more?</p>
+$$P(X > 7 \mid X > 3) = P(X > 4) = e^{-0.2(4)} = e^{-0.8} \approx 0.449$$
+<p>A brand-new component has the same probability of lasting 4 years. The model therefore assumes no wear and tear. It may suit failures caused by random shocks, but not parts that steadily degrade, such as brake pads.</p>
+<p><strong>Problem-solving application.</strong> Two tellers are busy serving Ana and Ben, and you are next in line. Service times are independent $\text{Exponential}(\lambda)$ variables. What is the probability you are the last of the three to leave?</p>
+<li>One of the current customers finishes first. Say it is Ana, and you take that teller.</li>
+<li>Ben has already been served for some time, but by memorylessness, Ben's <em>remaining</em> time is still $\text{Exponential}(\lambda)$.</li>
+<li>Your service time is also $\text{Exponential}(\lambda)$, independent of Ben's remaining time.</li>
+<li>By symmetry, each of you is equally likely to finish first.</li>
+<p>So the probability you leave last is $\tfrac{1}{2}$, with no integration required.</p>
+<p><strong>Strategy.</strong> When a problem involves an exponential clock that is already running, restart it at the present moment. For example, the expected total lifetime given survival past $r$ is</p>
+$$E[X \mid X > r] = r + \frac{1}{\lambda}.$$
+<p>For the 3-year-old component, this is $3 + 5 = 8$ years.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

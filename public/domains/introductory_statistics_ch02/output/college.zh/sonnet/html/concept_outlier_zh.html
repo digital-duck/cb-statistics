@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outlier | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="outlier">Outlier</h2>
+<p><strong>离群值</strong>（outlier，也称异常值或极端值）是明显偏离数据整体模式的观测值。"明显"需要可操作的判别标准，最常用的是 <strong>1.5×IQR 准则</strong>。设 $Q_1$、$Q_3$ 为第一、第三四分位数，$\text{IQR}=Q_3-Q_1$，若观测值 $x$ 满足</p>
+$$x<Q_1-1.5\,\text{IQR}\quad\text{或}\quad x>Q_3+1.5\,\text{IQR},$$
+<p>则将其标记为离群值。这是一种筛查约定，而非定理：被标记的值值得调查，但未必是错误。</p>
+<h3 id="例题">例题</h3>
+<p>某班9名学生的通勤时间（分钟）为：</p>
+$$12,\ 14,\ 15,\ 15,\ 16,\ 17,\ 18,\ 19,\ 45$$
+<p>中位数为 $16$。去掉中位数后，取前后两半各自的中位数，得 $Q_1=14.5$，$Q_3=18.5$，故 $\text{IQR}=4$。两道"围栏"为 $14.5-6=8.5$ 和 $18.5+6=24.5$。由于 $45>24.5$，<strong>45 是离群值</strong>。</p>
+<p>它的影响有多大？</p>
+<p>| | 均值 | 中位数 | |---|---|---| | 含 45 | 19 | 16 | | 不含 45 | 15.75 | 15.5 |</p>
+<p>均值变化了 $3.25$，中位数仅变化 $0.5$。可见中位数对离群值具有<strong>稳健性</strong>（resistance），而均值没有。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题1：</strong> 若最大值记为 $x$（$x\ge 19$），$x$ 取何值时会被判为离群值？</p>
+<p><strong>解：</strong> 只要 $x\ge 19$，$Q_1$ 和 $Q_3$ 就不变，因此条件为 $x>24.5$。</p>
+<p><strong>问题2：</strong> 改用"$|z|>3$"准则，45 还算离群值吗？</p>
+<p><strong>解：</strong> 样本标准差 $s\approx 9.97$，故</p>
+$$z=\frac{45-19}{9.97}\approx 2.61<3.$$
+<p>按此准则，45 未被标记。原因是离群值本身抬高了均值和标准差，从而"掩盖"了自己。事实上，可以证明（Samuelson 不等式）任何样本都满足</p>
+$$\max_i |z_i|\le \frac{n-1}{\sqrt{n}}.$$
+<p>当 $n=9$ 时，上界为 $8/3\approx 2.67$，所以无论最大值多么极端，$|z|>3$ 都<strong>永远无法</strong>触发。因此，小样本应优先使用 IQR 准则。</p>
+<p><strong>处理建议：</strong> 发现离群值后，先核查是否为录入或测量错误。若数值真实（例如该学生确实住得很远），不应仅因它"不好看"而删除；可同时报告含与不含该值的结果，或改用中位数与 IQR 描述数据。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

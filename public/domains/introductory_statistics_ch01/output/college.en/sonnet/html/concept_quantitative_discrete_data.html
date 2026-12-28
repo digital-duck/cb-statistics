@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative Discrete Data | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantitative-discrete-data">Quantitative Discrete Data</h2>
+<p><strong>Definition.</strong> <em>Quantitative discrete data</em> are numerical values that usually come from <strong>counting</strong>, and whose set of possible values is finite or countably infinite. Examples include the number of siblings you have ($0, 1, 2, \dots$) or the number of emails received in a day. The values can be listed one at a time, with gaps between them: a household can have 2 or 3 cars, but not 2.4.</p>
+<p>Discrete values need not be whole numbers. Shoe sizes $7, 7.5, 8$ are discrete because no size exists between neighboring steps. By contrast, <strong>continuous</strong> data, such as foot length, come from measuring and can take any value in an interval.</p>
+<p>For $n$ observations with distinct values $x_1, \dots, x_k$, let $f_i$ be the <strong>frequency</strong> (count) of $x_i$. Then</p>
+$$\sum_{i=1}^{k} f_i = n, \qquad \text{relative frequency} = \frac{f_i}{n}, \qquad \bar{x} = \frac{1}{n}\sum_{i=1}^{k} x_i f_i.$$
+<p>The mean $\bar{x}$ does not have to be a possible data value.</p>
+<p><strong>Worked example.</strong> A student records the number of pets owned by 20 classmates.</p>
+<p>| Pets $x_i$ | 0 | 1 | 2 | 3 | 4 | |---|---|---|---|---|---| | Frequency $f_i$ | 5 | 7 | 4 | 3 | 1 |</p>
+<p><em>What proportion own at least 2 pets?</em> "At least 2" includes 2, 3, and 4:</p>
+$$\frac{4+3+1}{20} = 0.40.$$
+<p><em>What is the mean?</em></p>
+$$\bar{x} = \frac{0(5)+1(7)+2(4)+3(3)+4(1)}{20} = \frac{28}{20} = 1.4.$$
+<p>No one owns 1.4 pets; the value describes the average over the group.</p>
+<p><em>What is the median?</em> With $n = 20$, average the 10th and 11th ordered values. Positions 1–5 are 0s and positions 6–12 are 1s, so the median is $1$.</p>
+<p><strong>Problem-solving application.</strong> A help desk logs the number of tickets arriving each hour over 50 hours:</p>
+<p>| Tickets | 0 | 1 | 2 | 3 | 4 | |---|---|---|---|---|---| | Hours | 4 | 11 | 18 | $a$ | $b$ |</p>
+<p>The mean is $2.14$. Find $a$ and $b$.</p>
+<p><em>Strategy:</em> use the two facts every frequency table satisfies, the total count and the total of all values.</p>
+<p>Total hours:</p>
+$$4 + 11 + 18 + a + b = 50 \implies a + b = 17.$$
+<p>Total tickets is $n\bar{x} = 50(2.14) = 107$:</p>
+$$11 + 36 + 3a + 4b = 107 \implies 3a + 4b = 60.$$
+<p>Substituting $a = 17 - b$ gives $51 + b = 60$, so $b = 9$ and $a = 8$.</p>
+<p><em>Check:</em> both are nonnegative integers, as counts must be. A fractional or negative answer would signal an error or inconsistent data.</p>
+<p><em>Decision:</em> if one technician can handle at most 2 tickets per hour, demand exceeds capacity in $(8+9)/50 = 34\%$ of hours. The mean of $2.14$ alone would not reveal this; you need the full distribution.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

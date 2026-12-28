@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumulative Distribution Function | Introductory Statistics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cumulative-distribution-function">Cumulative Distribution Function</h2>
+<p><strong>定义。</strong> 随机变量 $X$ 的<strong>累积分布函数</strong>（CDF）定义为</p>
+$$F(x)=P(X\le x),\qquad x\in\mathbb{R}.$$
+<p>若 $X$ 是连续型随机变量，概率密度函数（pdf）为 $f$，则 $F(x)$ 就是密度曲线下 $x$ 左侧的面积：</p>
+$$F(x)=\int_{-\infty}^{x} f(t)\,dt.$$
+<p>任何 CDF 都满足：</p>
+<li>单调不减；</li>
+<li>$\lim_{x\to-\infty}F(x)=0$，$\lim_{x\to\infty}F(x)=1$；</li>
+<li>右连续。</li>
+<p>由此可得区间概率公式 $P(a<X\le b)=F(b)-F(a)$。对连续型变量，单点概率为零，故端点是否取等号不影响结果。此外，由微积分基本定理，在 $f$ 的连续点处有 $F'(x)=f(x)$：<strong>积分 pdf 得到 CDF，对 CDF 求导还原 pdf。</strong></p>
+<p><strong>例题。</strong> 设某零件寿命 $X$（单位：年）的密度为 $f(x)=0.5e^{-0.5x}$（$x\ge 0$），$x<0$ 时 $f(x)=0$。</p>
+<p>当 $x\ge 0$ 时，</p>
+$$F(x)=\int_0^x 0.5e^{-0.5t}\,dt=1-e^{-0.5x},$$
+<p>当 $x<0$ 时，$F(x)=0$。于是：</p>
+<li>一年内失效：$P(X\le 1)=F(1)=1-e^{-0.5}\approx 0.393$</li>
+<li>寿命超过 3 年：$P(X>3)=1-F(3)=e^{-1.5}\approx 0.223$</li>
+<li>寿命在 1 到 3 年之间：$F(3)-F(1)\approx 0.777-0.393=0.384$</li>
+<p><strong>解题应用。</strong> 厂家希望保修期内的返修率不超过 $10\%$，保修期 $w$ 最长可定为多久？</p>
+<p>这是一个“反向问题”：已知概率，求 $x$ 值（即分位数）。要求 $F(w)\le 0.10$：</p>
+$$1-e^{-0.5w}\le 0.10 \;\Longrightarrow\; e^{-0.5w}\ge 0.90 \;\Longrightarrow\; w\le -2\ln 0.90\approx 0.211.$$
+<p>因此保修期最长约为 $0.211$ 年，即约 $2.5$ 个月。</p>
+<p><strong>解题策略：</strong></p>
+<li>先写出完整的分段 $F(x)$；</li>
+<li>将问题翻译成“左侧面积”：“至多”用 $F(x)$，“超过”用 $1-F(x)$，“介于”用两者之差；</li>
+<li>若题目给定概率、要求临界值，则解方程 $F(x)=p$。</li>
+<p><strong>自测：</strong> 本例的寿命中位数是多少？令 $F(m)=0.5$，可得 $m=2\ln 2\approx 1.39$ 年。它小于均值 $2$ 年，反映了该分布的右偏特征。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

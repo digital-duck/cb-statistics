@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slope And Y Intercept | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="slope-and-y-intercept">Slope And Y Intercept</h2>
+<p><strong>Definition.</strong> A linear function has the form $y = a + bx$.</p>
+<li>The <strong>y-intercept</strong> $a$ is the value of $y$ when $x = 0$. The line crosses the y-axis at $(0, a)$.</li>
+<li>The <strong>slope</strong> $b$ is the change in $y$ per unit change in $x$. For any two points with $x_1 \neq x_2$:</li>
+$$b = \frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}$$
+<p><strong>Why the slope is constant.</strong> Both points satisfy $y = a + bx$, so</p>
+$$\frac{y_2 - y_1}{x_2 - x_1} = \frac{(a + bx_2) - (a + bx_1)}{x_2 - x_1} = \frac{b(x_2 - x_1)}{x_2 - x_1} = b.$$
+<p>The result does not depend on which points you choose. If $b > 0$, the line rises from left to right; if $b < 0$, it falls; if $b = 0$, it is horizontal. A larger $|b|$ means a steeper line on the same axes. A vertical line $x = c$ has undefined slope and cannot be written as $y = a + bx$.</p>
+<p><strong>Worked example.</strong> Find the line through $(2, 11)$ and $(6, 23)$.</p>
+<li>Compute the slope: $b = \dfrac{23 - 11}{6 - 2} = 3$.</li>
+<li>Substitute one point: $11 = a + 3(2)$, so $a = 5$.</li>
+<li>Write the equation: $y = 5 + 3x$.</li>
+<li>Check the other point: $5 + 3(6) = 23$. ✓</li>
+<p><strong>Problem-solving application.</strong> A candle burns at a constant rate. It is 18 cm tall after 2 hours and 12 cm tall after 5 hours. How tall was it originally, and when will it burn out?</p>
+<p>Let $x$ be time in hours and $y$ be height in centimeters. The data give the points $(2, 18)$ and $(5, 12)$, so</p>
+$$b = \frac{12 - 18}{5 - 2} = -2 \text{ cm/hour}.$$
+<p>Then $18 = a + (-2)(2)$, which gives $a = 22$. The model is $y = 22 - 2x$.</p>
+<li><strong>Original height:</strong> the intercept shows the candle started at 22 cm.</li>
+<li><strong>Burnout time:</strong> set $y = 0$. Then $0 = 22 - 2x$, so $x = 11$ hours.</li>
+<p>The model makes physical sense only for $0 \le x \le 11$, since height cannot be negative.</p>
+<p><strong>Strategy.</strong> Identify the variables, find $b$ with its units ($y$-units per $x$-unit), solve for $a$, and then interpret both in context.</p>
+<p><strong>Try it.</strong> A taxi fare is \$10 for 3 km and \$18 for 7 km. Assuming the fare is linear, find the starting fee and the cost per kilometer. (Answer: \$4 and \$2 per km.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative Discrete Data | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantitative-discrete-data">Quantitative Discrete Data</h2>
+<p><strong>定量离散数据</strong>（quantitative discrete data）是通过<strong>计数</strong>得到的数值数据，只能取某些特定的、彼此分隔的值。例如一个家庭的子女数可以是 $0,1,2,\dots$，但不可能是 $2.4$。用数学语言说，其可能取值的集合是有限的或可数无限的：$\{x_1,x_2,x_3,\dots\}$。</p>
+<p>判断时可依次问两个问题：</p>
+<li>数值是否表示数量，对它做算术运算是否有意义？（邮政编码虽由数字组成，却属于定性数据。）</li>
+<li>它是数出来的，还是量出来的？身高、时间等测量值可在某区间内任意取值，属于<strong>连续数据</strong>。</li>
+<p>若取值 $x_i$ 出现了 $f_i$ 次，总观测数为 $n=\sum f_i$，则其<strong>相对频率</strong>与<strong>均值</strong>为</p>
+$$p_i=\frac{f_i}{n},\qquad \bar{x}=\frac{\sum x_i f_i}{n}=\sum x_i p_i$$
+<h3 id="例题">例题</h3>
+<p>调查 20 名学生的兄弟姐妹人数：</p>
+<p>| 人数 $x_i$ | 0 | 1 | 2 | 3 | 4 | |---|---|---|---|---|---| | 频数 $f_i$ | 5 | 8 | 4 | 2 | 1 |</p>
+<p><strong>均值：</strong></p>
+$$\bar{x}=\frac{0(5)+1(8)+2(4)+3(2)+4(1)}{20}=\frac{26}{20}=1.3$$
+<p><strong>中位数：</strong> 累积频数依次为 $5,13,\dots$，第 10 和第 11 个观测值都是 $1$，故中位数为 $1$。</p>
+<p><strong>至少有 2 个兄弟姐妹的比例：</strong> $(4+2+1)/20=0.35$。</p>
+<p>注意：数据是离散的，但均值 $1.3$ 不必是可能的取值。它描述的是整体的平均水平，不应擅自四舍五入为 $1$。</p>
+<h3 id="解题应用-还原缺失的频数">解题应用：还原缺失的频数</h3>
+<p><strong>问题：</strong> 某商店记录了 30 天内每天的退货件数。0 件有 12 天，3 件有 3 天，1 件和 2 件的天数缺失。已知日均退货量为 $1.0$ 件，求缺失的频数。</p>
+<p><strong>思路：</strong> 设 1 件和 2 件的天数分别为 $a$、$b$，利用“总天数”和“总件数”两个条件列方程。</p>
+$$12+a+b+3=30\;\Rightarrow\; a+b=15$$
+$$\frac{0(12)+1(a)+2(b)+3(3)}{30}=1.0\;\Rightarrow\; a+2b=21$$
+<p>解得 $a=9$，$b=6$。</p>
+<p><strong>检验：</strong> 频数必须是非负整数，且总和为 $12+9+6+3=30$，符合要求。如果解出 $a=8.5$，就说明题目数据或计算有误，因为“天数”本身也是计数结果。</p>
+<p><strong>练习：</strong> 若再增加一天，当天退货 5 件，新的均值是多少？中位数会改变吗？（提示：原总件数为 $30$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

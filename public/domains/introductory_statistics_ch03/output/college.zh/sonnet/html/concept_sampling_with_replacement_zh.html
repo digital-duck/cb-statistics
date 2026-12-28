@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling With Replacement | Introductory Statistics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="有放回抽样">有放回抽样</h2>
+<p><strong>定义。</strong> 从含 $N$ 个个体的总体中抽取 $n$ 次，每次抽出后记录结果，<strong>放回</strong>总体，再进行下一次抽取。若每次都是均匀随机抽取，则：</p>
+<li>每次抽到任一指定个体的概率恒为 $1/N$；</li>
+<li>各次抽取<strong>相互独立</strong>；</li>
+<li>全部 $N^n$ 个有序样本等可能，同一个体可以重复出现。</li>
+<p>设总体中具有某特征的个体比例为 $p$，$X$ 为样本中具有该特征的次数，则 $X$ 服从二项分布 $X\sim B(n,p)$：</p>
+$$P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\quad k=0,1,\dots,n$$
+<p>这是因为任一含 $k$ 次"成功"的特定顺序，由独立性知其概率为 $p^k(1-p)^{n-k}$，而这样的顺序共有 $\binom{n}{k}$ 种。由此可得 $E[X]=np$，$\mathrm{Var}(X)=np(1-p)$。</p>
+<h3 id="例题">例题</h3>
+<p>袋中有 3 个红球和 2 个蓝球，有放回地抽 3 次。求恰好抽到 2 次红球的概率。</p>
+<p><strong>解：</strong> 每次抽到红球的概率都是 $p=0.6$，故</p>
+$$P(X=2)=\binom{3}{2}(0.6)^2(0.4)=0.432$$
+<p>若改为<strong>无放回</strong>抽样，各次抽取不再独立，概率变为 $\dfrac{\binom{3}{2}\binom{2}{1}}{\binom{5}{3}}=0.6$。解题时必须先判断是否放回。</p>
+<h3 id="问题求解应用-自助法-bootstrap">问题求解应用：自助法（Bootstrap）</h3>
+<p>统计学中的自助法，是从 $n$ 个数据中有放回地抽取 $n$ 次，组成一个新样本。<strong>问题：</strong> 一个新样本平均包含多少个不同的原始数据？</p>
+<p><strong>第一步：</strong> 考虑某个指定数据。它单次未被抽中的概率为 $1-\frac1n$；由独立性，$n$ 次都未被抽中的概率为 $\left(1-\frac1n\right)^n$。</p>
+<p><strong>第二步：</strong> 设指示变量 $I_i$：第 $i$ 个数据出现时取 1，否则取 0。由期望的线性性（不要求各 $I_i$ 独立）：</p>
+$$E\left[\sum_{i=1}^n I_i\right]=n\left[1-\left(1-\frac1n\right)^n\right]$$
+<p><strong>第三步：</strong> 当 $n\to\infty$ 时，$\left(1-\frac1n\right)^n\to e^{-1}$，因此不同数据所占比例的期望趋于 $1-e^{-1}\approx 63.2\%$。</p>
+<p>例如 $n=10$ 时，期望约有 $10(1-0.9^{10})\approx 6.51$ 个不同数据。</p>
+<p><strong>练习：</strong> 从 $1$ 到 $10$ 中有放回地抽 4 个数，至少出现一次重复的概率是多少？（提示：先求补事件。答案：$1-\dfrac{10\cdot9\cdot8\cdot7}{10^4}=0.496$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch3: Probability Topics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,27 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="standard-error-diff-means">Standard Error Diff Means</h2>
-<p><strong>Definition.</strong> Let $X_1, X_2, \ldots, X_{n_1}$ be an independent random sample from a population with mean $\mu_1$ and variance $\sigma_1^2$, and let $Y_1, Y_2, \ldots, Y_{n_2}$ be an independent random sample from a second population with mean $\mu_2$ and variance $\sigma_2^2$. The <em>standard error of the difference of sample means</em> is the standard deviation of the sampling distribution of $\bar{X} - \bar{Y}$, defined as</p>
-$$\mathrm{SE}_{\bar{X}-\bar{Y}} = \sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}.$$
-<p>When the population variances are unknown, they are replaced by the sample variances $s_1^2$ and $s_2^2$, giving the estimated standard error</p>
-$$\widehat{\mathrm{SE}}_{\bar{X}-\bar{Y}} = \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}.$$
-<p><strong>Worked Example.</strong> A nutritionist records the daily calcium intake (mg) for two independent groups. Group A ($n_1 = 40$) has $\bar{x} = 950$, $s_1 = 120$; Group B ($n_2 = 35$) has $\bar{y} = 870$, $s_2 = 95$. The estimated standard error of the difference $\bar{X} - \bar{Y}$ is</p>
-$$\widehat{\mathrm{SE}} = \sqrt{\frac{120^2}{40} + \frac{95^2}{35}} = \sqrt{\frac{14400}{40} + \frac{9025}{35}} = \sqrt{360 + 257.86} \approx 24.85 \text{ mg}.$$
-<p>The observed difference is $950 - 870 = 80$ mg, so the standardised test statistic is approximately $t = 80 / 24.85 \approx 3.22$, indicating a statistically significant gap.</p>
-<p><strong>Key Theorem.</strong> If both samples are drawn from normal populations, then $\bar{X} - \bar{Y}$ is exactly normally distributed. By independence and linearity of variance,</p>
-$$\operatorname{Var}(\bar{X} - \bar{Y}) = \operatorname{Var}(\bar{X}) + \operatorname{Var}(\bar{Y}) = \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}.$$
-<p>Taking the square root yields $\mathrm{SE}_{\bar{X}-\bar{Y}}$. When normality is not assumed, the Central Limit Theorem guarantees that $\bar{X} - \bar{Y}$ is approximately normal for large $n_1, n_2$, preserving the formula's practical validity.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, sqrt, Rational, N
-
-s1, s2 = 120, 95
-n1, n2 = 40, 35
-se = sqrt(Rational(s1**2, n1) + Rational(s2**2, n2))
-print("Exact SE:", se)
-print("Numeric SE:", N(se, 6))</code></pre>
-<p>Running this cell confirms $\widehat{\mathrm{SE}} \approx 24.85$ and demonstrates that SymPy preserves exact rational arithmetic before numerical evaluation, a useful habit when precision matters.</p>
+<p>The <strong>standard error of the difference between two sample means</strong> estimates how much $\bar{x}_1 - \bar{x}_2$ would typically vary if you repeatedly drew new samples. For two independent random samples with sizes $n_1, n_2$ and sample standard deviations $s_1, s_2$:</p>
+$$SE_{\bar{x}_1-\bar{x}_2}=\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}$$
+<p><strong>Why variances add.</strong> For independent random variables, $\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$. Since each sample mean has variance $\sigma_i^2/n_i$,</p>
+$$\operatorname{Var}(\bar{X}_1-\bar{X}_2)=\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}$$
+<p>The population values $\sigma_i$ are usually unknown, so we substitute $s_i$ and take the square root. Notice that the variances add even though the means are subtracted: uncertainty from both samples accumulates.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Two independent groups of students use different study methods.</p>
+<p>| Group | $n$ | $\bar{x}$ | $s$ | |---|---|---|---| | A | 36 | 78 | 9 | | B | 49 | 74 | 14 |</p>
+$$SE=\sqrt{\frac{9^2}{36}+\frac{14^2}{49}}=\sqrt{2.25+4}=2.5$$
+<p>The observed difference is $78-74=4$ points, and the estimated typical sampling variation in such a difference is about $2.5$ points.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Is the difference convincing?</strong> To test $H_0:\mu_A=\mu_B$, standardize the difference:</p>
+$$t=\frac{(78-74)-0}{2.5}=1.6$$
+<p>Welch's method gives about $82$ degrees of freedom, so the 95% critical value is $t^*\approx 1.99$. The confidence interval is</p>
+$$4 \pm 1.99(2.5) \approx (-1.0,\ 9.0)$$
+<p>The interval contains $0$, so these data do not establish a difference at the 5% level. They also do not show that the methods are equal, since gains as large as 9 points remain plausible.</p>
+<p><strong>How large should a follow-up study be?</strong> Suppose you want $SE\le 1.5$ with $n$ students per group, using the current $s$ values as planning estimates:</p>
+$$\sqrt{\frac{81+196}{n}}\le 1.5 \quad\Longrightarrow\quad n\ge \frac{277}{2.25}\approx 123.1$$
+<p>You need at least $124$ students per group.</p>
+<p><strong>Check before using the formula.</strong> The two samples must be independent. For paired data, such as before-and-after scores from the same students, compute each student's difference and use $s_d/\sqrt{n}$ instead.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch10: Hypothesis Testing with Two Samples (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test For Homogeneity | Introductory Statistics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="test-for-homogeneity">Test For Homogeneity</h2>
+<p><strong>定义</strong>：卡方齐性检验（chi-square test for homogeneity）用于判断两个或多个总体在同一个分类变量上的分布是否相同。做法是从每个总体中<strong>分别独立抽样</strong>，将频数整理成 $r$ 行（总体）、$c$ 列（类别）的列联表。</p>
+<li>$H_0$：各总体中每一类别的比例都相同。</li>
+<li>$H_a$：至少有一个类别的比例在某些总体间不同。</li>
+<p>若 $H_0$ 成立，应合并所有样本来估计共同比例，因此期望频数与检验统计量为</p>
+$$E_{ij}=\frac{(\text{第 }i\text{ 行合计})(\text{第 }j\text{ 列合计})}{n},\qquad \chi^2=\sum_{i=1}^{r}\sum_{j=1}^{c}\frac{(O_{ij}-E_{ij})^2}{E_{ij}}$$
+<p><strong>定理（大样本近似）</strong>：当 $H_0$ 成立、抽样独立且样本足够大时，$\chi^2$ 近似服从自由度为 $(r-1)(c-1)$ 的卡方分布。自由度可这样理解：$r$ 个分布共有 $r(c-1)$ 个自由比例，估计共同分布用去 $c-1$ 个，剩下 $(r-1)(c-1)$ 个。<strong>比较两个总体时</strong>，$df=c-1$，即列数减一。</p>
+<p>常用条件：随机抽样；不放回抽样时，样本量不超过总体的 $10\%$；所有期望频数至少为 $5$。</p>
+<h3 id="例题">例题</h3>
+<p>从两所学校分别随机抽取学生，调查上学方式（括号内为期望频数）：</p>
+<p>| | 步行 | 公交 | 汽车 | 合计 | |---|---|---|---|---| | 甲校 | 30 (20) | 50 (53.33) | 20 (26.67) | 100 | | 乙校 | 30 (40) | 110 (106.67) | 60 (53.33) | 200 | | 合计 | 60 | 160 | 80 | 300 |</p>
+<p>逐格计算并求和：</p>
+$$\chi^2\approx 5+0.208+1.667+2.5+0.104+0.833=10.31$$
+<p>此处 $df=2$，$p\approx 0.0058<0.05$，故拒绝 $H_0$：有充分证据表明两校学生的上学方式分布不同。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>找出差异来源</strong>：步行一列贡献了 $5+2.5=7.5$，约占总值的 $73\%$。甲校步行比例为 $30\%$，乙校仅 $15\%$，这是差异的主要来源。</p>
+<p><strong>分析样本量的影响</strong>：若各格比例不变，两校样本量同时乘以 $k$，则 $O$ 与 $E$ 都乘以 $k$，所以 $\chi^2=10.31k$。在 $\alpha=0.05$ 下，临界值为 $5.991$，要显著需 $k>0.581$。可见同样的比例差异，样本较小时可能无法被检测出来。因此，“不拒绝 $H_0$”并不证明各分布相同。</p>
+<p><strong>辨别检验类型</strong>：齐性检验是从多个总体分别抽样，比较分布；独立性检验是从一个总体抽取一个样本，记录两个变量，判断它们是否相关。两者计算相同，但假设与结论的表述不同。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch11: The Chi-Square Distribution (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

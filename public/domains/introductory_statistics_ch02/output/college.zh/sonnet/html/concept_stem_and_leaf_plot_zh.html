@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stem And Leaf Plot | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stem-and-leaf-plot">Stem And Leaf Plot</h2>
+<p><strong>茎叶图</strong>（stem-and-leaf plot）把每个数据拆成"茎"和"叶"两部分：叶通常是最后一位数字，茎是它前面的所有数字。茎从小到大纵向排列，每个茎右侧的叶也按升序排列。例如 $47$ 的茎是 $4$，叶是 $7$。</p>
+<p>它既能像直方图那样显示分布形状，又保留了每个原始数值，适合小型数据集。作图时要注意：</p>
+<li>重复的数据要重复记录；</li>
+<li>中间没有数据的茎也要保留，以免掩盖间隙；</li>
+<li>必须附上图例（key），说明茎叶代表的数值。</li>
+<h3 id="例题">例题</h3>
+<p>A 班 12 名学生某次测验的成绩（满分 60）为： $23, 31, 27, 45, 38, 23, 52, 36, 41, 29, 34, 47$</p>
+<p>按十位分茎、个位作叶，并将叶排序：</p>
+<pre><code>茎 | 叶
+ 2 | 3 3 7 9
+ 3 | 1 4 6 8
+ 4 | 1 5 7
+ 5 | 2
+图例：4 | 7 表示 47 分</code></pre>
+<p>由图可以直接读出：</p>
+<li><strong>众数</strong>：$23$。</li>
+<li><strong>极差</strong>：$52-23=29$。</li>
+<li><strong>中位数</strong>：$n=12$，取第 6 和第 7 个数的平均值，即 $\dfrac{34+36}{2}=35$。</li>
+<li><strong>形状</strong>：数据集中在低分段，高分端拖尾，略呈右偏。</li>
+<h3 id="解题应用-比较两组数据">解题应用：比较两组数据</h3>
+<p><strong>问题</strong>：B 班 12 人的成绩如下图右侧所示。哪个班表现更好？哪个班成绩更稳定？</p>
+<p><strong>背靠背茎叶图</strong>让两组数据共用一列茎。注意左侧的叶要<strong>从茎向外</strong>递增：</p>
+<pre><code>   A 班叶 | 茎 | B 班叶
+  9 7 3 3 | 2 |
+  8 6 4 1 | 3 | 5 8 9
+    7 5 1 | 4 | 2 4 6 8
+        2 | 5 | 1 3 5 7
+          | 6 | 0
+图例：1 | 4 | 2 表示 A 班 41 分，B 班 42 分</code></pre>
+<p><strong>分析</strong>：B 班第 6、7 个数为 $46$ 和 $48$，故中位数为 $47$，比 A 班的 $35$ 高 $12$ 分。B 班极差为 $60-35=25$，小于 A 班的 $29$。</p>
+<p><strong>结论</strong>：B 班整体成绩更高；按极差衡量，B 班也略为稳定。由于极差只取决于两个端点，若要更可靠地比较离散程度，可进一步计算四分位距。</p>
+<p><strong>练习</strong>：若 A 班新增一名成绩为 $58$ 分的学生，中位数和极差各变为多少？（答案：$n=13$，中位数是第 7 个数 $36$；极差为 $58-23=35$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

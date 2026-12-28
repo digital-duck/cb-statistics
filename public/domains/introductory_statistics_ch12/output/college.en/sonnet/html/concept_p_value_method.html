@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P Value Method | Introductory Statistics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="p-value-method">P Value Method</h2>
+<p><strong>Definition.</strong> The p-value method tests whether a sample correlation $r$, based on $n$ pairs, gives evidence of a linear relationship in the population, whose correlation is $\rho$. The usual hypotheses are $H_0:\rho=0$ and $H_a:\rho\neq 0$. If $H_0$ is true, and the pairs are a random sample from a population where $y$ is normally distributed about a line with constant spread, then</p>
+$$t=\frac{r\sqrt{n-2}}{\sqrt{1-r^2}}$$
+<p>follows a t-distribution with $n-2$ degrees of freedom. The <strong>p-value</strong> is the probability, assuming $H_0$, of getting a $t$ at least as extreme as the one observed. For a two-tailed test,</p>
+$$p = 2\,P\big(T_{n-2}\ge |t|\big).$$
+<p>If $p\le\alpha$, reject $H_0$: $r$ is significant. If $p>\alpha$, fail to reject $H_0$.</p>
+<p><strong>Worked example.</strong> A student records study hours and exam scores for $n=11$ classmates and finds $r=0.70$. Test at $\alpha=0.05$.</p>
+<li>The degrees of freedom are $11-2=9$.</li>
+<li>The test statistic is $t=\dfrac{0.70\sqrt{9}}{\sqrt{1-0.49}}\approx 2.94$.</li>
+<li>Using technology (for example, <code>2*tcdf(2.94, 1E99, 9)</code> on a TI-84), $p\approx 0.016$.</li>
+<li>Since $0.016\le 0.05$, reject $H_0$.</li>
+<p>There is significant evidence of a linear relationship between study hours and scores. This does <em>not</em> show that studying caused the higher scores. At $\alpha=0.01$, the same data would not be significant, so choose $\alpha$ before looking at the results.</p>
+<p><strong>Problem-solving application.</strong> How large must $r$ be to count as significant? It depends on $n$. Suppose two studies each find $r=0.50$, and both are tested at $\alpha=0.05$.</p>
+<p>| Study | $n$ | $t$ | p-value | Decision | |---|---|---|---|---| | A | 10 | $\dfrac{0.5\sqrt{8}}{\sqrt{0.75}}\approx 1.63$ | $\approx 0.14$ | Fail to reject $H_0$ | | B | 40 | $\dfrac{0.5\sqrt{38}}{\sqrt{0.75}}\approx 3.56$ | $\approx 0.001$ | Reject $H_0$ |</p>
+<p>The correlation is identical, but the larger sample makes it much harder to explain by chance. When solving problems:</p>
+<li>Plot the data first. A significant $r$ is misleading if the pattern is curved or driven by an outlier.</li>
+<li>Separate <em>significance</em> from <em>strength</em>. With very large $n$, even a weak $r$ can be significant.</li>
+<li>Do not read $p$ as the probability that $H_0$ is true.</li>
+<li>Treat "fail to reject" as insufficient evidence, not proof that $\rho=0$.</li>
+<p><strong>Try it:</strong> For $r=-0.60$ and $n=18$, you should get $t=-3.00$ with 16 degrees of freedom and $p\approx 0.008$, a significant negative correlation at $\alpha=0.01$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

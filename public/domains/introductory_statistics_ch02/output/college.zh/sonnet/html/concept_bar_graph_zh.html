@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bar Graph | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bar-graph">Bar Graph</h2>
+<p><strong>定义。</strong> 条形图（bar graph）用一组彼此分开的矩形条比较不同<strong>类别</strong>的数据。条形可以竖直或水平放置，宽度相同，条与条之间留有间隔。一个轴列出类别，另一个数值轴表示频数、百分比或其他量。当数值轴从 $0$ 开始且刻度均匀时，条形长度与数值成正比：</p>
+$$\frac{h_A}{h_B}=\frac{v_A}{v_B}$$
+<p>其中 $h$ 为条形长度，$v$ 为对应数值。</p>
+<p>条形图不同于直方图（histogram）：直方图表示连续数值区间的分布，相邻条形通常紧挨着，区间顺序不能打乱；条形图的类别若没有天然顺序，则可以自由排列。</p>
+<p><strong>例题。</strong> 调查 $40$ 名学生最喜欢的运动，每人选一项：</p>
+<p>| 运动 | 篮球 | 羽毛球 | 足球 | 游泳 | |---|---|---|---|---| | 人数 | 14 | 12 | 10 | 4 |</p>
+<p>绘制竖直条形图的步骤如下：</p>
+<li>横轴标出四种运动，纵轴标为"人数"。</li>
+<li>纵轴从 $0$ 开始，每格代表 $2$ 人，四个条形的高度依次为 $7, 6, 5, 2$ 格。</li>
+<li>按人数从高到低排列，便于比较。</li>
+<p>由图可读出：喜欢篮球的比例为 $14/40=35\%$，人数是游泳的 $14/4=3.5$ 倍。</p>
+<p><strong>解题应用：识别误导性图表。</strong> 某广告用条形图比较两种产品的销量：甲为 $102$ 件，乙为 $108$ 件，但纵轴从 $100$ 开始。乙看起来比甲好多少？实际呢？</p>
+<p>设数值轴起点为 $b$，则条形的视觉长度之比为</p>
+$$\frac{h_{乙}}{h_{甲}}=\frac{v_{乙}-b}{v_{甲}-b}=\frac{108-100}{102-100}=4$$
+<p>因此乙的条形长度是甲的 $4$ 倍。然而实际销量之比为 $108/102\approx 1.059$，即乙只多约 $5.9\%$。截断数值轴放大了差异，所以读图时应先检查起点和刻度，再比较长短。</p>
+<p><strong>练习。</strong> 若上述广告的纵轴改为从 $90$ 开始，视觉长度之比是多少？</p>
+<p><strong>解：</strong> $(108-90)/(102-90)=18/12=1.5$。误导程度有所减轻，但仍明显夸大了约 $1.059$ 的真实比值。只有取 $b=0$ 时，视觉比例才与数据比例一致。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

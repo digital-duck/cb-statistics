@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,70 +43,27 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="sum-of-squared-errors">Sum Of Squared Errors</h2>
-<p><strong>Definition.</strong> Given a dataset of $n$ observations $\{y_1, y_2, \ldots, y_n\}$ and corresponding model predictions $\{\hat{y}_1, \hat{y}_2, \ldots, \hat{y}_n\}$, the <em>sum of squared errors</em> (SSE) is defined as</p>
-$$\text{SSE} = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2.$$
-<p>Each term $(y_i - \hat{y}_i)^2$ measures the squared deviation of the $i$-th observation from its predicted value. Squaring serves two purposes: it eliminates cancellation between positive and negative residuals, and it penalizes large deviations more heavily than small ones. SSE is the foundational loss function in ordinary least squares (OLS) regression and appears throughout statistics, machine learning, and numerical optimization.</p>
-<p><strong>Worked Example.</strong> Suppose we fit a simple linear model $\hat{y} = 2x$ to four data points:</p>
-<table style="border-collapse: collapse; border: 1px solid #333;">
-  <thead>
-    <tr>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$x$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$y$ (observed)</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$\hat{y} = 2x$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">residual $y - \hat{y}$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$(y - \hat{y})^2$</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2.5</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.5</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.25</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">3.8</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">−1.2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">1.44</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">6.1</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.1</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.01</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">7.6</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">−0.4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">0.16</td>
-    </tr>
-  </tbody>
-</table>
-<p>Then $\text{SSE} = 0.25 + 1.44 + 0.01 + 0.16 = 1.86$.</p>
-<p><strong>Key Theorem (OLS Minimization).</strong> For simple linear regression $\hat{y}_i = \beta_0 + \beta_1 x_i$, the parameter estimates that minimize SSE are</p>
-$$\hat{\beta}_1 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n}(x_i - \bar{x})^2}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x},$$
-<p>where $\bar{x}$ and $\bar{y}$ are sample means. These closed-form solutions follow from setting the partial derivatives $\partial\,\text{SSE}/\partial\beta_0 = 0$ and $\partial\,\text{SSE}/\partial\beta_1 = 0$ and solving the resulting normal equations. Because SSE is a convex quadratic in $(\beta_0, \beta_1)$, these critical points are global minima.</p>
-<p><strong>Lab Cell (SymPy).</strong></p>
-<pre><code>from sympy import symbols, expand, diff, solve, Rational
-
-y, y_hat = symbols('y y_hat')
-residual = y - y_hat
-sse_term = expand(residual**2)
-
-# Numerical SSE from the worked example
-observations = [(2.5, 2), (3.8, 4), (6.1, 6), (7.6, 8)]
-sse = sum((obs - pred)**2 for obs, pred in observations)
-print(f"SSE = {sse}")          # 1.86
-print(f"Symbolic term: {sse_term}")   # y**2 - 2*y*y_hat + y_hat**2</code></pre>
-<p>Running this cell confirms $\text{SSE} = 1.86$ and shows that each squared-error term expands to $y^2 - 2y\hat{y} + \hat{y}^2$, making the quadratic structure explicit.</p>
+<p>For data points $(x_1,y_1),\dots,(x_n,y_n)$ and a line $\hat y = a+bx$, the <strong>residual</strong> $e_i = y_i-\hat y_i$ is the vertical miss at point $i$. The <strong>sum of squared errors</strong> is</p>
+$$\mathrm{SSE}(a,b)=\sum_{i=1}^{n}\left(y_i-a-bx_i\right)^2 .$$
+<p>Squaring keeps positive and negative misses from canceling and penalizes large misses heavily. A smaller SSE means a closer fit to these data.</p>
+<p><strong>Theorem (least squares).</strong> Let $S_{xx}=\sum(x_i-\bar x)^2$, $S_{yy}=\sum(y_i-\bar y)^2$, and $S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)$. If $S_{xx}>0$, SSE has a unique minimum at $b^<em>=S_{xy}/S_{xx}$ and $a^</em>=\bar y-b^*\bar x$.</p>
+<p><strong>Proof.</strong> Write each residual as $(y_i-\bar y)-b(x_i-\bar x)+(\bar y-a-b\bar x)$. Square and sum. Cross terms involving the last, constant piece vanish because deviations from a mean sum to zero. Completing the square in $b$ gives</p>
+$$\mathrm{SSE}=n(\bar y-a-b\bar x)^2+S_{xx}(b-b^*)^2+S_{yy}-\frac{S_{xy}^2}{S_{xx}}.$$
+<p>The first two terms are nonnegative, and both equal zero only at $(a^<em>,b^</em>)$. $\qquad\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Take the points $(1,2), (2,3), (3,5), (4,6)$. Then $\bar x=2.5$, $\bar y=4$, $S_{xx}=5$, and $S_{xy}=7$. So $b^<em>=1.4$ and $a^</em>=0.5$.</p>
+<p>| $x$ | $y$ | $\hat y=0.5+1.4x$ | $e$ | $e^2$ | |---|---|---|---|---| | 1 | 2 | 1.9 | 0.1 | 0.01 | | 2 | 3 | 3.3 | −0.3 | 0.09 | | 3 | 5 | 4.7 | 0.3 | 0.09 | | 4 | 6 | 6.1 | −0.1 | 0.01 |</p>
+<p>Thus $\mathrm{SSE}=0.20$. As a check, $S_{yy}-S_{xy}^2/S_{xx}=10-49/5=0.20$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A classmate proposes the simpler model $\hat y=1.5x$. How much worse is it?</p>
+<p><strong>Direct method.</strong> The predictions are $1.5, 3, 4.5, 6$, and the residuals are $0.5, 0, 0.5, 0$. So $\mathrm{SSE}=0.50$.</p>
+<p><strong>Structural method.</strong> The theorem's identity shows where the extra error comes from:</p>
+<li>Missing the point $(\bar x,\bar y)$ costs $4(4-0-1.5\cdot 2.5)^2=0.25$.</li>
+<li>Using the wrong slope costs $5(1.5-1.4)^2=0.05$.</li>
+<p>The total is $0.20+0.25+0.05=0.50$, matching the direct calculation. Most of the penalty comes from the line's height, not its tilt.</p>
+<p><strong>Your turn.</strong> If the slope must be $1.5$, which intercept minimizes SSE? Only the first squared term depends on $a$, so set $a=\bar y-1.5\bar x=0.25$. The resulting SSE is $0.25$.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

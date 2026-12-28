@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,65 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="scatter-plot">Scatter Plot</h2>
-<p><strong>Definition.</strong> A <em>scatter plot</em> (also called a <em>scattergram</em> or <em>XY plot</em>) is a two-dimensional graphical display in which each observation $(x_i, y_i)$ from a bivariate data set $\{(x_i, y_i)\}_{i=1}^{n}$ is represented by a single point in the Cartesian plane. The horizontal axis encodes the values of the explanatory (or independent) variable $X$, and the vertical axis encodes the values of the response (or dependent) variable $Y$. The resulting cloud of points reveals the <em>direction</em>, <em>form</em>, and <em>strength</em> of the relationship between $X$ and $Y$ without imposing any parametric assumption on that relationship.</p>
-<p><strong>Worked Example.</strong> Suppose a researcher records the study hours $x_i$ and examination scores $y_i$ for $n = 5$ students:</p>
-<table style="border-collapse: collapse; border: 1px solid #333;">
-  <thead>
-    <tr>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$x_i$ (hours)</th>
-      <th style="border: 1px solid #333; padding: 6px 12px;">$y_i$ (score)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">55</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">63</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">72</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">80</td>
-    </tr>
-    <tr>
-      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
-      <td style="border: 1px solid #333; padding: 6px 12px;">91</td>
-    </tr>
-  </tbody>
-</table>
-<p>Plotting the five points $(2,55),(4,63),(6,72),(8,80),(10,91)$ yields a roughly linear cloud with positive slope, suggesting that additional study time is associated with higher scores. The visual upward trend motivates fitting the simple linear regression model $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$.</p>
-<p><strong>Key Theorem (Pearson Correlation and Visual Linearity).</strong> Let $\bar{x} = n^{-1}\sum x_i$ and $\bar{y} = n^{-1}\sum y_i$. The <em>Pearson correlation coefficient</em></p>
-$$r = \frac{\displaystyle\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\displaystyle\sum_{i=1}^{n}(x_i-\bar{x})^2 \; \sum_{i=1}^{n}(y_i-\bar{y})^2}}$$
-<p>satisfies $-1 \le r \le 1$. When $|r| \approx 1$ the scatter plot exhibits a tight linear band; when $r \approx 0$ the cloud is diffuse with no discernible linear trend. Crucially, $r$ measures only <em>linear</em> association: a perfectly curved relationship (e.g., $y = x^2$ centered at $\bar{x}$) can yield $r = 0$ even though the scatter plot reveals strong non-linear structure.</p>
-<p><strong>Lab Cell (SymPy / Matplotlib).</strong></p>
-<pre><code>import matplotlib.pyplot as plt
-from sympy.stats import correlation  # for symbolic r, if needed
-
-hours  = [2, 4, 6, 8, 10]
-scores = [55, 63, 72, 80, 91]
-
-plt.scatter(hours, scores, color="steelblue", edgecolors="black", zorder=3)
-plt.xlabel("Study Hours ($x$)")
-plt.ylabel("Exam Score ($y$)")
-plt.title("Scatter Plot: Study Hours vs. Exam Score")
-plt.grid(True, linestyle="--", alpha=0.5)
-plt.tight_layout()
-plt.show()</code></pre>
-<p>Running this cell produces the scatter plot described above. Students should vary the data to observe how changing one outlier shifts both the visual cloud and the value of $r$.</p>
+<p>A <strong>scatter plot</strong> is a graph of paired data $(x_1,y_1),\dots,(x_n,y_n)$ in which each pair is drawn as one point. The <strong>explanatory variable</strong> usually goes on the horizontal axis and the <strong>response variable</strong> on the vertical axis. When reading one, describe four features:</p>
+<li><strong>Direction:</strong> positive (points rise left to right), negative (points fall), or neither.</li>
+<li><strong>Form:</strong> linear, curved, or clustered.</li>
+<li><strong>Strength:</strong> how tightly the points follow that form.</li>
+<li><strong>Outliers:</strong> points that break the overall pattern.</li>
+<p>For linear patterns, direction and strength are measured by the <strong>correlation coefficient</strong></p>
+$$r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},$$
+<p>where $S_{xy}=\sum (x_i-\bar x)(y_i-\bar y)$, $S_{xx}=\sum (x_i-\bar x)^2$, and $S_{yy}=\sum (y_i-\bar y)^2$. It always satisfies $-1\le r\le 1$, with $|r|=1$ only when all points lie on a non-horizontal, non-vertical line.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Five students report hours studied ($x$) and exam score ($y$):</p>
+$$(1,55),\ (2,60),\ (3,70),\ (4,72),\ (5,83)$$
+<p>Plotted, the points climb steadily in a roughly straight band. To quantify this, first find $\bar x=3$ and $\bar y=68$. The deviations then give $S_{xy}=68$, $S_{xx}=10$, and $S_{yy}=478$, so</p>
+$$r=\frac{68}{\sqrt{(10)(478)}}\approx 0.98.$$
+<p>The relationship is <strong>strong, positive, and linear</strong>.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Predict.</strong> Estimate the score for 3.5 hours of study. The least-squares line $\hat y=a+bx$ has</p>
+$$b=\frac{S_{xy}}{S_{xx}}=6.8,\qquad a=\bar y-b\bar x=47.6.$$
+<p>Thus $\hat y=47.6+6.8(3.5)=71.4$. This is <strong>interpolation</strong>, since 3.5 lies within the observed range. Predicting for 12 hours would give $129.2$, an impossible result on a 100-point exam, which shows the danger of <strong>extrapolation</strong>.</p>
+<p><strong>Test an outlier.</strong> A sixth student studies 6 hours but scores 50. Recomputing with all six points gives</p>
+$$r=\frac{23}{\sqrt{(17.5)(748)}}\approx 0.20.$$
+<p>One point has turned a very strong correlation into a weak one. Always plot the data before trusting $r$, and investigate unusual points (illness? recording error?) instead of deleting them automatically.</p>
+<p><strong>Interpret carefully.</strong> Even $r=0.98$ does not prove that studying <em>caused</em> the higher scores. Prior knowledge or motivation could influence both variables. Establishing causation generally requires a controlled, randomized experiment.</p>
+<p><strong>Your turn:</strong> If every score rose by 5 points, what would happen to $r$ and $b$? Neither changes, because deviations from the mean stay the same. Only the intercept increases by 5.</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch12: Linear Regression and Correlation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

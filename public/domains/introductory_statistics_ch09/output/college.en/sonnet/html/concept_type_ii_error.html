@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Type Ii Error | Introductory Statistics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="type-ii-error">Type Ii Error</h2>
+<p><strong>Definition.</strong> A <strong>Type II error</strong> occurs when a hypothesis test fails to reject the null hypothesis $H_0$ even though $H_0$ is false. It is a missed detection: a real effect exists, but the data do not show it convincingly. Its probability is</p>
+$$\beta = P(\text{fail to reject } H_0 \mid \text{a specific alternative is true}).$$
+<p>The <strong>power</strong> of the test is $1-\beta$, the probability of detecting that effect. Note that $\beta$ is not a single number for a test. It depends on the true parameter value, the sample size $n$, the variability $\sigma$, and the significance level $\alpha$ (the probability of a Type I error, which is rejecting a true $H_0$).</p>
+<p><strong>Worked example.</strong> A tutoring company tests $H_0: \mu = 100$ against $H_1: \mu > 100$, where $\mu$ is the mean score of its students. Scores are normal with $\sigma = 15$, $n = 36$, and $\alpha = 0.05$. Suppose the true mean is $106$. Find $\beta$.</p>
+<p><em>Step 1: Find the rejection region, assuming $H_0$.</em> The standard error is $15/\sqrt{36} = 2.5$, so we reject $H_0$ when</p>
+$$\bar{X} > 100 + 1.645(2.5) \approx 104.11.$$
+<p><em>Step 2: Find the probability of missing that region, assuming $\mu = 106$.</em></p>
+$$\beta = P(\bar{X} \le 104.11 \mid \mu = 106) = P\left(Z \le \frac{104.11 - 106}{2.5}\right) \approx P(Z \le -0.755) \approx 0.225.$$
+<p>Even though the program raises the mean by 6 points, the test misses this about 22.5% of the time. The power is about $0.775$.</p>
+<p><strong>General result.</strong> For this upper-tailed $z$-test with true mean $\mu_1 = \mu_0 + \delta$, the same two steps give</p>
+$$\beta = \Phi\left(z_\alpha - \frac{\delta\sqrt{n}}{\sigma}\right),$$
+<p>where $\Phi$ is the standard normal CDF. So $\beta$ falls as $n$, $\delta$, or $\alpha$ increases, and rises as $\sigma$ increases.</p>
+<p><strong>Problem-solving application.</strong> How many students are needed so that $\beta \le 0.10$ when $\delta = 6$?</p>
+<p>We need $z_\alpha - \delta\sqrt{n}/\sigma \le -z_\beta$. Solving for $n$:</p>
+$$n \ge \left(\frac{(z_\alpha + z_\beta)\,\sigma}{\delta}\right)^2 = \left(\frac{(1.645 + 1.282)(15)}{6}\right)^2 \approx 53.5.$$
+<p>Round <strong>up</strong> to $n = 54$.</p>
+<p>Lowering $\alpha$ to $0.01$ without adding data would make rejection harder and therefore <em>increase</em> $\beta$. To reduce both error probabilities at once, you generally need more data or less variable measurements.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch9: Hypothesis Testing with One Sample (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

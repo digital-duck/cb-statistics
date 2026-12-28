@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convenience Sampling | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="方便抽样">方便抽样</h2>
+<p><strong>定义。</strong> 方便抽样（convenience sampling）是一种非随机抽样：研究者直接选取最容易接触到的个体，例如路过的行人、本班同学或自愿填写网络问卷的人。总体中各个体被选中的概率既不相等，也往往未知，有些甚至为零，因此样本容易产生<strong>偏差</strong>。</p>
+<p>偏差有多大？设总体中"容易接触到"的群体占比为 $p\,(0<p<1)$，均值为 $\mu_1$；其余个体占比 $1-p$，均值为 $\mu_0$。总体均值为</p>
+$$\mu = p\mu_1+(1-p)\mu_0$$
+<p>假设样本是从易接触群体中随机抽取的，则样本均值满足 $E[\bar{x}]=\mu_1$，于是</p>
+$$\text{Bias}=E[\bar{x}]-\mu=(1-p)(\mu_1-\mu_0)$$
+<p>可见，被遗漏的群体越大、两个群体差异越大，偏差就越严重。</p>
+<p><strong>例题。</strong> 某校有1000名学生，想估计每周平均自习时间。调查者只在图书馆门口发问卷。假设常去图书馆的有200人，平均15小时；其余800人平均7.5小时。</p>
+<li>真实均值：$\mu=0.2(15)+0.8(7.5)=9$ 小时</li>
+<li>调查结果的期望值：15小时</li>
+<li>偏差：$0.8\times(15-7.5)=6$ 小时，高估约67%</li>
+<p><strong>解题应用</strong></p>
+<p><strong>问题1：</strong> 把上述调查的样本量从50增加到150，能消除偏差吗？</p>
+<p><strong>解：</strong> 不能。偏差公式中不含样本量 $n$。均方误差可近似写为</p>
+$$\text{MSE}\approx\text{Bias}^2+\frac{\sigma_1^2}{n}$$
+<p>其中 $\sigma_1^2$ 是易接触群体的方差。增大 $n$ 只能缩小第二项，结果会更"稳定"地偏向15小时。</p>
+<p><strong>问题2：</strong> 一项调查只能接触到60%的居民，其中72%支持某政策。全体居民的支持率可能是多少？</p>
+<p><strong>解：</strong> 设其余40%居民的支持率为 $q\in[0,1]$，则总支持率为</p>
+$$0.6(0.72)+0.4q=0.432+0.4q$$
+<p>所以只能确定它在43.2%到83.2%之间（忽略抽样波动）。连"是否过半数支持"都无法判断。</p>
+<p><strong>改进方法：</strong> 优先从完整名单中做简单随机抽样。若条件允许，也可按是否常去图书馆分层，在两层内分别随机抽样，再按 $0.2$ 和 $0.8$ 加权。方便抽样适合预实验或检查问卷措辞，但不宜直接用来推断总体。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

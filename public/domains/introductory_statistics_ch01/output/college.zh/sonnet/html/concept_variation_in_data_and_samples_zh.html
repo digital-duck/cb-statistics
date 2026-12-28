@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variation In Data And Samples | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="variation-in-data-and-samples">Variation In Data And Samples</h2>
+<p><strong>定義：</strong> 數據中的<strong>變異</strong>（variation）是指同一母體中不同個體的測量值彼此不同；<strong>抽樣變異</strong>（sampling variability）是指從同一母體抽取的不同樣本，其統計量（如樣本平均 $\bar{x}$）也會不同。即使抽樣方法完全正確，這種差異仍然存在，它不等於錯誤或偏差（bias）。偏差使估計值系統性地偏向某一方，變異則是估計值的隨機波動。</p>
+<p>樣本的離散程度用樣本標準差衡量：</p>
+$$s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}$$
+<p><strong>定理（樣本平均的標準誤）：</strong> 若 $X_1,\dots,X_n$ 獨立且來自平均為 $\mu$、變異數為 $\sigma^2$ 的母體，則 $E[\bar{X}]=\mu$，且 $SD(\bar{X})=\sigma/\sqrt{n}$。</p>
+<p><strong>證明：</strong> 由期望值的線性性質，$E[\bar{X}]=\frac{1}{n}\sum E[X_i]=\mu$。由獨立性，變異數可相加：</p>
+$$\mathrm{Var}(\bar{X})=\frac{1}{n^2}\sum_{i=1}^{n}\mathrm{Var}(X_i)=\frac{\sigma^2}{n}$$
+<p>開根號即得。不放回抽樣時，若 $n$ 不超過母體的 10%，此式仍是良好近似。</p>
+<p><strong>範例：</strong> 兩位學生各自從全校隨機抽取 5 人，記錄睡眠時數：</p>
+<li>甲：6, 7, 7, 8, 7，$\bar{x}=7.0$</li>
+<li>乙：5, 6, 8, 6, 5，$\bar{x}=6.0$</li>
+<p>甲的離差平方和為 $2$，故 $s=\sqrt{2/4}\approx0.71$；乙的離差平方和為 $6$，故 $s=\sqrt{6/4}\approx1.22$。兩個平均不同，並不代表有人做錯，這正是抽樣變異。</p>
+<p><strong>解題應用：</strong> 某工廠的螺絲長度母體平均 $\mu=50$ mm，$\sigma=2$ mm。品管員隨機抽 $n=64$ 支，得 $\bar{x}=50.9$ mm。機器是否可能失準？</p>
+<li>標準誤：$2/\sqrt{64}=0.25$ mm。</li>
+<li>標準化：$z=(50.9-50)/0.25=3.6$。</li>
+<li>判斷：因 $n$ 夠大，由中央極限定理，$\bar{X}$ 近似常態分布。若機器正常，出現 $|z|\ge 3.6$ 的機率約只有 $0.0003$。</li>
+<p>因此，這個差距很難只用抽樣變異解釋，應檢查機器。</p>
+<p><strong>延伸思考：</strong> 若要把標準誤減半，樣本數須增為 4 倍（此例為 $n=256$），因為標準誤與 $1/\sqrt{n}$ 成正比。注意：增大樣本可以降低抽樣變異，卻無法消除由不良抽樣方法造成的偏差。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

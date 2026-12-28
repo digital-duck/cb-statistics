@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling With Without Replacement | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sampling-with-without-replacement">Sampling With Without Replacement</h2>
+<p><strong>Definition.</strong> In sampling <strong>with replacement</strong>, each selected member returns to the population before the next draw, so every draw faces the same population and the draws are independent. In sampling <strong>without replacement</strong>, selected members stay out, so later probabilities depend on earlier outcomes.</p>
+<p>For a population of $N$ items containing $K$ "successes," let $X$ be the number of successes in $n$ draws, and let $p = K/N$.</p>
+<li>With replacement, $X$ is <strong>binomial</strong>: $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$</li>
+<li>Without replacement, $X$ is <strong>hypergeometric</strong>: $P(X=k)=\dfrac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}$</li>
+<p><strong>Worked example.</strong> A bag holds 5 red and 3 blue marbles. You draw two. What is $P(\text{both red})$?</p>
+<li>With replacement: $\frac{5}{8}\cdot\frac{5}{8}=\frac{25}{64}\approx 0.391$</li>
+<li>Without replacement: $\frac{5}{8}\cdot\frac{4}{7}=\frac{5}{14}\approx 0.357$</li>
+<p>The second probability is smaller because removing one red marble leaves fewer reds for the next draw.</p>
+<p><strong>Theorem.</strong> Both methods give $E[X]=np$, but their variances differ:</p>
+$$\text{Var}_{\text{with}}(X)=np(1-p),\qquad \text{Var}_{\text{without}}(X)=np(1-p)\,\frac{N-n}{N-1}$$
+<p><em>Proof (without replacement).</em> Let $I_i=1$ if draw $i$ is a success and $0$ otherwise. By symmetry, $P(I_i=1)=p$, so $E[X]=np$. For $i\ne j$,</p>
+$$\text{Cov}(I_i,I_j)=\frac{K(K-1)}{N(N-1)}-p^2=-\frac{p(1-p)}{N-1}.$$
+<p>Adding the $n$ variances and $n(n-1)$ covariances gives</p>
+$$\text{Var}(X)=np(1-p)-\frac{n(n-1)p(1-p)}{N-1},$$
+<p>which simplifies to the result. $\blacksquare$</p>
+<p>The factor $\frac{N-n}{N-1}$ is the <strong>finite population correction</strong>. It equals $0$ when $n=N$: sampling everyone leaves no uncertainty.</p>
+<p><strong>Problem-solving application.</strong> A batch of 100 chips contains 5 defective ones. An inspector tests 10. What is the chance of catching at least one defect?</p>
+<p>Use the complement. Testing without replacement,</p>
+$$P(X\ge 1)=1-\frac{\binom{95}{10}}{\binom{100}{10}}\approx 1-0.584=0.416.$$
+<p>If each chip were returned before the next test,</p>
+$$P(X\ge 1)=1-(0.95)^{10}\approx 0.401.$$
+<p>Not replacing chips helps slightly, since no good chip is tested twice.</p>
+<p><strong>Strategy.</strong> First ask whether an item can be selected again. If it cannot, use conditional probabilities or the hypergeometric formula. When $n \le 0.10N$, the binomial model is usually a reasonable approximation (the <strong>10% condition</strong>).</p>
+<p><strong>Try it:</strong> Recalculate the inspection probability for 50 tests. Why do the two methods now differ much more?</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

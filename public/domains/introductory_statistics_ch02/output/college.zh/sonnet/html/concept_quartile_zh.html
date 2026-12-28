@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quartile | Introductory Statistics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quartile">Quartile</h2>
+<p><strong>四分位数</strong>（quartile）是把<strong>从小到大排序</strong>的数据分成个数大致相等的四部分的三个分界值：</p>
+<li>$Q_2$：全体数据的中位数。</li>
+<li>$Q_1$：下半部分的中位数，约有 $25\%$ 的数据不超过它。</li>
+<li>$Q_3$：上半部分的中位数，约有 $75\%$ 的数据不超过它。</li>
+<p>本节约定：当数据个数 $n$ 为奇数时，中间的 $Q_2$ <strong>不计入</strong>上下两半。有些教材和软件采用其他算法，结果可能略有不同。</p>
+<p><strong>四分位距</strong> $\text{IQR}=Q_3-Q_1$ 表示中间约一半数据的跨度，受极端值影响较小。常用的 $1.5\times\text{IQR}$ 准则规定：小于 $Q_1-1.5\,\text{IQR}$ 或大于 $Q_3+1.5\,\text{IQR}$ 的数据视为潜在异常值。</p>
+<h3 id="例题">例题</h3>
+<p>某配送员 11 次送餐用时（分钟，已排序）为：</p>
+$$3,\ 5,\ 7,\ 8,\ 9,\ 11,\ 13,\ 15,\ 18,\ 21,\ 40$$
+<li>第 6 个数居中，故 $Q_2=11$。</li>
+<li>下半部分为 $3,5,7,8,9$，故 $Q_1=7$。</li>
+<li>上半部分为 $13,15,18,21,40$，故 $Q_3=18$。</li>
+<li>$\text{IQR}=18-7=11$，上下界为</li>
+$$7-1.5(11)=-9.5,\qquad 18+1.5(11)=34.5$$
+<p>因为 $40>34.5$，所以 40 分钟是潜在异常值。应先核查原因（如堵车或记录错误），而不是直接删除。</p>
+<h3 id="解题应用-反求未知数据">解题应用：反求未知数据</h3>
+<p><strong>问题</strong>：有序数据 $4,\ 6,\ x,\ 10,\ 12,\ 14,\ 17,\ 20$ 满足 $Q_1=7$。求 $x$、$Q_2$、$Q_3$ 和 IQR。</p>
+<p><strong>思路</strong>：$n=8$ 为偶数，数据恰好分成前后各 4 个。下半部分 $4,6,x,10$ 的中位数是中间两数的平均：</p>
+$$Q_1=\frac{6+x}{2}=7 \implies x=8$$
+<p>检验：$6\le 8\le 10$，符合排序条件。于是</p>
+$$Q_2=\frac{10+12}{2}=11,\qquad Q_3=\frac{14+17}{2}=15.5$$
+$$\text{IQR}=15.5-7=8.5$$
+<p><strong>解题要点</strong>：先排序，再确定中位数的位置，然后分半求 $Q_1$ 和 $Q_3$。反求未知数时，务必检验答案是否保持原有顺序。</p>
+<p><strong>自测</strong>：若上面每个数据都加 5，三个四分位数和 IQR 如何变化？（答：$Q_1,Q_2,Q_3$ 都增加 5，IQR 不变，因为平移不改变数据的离散程度。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch2: Descriptive Statistics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

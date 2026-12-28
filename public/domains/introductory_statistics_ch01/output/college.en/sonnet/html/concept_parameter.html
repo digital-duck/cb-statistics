@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parameter | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="parameter">Parameter</h2>
+<p><strong>Definition.</strong> A <strong>parameter</strong> is a fixed numerical characteristic of an entire population. A <strong>statistic</strong> is a number computed from a sample, and it is used to estimate the parameter.</p>
+<p>| Quantity | Parameter (population) | Statistic (sample) | |---|---|---| | Mean | $\mu = \frac{1}{N}\sum_{i=1}^{N} x_i$ | $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$ | | Proportion | $p$ | $\hat{p}$ | | Standard deviation | $\sigma$ | $s$ |</p>
+<p>A parameter is a constant, usually unknown. A statistic is a random variable, because a different random sample can give a different value. The distribution of those values is the statistic's <strong>sampling distribution</strong>.</p>
+<p>A statistic $\hat{\theta}$ is an <strong>unbiased estimator</strong> of a parameter $\theta$ if $E[\hat{\theta}] = \theta$. For a random sample $X_1, \dots, X_n$ from a population with mean $\mu$, linearity of expectation gives</p>
+$$E[\bar{X}] = \frac{1}{n}\sum_{i=1}^{n}E[X_i] = \frac{1}{n}(n\mu) = \mu.$$
+<p>So $\bar{X}$ is unbiased: it does not systematically overshoot or undershoot $\mu$.</p>
+<p><strong>Worked example.</strong> A tiny population consists of the values $2, 4, 9$, so $\mu = 5$. Draw samples of size $n=2$ without replacement:</p>
+<p>| Sample | $\{2,4\}$ | $\{2,9\}$ | $\{4,9\}$ | |---|---|---|---| | $\bar{x}$ | $3$ | $5.5$ | $6.5$ |</p>
+<p>No sample mean must equal $\mu$ (here only the middle one is even close). Yet the average over all equally likely samples is $(3 + 5.5 + 6.5)/3 = 5$, exactly $\mu$.</p>
+<p><strong>Problem-solving application.</strong> A school has $1{,}800$ students. In a random sample of $100$, $64$ say they ride the bus. Identify the parameter and the statistic, then estimate the number of bus riders.</p>
+<li><strong>Population:</strong> all $1{,}800$ students.</li>
+<li><strong>Parameter:</strong> $p$, the proportion of <em>all</em> students who ride the bus (unknown).</li>
+<li><strong>Statistic:</strong> $\hat{p} = 64/100 = 0.64$.</li>
+<li><strong>Estimate:</strong> $1800 \times 0.64 = 1152$ students.</li>
+<li><strong>Uncertainty:</strong> The estimated standard error, ignoring the small finite-population correction, is</li>
+$$SE = \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} = \sqrt{\frac{(0.64)(0.36)}{100}} = 0.048.$$
+<p>An approximate 95% confidence interval is $0.64 \pm 1.96(0.048)$, or about $(0.546, 0.734)$.</p>
+<p>The interval describes our uncertainty about $p$. The parameter itself does not vary; the interval would change from sample to sample. When solving problems, first ask: <em>Does this number describe the whole group of interest, or only the part observed?</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

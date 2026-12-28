@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,29 +43,31 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="standard-error-of-mean">Standard Error Of Mean</h2>
-<p><strong>Definition.</strong> Let $X_1, X_2, \ldots, X_n$ be independent and identically distributed (i.i.d.) random variables drawn from a population with mean $\mu$ and finite variance $\sigma^2$. The sample mean $\bar{X}_n = \tfrac{1}{n}\sum_{i=1}^{n} X_i$ is itself a random variable. By linearity of expectation and independence, $\mathbb{E}[\bar{X}_n] = \mu$ and $\operatorname{Var}(\bar{X}_n) = \sigma^2/n$. The <strong>standard error of the mean</strong> (SEM) is the standard deviation of this sampling distribution:</p>
-$$\operatorname{SEM} = \frac{\sigma}{\sqrt{n}}.$$
-<p>When $\sigma$ is unknown, it is replaced by the sample standard deviation $s$, giving the estimated SEM $\hat{\sigma}_{\bar{X}} = s/\sqrt{n}$. The SEM quantifies how precisely the sample mean estimates the population mean; it is the single new quantity this section introduces.</p>
-<p><strong>Worked Example.</strong> A quality-control engineer measures the fill volume (in mL) of 25 bottles sampled from a production line. The sample yields $\bar{x} = 500.4$ mL and $s = 2.0$ mL. The estimated SEM is</p>
-$$\hat{\sigma}_{\bar{X}} = \frac{2.0}{\sqrt{25}} = \frac{2.0}{5} = 0.40 \text{ mL}.$$
-<p>A 95% confidence interval for the true mean fill volume is approximately $\bar{x} \pm 1.96\,\hat{\sigma}_{\bar{X}} = 500.4 \pm 0.78$ mL, so the engineer is 95% confident the population mean lies between $499.62$ mL and $501.18$ mL. Critically, the SEM is four times smaller than $s$: precision improves with the <em>square root</em> of sample size, not linearly.</p>
-<p><strong>Key Theorem.</strong> The Central Limit Theorem (assumed known) states that for sufficiently large $n$,</p>
-$$\frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}} \xrightarrow{d} \mathcal{N}(0,1).$$
-<p>The denominator in this standardization is precisely the SEM. This connection explains why the SEM appears in every $z$- or $t$-based confidence interval for $\mu$: it is the natural scale of fluctuation of $\bar{X}_n$ around $\mu$, regardless of the underlying population distribution.</p>
-<p><strong>Lab Cell.</strong></p>
-<pre><code>from sympy import symbols, sqrt
-
-sigma, n = symbols('sigma n', positive=True)
-SEM = sigma / sqrt(n)
-print("SEM =", SEM)
-
-# Numerical example
-s_val, n_val = 2.0, 25
-sem_est = s_val / n_val**0.5
-print(f"Estimated SEM = {sem_est:.4f} mL")
-print(f"95% CI half-width ≈ {1.96 * sem_est:.4f} mL")</code></pre>
+<p>The <strong>standard error of the mean</strong> (SEM) is the standard deviation of the sampling distribution of the sample mean $\bar{X}$. It measures how much $\bar{X}$ typically varies from one random sample to another around the population mean $\mu$.</p>
+<p><strong>Theorem.</strong> If $X_1, \dots, X_n$ are independent draws from a population with mean $\mu$ and finite standard deviation $\sigma$, then</p>
+$$\mathrm{SE}(\bar{X}) = \frac{\sigma}{\sqrt{n}}.$$
+<p><strong>Proof.</strong> Constants come out of a variance squared, and variances of independent variables add:</p>
+$$\mathrm{Var}(\bar{X}) = \mathrm{Var}\left(\frac{1}{n}\sum_{i=1}^{n} X_i\right) = \frac{1}{n^2}\sum_{i=1}^{n}\mathrm{Var}(X_i) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}.$$
+<p>Taking the square root gives the result. $\blacksquare$</p>
+<p>Note the difference: $\sigma$ describes the spread of <em>individuals</em>, while $\sigma/\sqrt{n}$ describes the spread of <em>sample means</em>. Because of the square root, halving the SEM requires four times as much data.</p>
+<p>When sampling without replacement, the formula is a good approximation if the sample is less than about 10% of the population. When $\sigma$ is unknown, we estimate the SEM with $s/\sqrt{n}$, where $s$ is the sample standard deviation.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Test scores have $\mu = 100$ and $\sigma = 15$. For a random sample of $n = 36$ students, what is the probability that the sample mean exceeds $105$?</p>
+<p>First, find the standard error:</p>
+$$\mathrm{SE} = \frac{15}{\sqrt{36}} = 2.5.$$
+<p>By the Central Limit Theorem, $\bar{X}$ is approximately normal for a sample this large, so</p>
+$$z = \frac{105 - 100}{2.5} = 2, \qquad P(\bar{X} > 105) \approx P(Z > 2) \approx 0.023.$$
+<p>One student scoring above $105$ would be unremarkable, but a group of 36 averaging above $105$ is rare.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A researcher wants a 95% confidence interval for the mean score with a margin of error of at most $2$ points. How many students are needed?</p>
+<p><strong>Solution.</strong> The margin of error is a critical value times the standard error:</p>
+$$1.96 \cdot \frac{15}{\sqrt{n}} \le 2.$$
+<p>Solving for $n$:</p>
+$$\sqrt{n} \ge \frac{1.96(15)}{2} = 14.7 \quad\Longrightarrow\quad n \ge 216.09.$$
+<p>Round <strong>up</strong>, since $216$ students would fall just short: $n = 217$.</p>
+<p><strong>Your turn.</strong> How many students are needed for a margin of $1$ point? Predict the answer using the square-root relationship before calculating. (You should get $n = 865$, about four times as many.)</p>
   </main>
-  <footer class="spl-credit">Generated by SPL &middot; Powered by SPL.py</footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch7: The Central Limit Theorem (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

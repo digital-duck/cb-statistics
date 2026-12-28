@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decay Parameter | Introductory Statistics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="decay-parameter">Decay Parameter</h2>
+<p><strong>Definition.</strong> A continuous random variable $X \ge 0$ (often a waiting time) has an exponential distribution if its pdf is</p>
+$$f(x) = me^{-mx}, \quad x \ge 0,$$
+<p>where $m > 0$ is the <strong>decay parameter</strong>, equal to $\frac{1}{\mu}$ and $\mu = E[X]$ is the mean. If $\mu$ is measured in minutes, $m$ is measured in "per minute."</p>
+<p><strong>Why $m = 1/\mu$.</strong> Integrating by parts,</p>
+$$\mu = \int_0^\infty x\,me^{-mx}\,dx = \Big[-xe^{-mx}\Big]_0^\infty + \int_0^\infty e^{-mx}\,dx = 0 + \frac{1}{m}.$$
+<p>Integrating the pdf also gives the cumulative and tail probabilities:</p>
+$$P(X \le x) = 1 - e^{-mx}, \qquad P(X > x) = e^{-mx}.$$
+<p>So $m$ controls how fast the tail decays. Each additional unit of $x$ multiplies $P(X > x)$ by the same factor, $e^{-m}$. A larger $m$ means a shorter average wait and a steeper curve.</p>
+<p><strong>Worked example.</strong> The time between customer arrivals at a help desk is exponential with a mean of 4 minutes. Find the probability that the next gap exceeds 6 minutes.</p>
+<li>Convert the mean to the decay parameter: $m = 1/4 = 0.25$ per minute.</li>
+<li>Write the pdf: $f(x) = 0.25e^{-0.25x}$.</li>
+<li>Apply the tail formula: $P(X > 6) = e^{-0.25(6)} = e^{-1.5} \approx 0.2231$.</li>
+<p>About 22% of gaps last longer than 6 minutes.</p>
+<p><strong>Problem-solving application.</strong> Often $m$ must be found from data rather than from a stated mean. Suppose 70% of a certain component's lifetimes exceed 2 years, and lifetimes are exponential. What is the median lifetime?</p>
+<p><em>Find $m$.</em> Set the tail probability equal to the known proportion:</p>
+$$e^{-2m} = 0.70 \implies m = -\frac{\ln 0.70}{2} \approx 0.1783 \text{ per year}.$$
+<p><em>Find the median $M$.</em> Half of all lifetimes exceed it:</p>
+$$e^{-mM} = 0.5 \implies M = \frac{\ln 2}{m} \approx 3.89 \text{ years}.$$
+<p><em>Interpret.</em> The mean is $\mu = 1/m \approx 5.61$ years, larger than the median because a few very long lifetimes pull the average to the right.</p>
+<p><strong>Watch for this.</strong> "A mean of 5" gives $m = 0.2$, but "a rate of 5 per hour" already <em>is</em> $m = 5$, assuming events follow a Poisson process. The mean wait is then $1/5$ hour. Before substituting, check the units: $m$ is events per unit time, while $\mu$ is time per event.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch5: Continuous Random Variables (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

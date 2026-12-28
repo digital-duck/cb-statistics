@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descriptive Inferential Statistics | Introductory Statistics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="descriptive-inferential-statistics">Descriptive Inferential Statistics</h2>
+<p><strong>定义。</strong> <strong>描述统计</strong>（descriptive statistics）用数值和图表概括手头已有的数据，例如样本均值与样本标准差：</p>
+$$\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i,\qquad s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar{x})^2}$$
+<p><strong>推断统计</strong>（inferential statistics）则借助概率，由样本推断总体参数（如总体均值 $\mu$），并量化不确定性。其理论基石是<strong>中心极限定理</strong>：若 $X_1,\dots,X_n$ 独立同分布，均值为 $\mu$，方差 $\sigma^2$ 有限且非零，则当 $n\to\infty$ 时，</p>
+$$\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}\xrightarrow{d}N(0,1)$$
+<p>因此，当 $n$ 较大时，即使总体不是正态分布，$\bar{X}$ 也近似服从正态分布。由此可得 $\mu$ 的近似 95% 置信区间（$\sigma$ 未知时用 $s$ 代替）：</p>
+$$\bar{x}\pm1.96\,\frac{s}{\sqrt{n}}$$
+<pre class="mermaid">flowchart LR
+    A["总体（参数 μ）"] -->|随机抽样| B["样本数据"]
+    B -->|描述统计| C["样本均值与标准差"]
+    C -->|推断统计| D["对 μ 的区间估计或检验"]
+    D -.->|结论指向| A</pre>
+<p><em>图：描述统计概括样本，推断统计由样本回到总体。</em></p>
+<p><strong>例题。</strong> 从某校学生中随机抽取 $n=64$ 人，测得每晚睡眠时间 $\bar{x}=6.8$ 小时，$s=1.2$ 小时。</p>
+<li><strong>描述：</strong> 这 64 人平均睡 6.8 小时，标准差为 1.2 小时。</li>
+<li><strong>标准误：</strong> $SE=s/\sqrt{n}=1.2/8=0.15$。</li>
+<li><strong>推断：</strong> $6.8\pm1.96(0.15)$，即约 $(6.51,\ 7.09)$ 小时。</li>
+<p>含义是：按此方法反复抽样并构造区间，约 95% 的区间会包含真实的 $\mu$。它<strong>不是</strong>说"$\mu$ 有 95% 的概率落在这个特定区间内"。</p>
+<p><strong>解题应用。</strong> 学校声称学生平均睡眠 7.5 小时，数据支持吗？</p>
+<p>建立假设 $H_0:\mu=7.5$，$H_1:\mu\neq7.5$，显著性水平 $\alpha=0.05$。检验统计量为</p>
+$$z=\frac{6.8-7.5}{0.15}\approx-4.67$$
+<p>由于 $|z|>1.96$，拒绝 $H_0$：数据提供了有力证据，表明平均睡眠时间不是 7.5 小时（样本提示它更低）。</p>
+<p><strong>练习。</strong> 若希望误差界不超过 $0.2$ 小时（置信水平 95%，仍取 $s=1.2$ 作估计），至少需要多少人？由 $1.96\times1.2/\sqrt{n}\le0.2$ 得 $n\ge138.3$，故取 $n=139$。注意：误差界与 $1/\sqrt{n}$ 成正比，要使它减半，样本量须增至四倍。另外，再大的样本也无法纠正抽样偏差，例如只调查晚自习的学生。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Introductory Statistics — Ch1: Sampling and Data (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
